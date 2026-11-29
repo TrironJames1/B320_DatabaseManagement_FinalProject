@@ -364,7 +364,7 @@ WITH Numbered AS (            -- the students, numbered 0, 1, 2, ...
 Majors AS (                   -- the 4 majors, numbered 0–3
     SELECT * 
 	FROM (VALUES
-        (0, 'ISAT'),       -- ← replace with your real major names
+        (0, 'ISAT'),       
         (1, 'CSCI'),
         (2, 'MATH'),
         (3, 'PSYC')
