@@ -4,16 +4,18 @@
 	Assignment: Final Project
 */
 
--- Dropping tables if they exist.
--- Child tables (the ones holding foreign keys) are dropped first,
--- otherwise SQL Server refuses to drop a table another table still points to.
-DROP TABLE IF EXISTS CourseBillingLineItems;
+/* ==================================================================
+		1. DROP TABLES
+		Child tables (the ones holding foreign keys) are dropped first,
+		otherwise SQL Server refuses to drop a table another table points to.
+===================================================================== */
+
 DROP TABLE IF EXISTS Enrollments;
 DROP TABLE IF EXISTS Persons;
 DROP TABLE IF EXISTS CourseOfferings;
 DROP TABLE IF EXISTS DegreeProgramPlans;
 DROP TABLE IF EXISTS Professors;
-DROP TABLE IF EXISTS Prereqs;
+DROP TABLE IF EXISTS Prereqs;           -- removed: prereqs stay inside the course description
 DROP TABLE IF EXISTS Classifications;
 DROP TABLE IF EXISTS Restrictions;
 DROP TABLE IF EXISTS [Degrees];
@@ -22,23 +24,14 @@ DROP TABLE IF EXISTS Courses;
 DROP TABLE IF EXISTS StudentTerms;
 DROP TABLE IF EXISTS Locations;
 DROP TABLE IF EXISTS Departments;
+DROP TABLE IF EXISTS EnrollmentStatuses;
 GO
 
 -- Imported source data
-SELECT *
-FROM [USCB Course Offerings - 11.4.26];
 
-SELECT *
-FROM [USCB Course Catalog - 11.4.26];
-
-
-SELECT *
-FROM VendorCopy;
-GO
-
-/*
-   Create look up tables first (the ones without foriegn keys)
- */
+/* ===============================================================
+   2.Create look up tables first (the ones without foriegn keys)
+==================================================================== */
 
 -- Terrance
 CREATE TABLE Departments (
@@ -46,6 +39,7 @@ CREATE TABLE Departments (
 	DepartmentDescription VARCHAR(MAX)
 );
 GO
+
 
 -- TRIRON
 CREATE TABLE Locations (
@@ -58,9 +52,10 @@ GO
 
 -- TRIRON
 -- Possibly get rid of due to one column containing all of the information that we need from this table
-CREATE TABLE StudentTerms (		-- Deleted Date due to the column Academic_Period_Desc within the CourseOfferings table 
+-- Deleted Date due to the column Academic_Period_Desc within the CourseOfferings table 
 -- offering both the term and the year of the term
 -- Instead of the date will just input the Academic_Period_Desc into the Desction for the table
+CREATE TABLE StudentTerms (		
 	TermID INT IDENTITY(1,1) PRIMARY KEY,
 	Description VARCHAR(MAX)
 );
@@ -107,60 +102,54 @@ CREATE TABLE Classifications (
 );
 GO
 
-
-/* 
-Tables with foreign keys need to created after their parents
-*/
-
+--Tables with foreign keys need to created after their parents
 -- TRIRON
---CREATE TABLE Professors (
---	ProfessorID INT IDENTITY(1,1) PRIMARY KEY,
---	FirstName VARCHAR(50),
---	LastName VARCHAR(50)
+CREATE TABLE Professors (
+	ProfessorID INT IDENTITY(1,1) PRIMARY KEY,
+	FirstName VARCHAR(50),
+	LastName VARCHAR(50)
+);
+GO
 
---);
---GO
+-- Terrance
+CREATE TABLE EnrollmentStatuses (
+    EnrollmentStatusID INT IDENTITY(1,1) PRIMARY KEY,
+    StatusDescription  VARCHAR(20) NOT NULL UNIQUE
+);
+GO
 
+ 
+
+/* ==================================================================
+		3. CREATE TABLES WITH FOREIGN KEYS (after their parents)
+===================================================================== */
 
 -- TRIRON
 CREATE TABLE CourseOfferings (
 	CourseOfferingID INT IDENTITY(1,1) PRIMARY KEY,
 	CourseID INT,
-	Term VARCHAR(20),
+	TermID VARCHAR(20),
 	CourseNumber VARCHAR(50),
-	Professor VARCHAR(50),
-	Credits INT,
+	Professor VARCHAR(100),
+	Credits VARCHAR(10),
+	MeetingTypeDesc VARCHAR(50),
 	[Days] VARCHAR(20),
-	[Time] VARCHAR(20),
-	MeetingType VARCHAR(20),
-	LocationID INT
+	[Time] VARCHAR(50),
+	LocationID INT,
 	
-	
-
 	CONSTRAINT FK_CourseOfferings_CourseID
-	FOREIGN KEY (CourseID) REFERENCES Courses(CourseID),
-
-	--CONSTRAINT FK_CourseOfferings_ProfessorID
-	--FOREIGN KEY (ProfessorID) REFERENCES Professors(ProfessorID),
-
-	--CONSTRAINT FK_CourseOfferings_MeetingTypeID
-	--FOREIGN KEY (MeetingTypeID) REFERENCES MeetingTypes(MeetingTypeID),
-
+		FOREIGN KEY (CourseID) REFERENCES Courses(CourseID),
 	CONSTRAINT FK_CourseOfferings_LocationID
-	FOREIGN KEY (LocationID) REFERENCES Locations(LocationID),
-
-	--CONSTRAINT FK_CourseOfferings_TermID
-	--FOREIGN KEY (TermID) REFERENCES StudentTerms(TermID)
+		FOREIGN KEY (LocationID) REFERENCES Locations(LocationID)
 );
 GO
-
-
 
 -- TRIRON
 -- EnrollmentID removed: Enrollments already stores StudentID, so having
 -- Students point back at Enrollments made a circular reference.
 CREATE TABLE Persons (
 	PersonalID INT IDENTITY(1,1) PRIMARY KEY,
+	ProfessorID INT,
 	FirstName VARCHAR(50),
 	LastName VARCHAR(50),
 	RestrictionID INT,           -- was VARCHAR(MAX); must match Restrictions.RestrictionID (INT)
@@ -168,51 +157,56 @@ CREATE TABLE Persons (
 	ClassificationID INT,
 	Major VARCHAR(50),
 	Minor VARCHAR(50),
-	Concentration VARCHAR(50)
+	Concentration VARCHAR(50),
 	
-
+	
+	CONSTRAINT FK_Persons_ProfessorID
+		FOREIGN KEY (ProfessorID) REFERENCES Professors(ProfessorID),
 	CONSTRAINT FK_Persons_RestrictionID
-	FOREIGN KEY (RestrictionID) REFERENCES Restrictions(RestrictionID),
-
-	CONSTRAINT FK_Persons_DegreeID
-	FOREIGN KEY (DegreeID) REFERENCES [Degrees](DegreeID),
-
+		FOREIGN KEY (RestrictionID) REFERENCES Restrictions(RestrictionID),
 	CONSTRAINT FK_Persons_ClassificationID
-	FOREIGN KEY (ClassificationID) REFERENCES Classifications(ClassificationID),
-
-	
+		FOREIGN KEY (ClassificationID) REFERENCES Classifications(ClassificationID)
 );
 GO
-
-
 
 -- TRIRON
 -- Making the assumption that all students financial responsibilities to the school are taken car of
 CREATE TABLE Enrollments ( -- Got rid of CourseBillingLineItems and input that information here
-	PersonalID INT,
-	CourseOfferingID INT,
-	Grade VARCHAR(20),
-	RestrictionID INT,
-	CreditHours INT,
-	CourseID INT  -- Added course ID instead of CRN
-
-	CONSTRAINT PK_Enrollments_PersonalID_CourseOfferingID
-	PRIMARY KEY (PersonalID, CourseOfferingID),
-
+	EnrollmentID INT IDENTITY(1,1) PRIMARY KEY,
+	PersonalID INT NOT NULL,
+	CourseOfferingID INT NOT NULL,
+	--EnrollementStatusID INT NULL,
+	--Grade VARCHAR(2) NULL,		-- NULL until the course is completed
+	
+	
+	CONSTRAINT UQ_Enrollments_Person_Course UNIQUE (PersonalID, CourseOfferingID),
+    CONSTRAINT FK_Enrollments_PersonalID
+		FOREIGN KEY (PersonalID) REFERENCES Persons(PersonalID),
 	CONSTRAINT FK_Enrollments_CourseOfferingID
-	FOREIGN KEY (CourseOfferingID) REFERENCES CourseOfferings(CourseOfferingID),
-
-	CONSTRAINT FK_Enrollments_RestrictionID
-	FOREIGN KEY (RestrictionID) REFERENCES Restrictions(RestrictionID),
-
-	CONSTRAINT FK_Enrollments_CourseID
-	FOREIGN KEY (CourseID) REFERENCES Courses(CourseID)
+		FOREIGN KEY (CourseOfferingID) REFERENCES CourseOfferings(CourseOfferingID),
+	--CONSTRAINT FK_Enrollments_StatusID
+	--	FOREIGN KEY (EnrollmentStatusID) REFERENCES EnrollmentStatuses(EnrollmentStatusID)
 );
 GO
 
 
+ /*Run this when adding the EnrollmentStatus
+
+ALTER TABLE Enrollments ADD EnrollmentStatusID INT NULL;
+GO
+
+ALTER TABLE Enrollments ADD Grade  VARCHAR(2) NULL;
+GO
+
+ALTER TABLE Enrollments ALTER COLUMN EnrollmentStatusID INT NOT NULL;
+
+ALTER TABLE Enrollments ADD CONSTRAINT FK_Enrollments_StatusID
+    FOREIGN KEY (EnrollmentStatusID) REFERENCES EnrollmentStatuses(EnrollmentStatusID);
+GO
+*/
+
 /* ========================================================
-						Data Scrubbing
+						4.Data Scrubbing
  ============================================================ */
 /*
 -- Course Catalog Table Deletions
@@ -243,429 +237,627 @@ GO
 -- Course_Level_Restrictions, Course_Degree_Restrictions, Course_Program_Restrictions
 -- Course_Campus_Restrictions, Course_College_Restrictions, Course_Std_Attribute_Restrictions, Course_Cohort_Restrictions
 
--- [USCB Course Catalog - 11.4.26]
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN IF EXISTS Prereq_Waiver_Authorization_Type
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN IF EXISTS Prereq_Waiver_Authorization_Type_Description
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN IF EXISTS Additioal_Fees_Indicator
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN IF EXISTS Prereq_Check_Method
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN IF EXISTS Course_Coreq_Count
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN IF EXISTS Corequisite_Text
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN IF EXISTS Course_Fee
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN IF EXISTS Course_Area_restrictions
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN IF EXISTS Course_Major_Minor_Concentrations_Restrictions
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN IF EXISTS Course_Class_Restrictions
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN IF EXISTS Couse_Level_Restrictions
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN IF EXISTS Course_Degree_Restrictions
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN IF EXISTS Course_Program_Restrictions
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN IF EXISTS Course_Campus_Restrictions
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN IF EXISTS Course_College_Restrictions
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN IF EXISTS Course_Std_Attribute_Restrictions
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN IF EXISTS Course_Cohort_Restrictions
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN Minimum_Billing;
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN Maximum_Billing;
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN Billing_Indicator;
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN Maximum_Contact; 
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN Contact_Indicator;
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN Minimum_Lecture;
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN Maximum_Lecture;
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN Lecture_Indicator; 
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN Minimum_Lab;
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN Maximum_Lab;
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN Lab_Indicator;
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN More_Text_Narrative;
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN Course_Degree_Attributes;
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN Course_Degree_Attribute_Count;
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN No_Of_Repeats_Allowed;
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN Maximum_Repeat_Credits;
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN Repeat_Status_Code;
-
---ALTER TABLE [USCB Course Catalog - 11.4.26]
---DROP COLUMN Repeat_Status_Description;
-
---ALTER TABLE Students
---ADD USCBID int; -- Added USCBID into the Students table
-
---/*
----- Course Offerings Table Deletions
----- Get rid of Billing table
----- Course Offerings
----- I am beginning at the start and stopping at the column named "Section" within the Course Offerings table
---*/
-
----- [USCB Course Offerings - 11.4.26]
-
---ALTER TABLE [USCB Course Offerings - 11.4.26]
---DROP COLUMN IF EXISTS Class_Status_TBA
-
---ALTER TABLE [USCB Course Offerings - 11.4.26]
---DROP COLUMN IF EXISTS Course_Text_Narrative
-
---ALTER TABLE [USCB Course Offerings - 11.4.26]
---DROP COLUMN SUBJECT_DESC
-
---ALTER TABLE [USCB Course Offerings - 11.4.26]
---DROP COLUMN ACADEMIC_PERIOD;
-
-/*
-======================================================
-			Querying For Table Inserts
-====================================================== */
-
-
-/* =======================================
-		 Locations (Status: Complete)
-  ========================================= */
-INSERT INTO Locations
-SELECT DISTINCT Campus_Desc, Building, Room
-FROM [USCB Course Offerings - 11.4.26];
-
-SELECT *
-FROM Locations
-
-/* ===================================
-	MeetingTypes (Status: Complete)
-   =================================== */
-INSERT INTO MeetingTypes
-SELECT  DISTINCT Meeting_Type_Desc
-FROM [USCB Course Offerings - 11.4.26];
-
+-- Remove "USCB Dummy course not offered" and "EB Test of Waitlisting".
+-- They are the only NULL meeting-type rows that aren't real courses.
 DELETE FROM [USCB Course Offerings - 11.4.26]
 WHERE MEETING_TYPE_DESC IS NULL
 	AND (Title LIKE '%dummy%' OR Title LIKE '%test%');
 
-	SELECT *
-	FROM MeetingTypes
-/* =====================================
-	StudentTerms (Status: Complete) 
-========================================= */
+-- Unused course offering columns
+ALTER TABLE [USCB Course Offerings - 11.4.26]
+DROP COLUMN IF EXISTS Class_Status_TBA,
+     COLUMN IF EXISTS Course_Text_Narrative;
+
+-- Unused course catalog columns
+-- (Course_Major_Minor_Concentration_Restrictions and Course_Level_Restrictions
+--  are dropped later, after the Restrictions insert reads them.)
+ALTER TABLE [USCB Course Catalog - 11.4.26]
+DROP COLUMN IF EXISTS
+	Prereq_Waiver_Authorization_Type,
+	Prereq_Waiver_Authorization_Type_Description,
+	Tuition_Fee_Exempt,
+	Additional_Fees_Indicator,
+	Prereq_Check_Method,
+	Course_Coreq_Count,
+	Corequisite_Text,
+	Course_Fee,
+	Course_Area_Restrictions,
+	Course_Department_Restrictions,     -- every value is NULL
+	Course_Class_Restrictions,
+	Course_Degree_Restrictions,
+	Course_Program_Restrictions,
+	Course_Campus_Restrictions,
+	Course_College_Restrictions,
+	Course_Std_Attribute_Restrictions,
+	Course_Cohort_Restrictions,
+	Other_Minimum,
+	Other_Maximum,
+	Other_Indicator,
+	Credit_Indicator;
+GO
+
+/*
+======================================================
+			5.POPULATE LOOKUP TABLES
+====================================================== */
+
+
+-- Departments
+INSERT INTO Departments (DepartmentDescription)
+SELECT DISTINCT Department_Description
+FROM [USCB Course Catalog - 11.4.26]
+WHERE Department_Description IS NOT NULL;
+
+-- MeetingTypes (the data only has two: class and exam)
+INSERT INTO MeetingTypes (MeetingTypeDescription)
+SELECT DISTINCT MEETING_TYPE_DESC
+FROM [USCB Course Offerings - 11.4.26]
+WHERE MEETING_TYPE_DESC IS NOT NULL;
+
+-- Restrictions
+INSERT INTO Restrictions (RestrictionDescription)
+SELECT Course_Major_Minor_Concentration_Restrictions
+FROM [USCB Course Catalog - 11.4.26]
+WHERE Course_Major_Minor_Concentration_Restrictions IS NOT NULL 
+SELECT Course_Level_Restrictions
+FROM [USCB Course Catalog - 11.4.26]
+WHERE Course_Level_Restrictions IS NOT NULL;
+GO
+
+-- Now that Restrictions is populated, drop the two restriction columns
+ALTER TABLE [USCB Course Catalog - 11.4.26]
+DROP COLUMN IF EXISTS
+	Course_Major_Minor_Concentration_Restrictions, ---
+	Course_Level_Restrictions;
+GO
+
+
+-- Classifications
+INSERT INTO Classifications (StudentClassificationDescription)
+VALUES ('Incoming'), ('Freshman'), ('Sophomore'), ('Junior'), ('Senior'), ('Alumni');
+
+
+
+-- Locations
+INSERT INTO Locations (CollegeDescription, BuildingDescription, RoomNum)
+SELECT DISTINCT CAMPUS_DESC, Building, Room
+FROM [USCB Course Offerings - 11.4.26]
+WHERE Building IS NOT NULL;
+
+-- Student Terms
 INSERT INTO StudentTerms
 SELECT DISTINCT Academic_Period_Desc
 FROM [USCB Course Offerings - 11.4.26];
 
-SELECT *
-FROM StudentTerms
-
-/* ==================================
-	 Departments (Status: Complete)
- ===================================== */
-INSERT INTO Departments
-SELECT DISTINCT Department_Description
-FROM [USCB Course Catalog - 11.4.26];
-
-SELECT *
-FROM Departments
-
-
-
-/* ===================================
-	 Persons (Status: Complete)
-   ==================================== */
-
-INSERT INTO Persons
-(
-	FirstName,
-	LastName
-)
-SELECT DISTINCT 
-    LTRIM(RTRIM(SUBSTRING(Professor, CHARINDEX(',', Professor) + 1, LEN(Professor)))),
-    LTRIM(RTRIM(LEFT(Professor, CHARINDEX(',', Professor) - 1)))
-FROM [USCB Course Offerings - 11.4.26] AS co
-WHERE  LTRIM(RTRIM(SUBSTRING(Professor, CHARINDEX(',', Professor) + 1, LEN(Professor)))) IS NOT NULL 
-AND LTRIM(RTRIM(LEFT(Professor, CHARINDEX(',', Professor) - 1))) IS NOT NULL
-UNION
-SELECT first_name, last_name
-FROM STUDENT_MOCK_DATA
-WHERE first_name IS NOT NULL AND last_name IS NOT NULL
-
--- ADDED where is not null to ensure there is no null values within the FirstName and LastName columns
-
-SELECT *
-FROM Persons
-
-
-/* ================================
-		Courses (Status: Complete)
- =================================== */
- -- This table was producing duplicate data within the CourseOfferings table
- -- MAX picks the last title when there may be mulitiple versions of the course name
- -- MAX also does the same thing for description picks the last version
- -- Min Credit picks the smallest value
- -- MAX credit picks the highest credit value if there is one
- -- Also Added CourseSubject and Course Number to the table
+-- Courses
 INSERT INTO Courses (CourseTitle, CourseSubject, CourseNum, CourseDescription, CreditMin, CreditMax)
 SELECT DISTINCT MAX(Title_Short_Description), Subject, Course_Number, MAX(Course_Description), MIN(Minimum_Credit), MAX(Maximum_Credit)
 FROM [USCB Course Catalog - 11.4.26]
 GROUP BY Subject, Course_Number;
 
-SELECT *
-FROM [USCB Course Catalog - 11.4.26]
--- Courses (Test)
-SELECT *
-FROM Courses 
-
-/* ===================================
-			CourseOfferings 
-  ==================================== */
--- The original Courses join was was joining only on the course title which  would make one row for each different description or difference within the other data within the row that have the same course title
--- Fixed that by joining courses not only on the course title, but also the course number
--- Locations ws creating duplicates because the table was originally joined only on the room number
--- Fixed that by joining on the campus, building, and room together to minimize duplication
--- Left joined Locations instead of Inner joined to keep the classes that were online and don't have a room
-INSERT INTO CourseOfferings (CourseID, Term, CourseNumber, Professor, Credits, Days, Time, MeetingType, l.LocationID)
-SELECT DISTINCT c.CourseID, co1.Academic_Period_Desc /*AS Term*/, c.CourseNum /*AS CourseNumber*/,  co1.Professor, co1.Credits, co1.Days, co1.Time, co1.Meeting_Type_Desc, l.LocationID--, [Days], [Time]--, co1.Meeting_Type_Desc AS MeetingTypeDesc, co1.Academic_Period_Desc AS Term, cc.Status_Description AS [Status], co1.Professor 
-FROM [USCB Course Offerings - 11.4.26] AS co1
-	INNER JOIN Courses AS c ON co1.Title = c.CourseTitle
-		AND co1.Course = c.CourseNum
-	LEFT JOIN Locations AS l ON co1.Room = l.RoomNum 
-		AND co1.Building = l.BuildingDescription 
-		AND co1.Campus_Desc = l.CollegeDescription
-WHERE co1.Professor IS NOT NULL
-ORDER BY CourseNum
-
-
--- These statements below are checking to see if we are repeating any data within the CourseOfferings table
-SELECT COUNT(*) FROM CourseOfferings; 
-SELECT COUNT(*) FROM (SELECT DISTINCT Academic_Period_Desc, Subject, Course, Professor, Days, Time, Room
+-- Professors 
+INSERT INTO Professors (FirstName, LastName)
+SELECT DISTINCT
+	LTRIM(RTRIM(SUBSTRING(Professor, CHARINDEX(',', Professor) + 1, LEN(Professor)))),
+	LTRIM(RTRIM(LEFT(Professor, CHARINDEX(',', Professor) - 1)))
 FROM [USCB Course Offerings - 11.4.26]
-WHERE Professor IS NOT NULL) x;
+WHERE Professor LIKE '%,%';
+GO
 
---INSERT INTO CourseOfferings (LocationID)
---SELECT LocationID
---FROM Locations
+-- EnrollmentStatuses
+INSERT INTO EnrollmentStatuses (StatusDescription)
+VALUES ('Enrolled'), ('Completed'), ('Dropped');
+GO
 
+/* ==================================================================
+		6. POPULATE MAIN TABLES
+===================================================================== */
 
-SELECT *
-FROM Locations
+-- Course Offerings
+INSERT INTO CourseOfferings
+    (CourseID, TermID, CourseNumber, Professor, Credits, [Days], [Time], MeetingTypeDesc, LocationID)
+SELECT DISTINCT
+    c.CourseID,
+    col.ACADEMIC_PERIOD_DESC,
+    col.Course,
+    col.Professor,
+    col.Credits,
+    col.Days,
+    col.Time,
+    col.MEETING_TYPE_DESC,
+    l.LocationID
+FROM [USCB Course Offerings - 11.4.26] AS col
+INNER JOIN Courses AS c
+    ON  c.CourseSubject = col.Subject
+    AND c.CourseNum     = col.Course
+INNER JOIN StudentTerms AS t 
+	ON t.Description = col.ACADEMIC_PERIOD_DESC
+LEFT JOIN Locations AS l
+    ON  l.CollegeDescription  = col.CAMPUS_DESC
+    AND l.BuildingDescription = col.Building
+    AND l.RoomNum             = col.Room;
 
-SELECT *
-FROM [USCB Course Offerings - 11.4.26]
-SELECT *
-FROM [USCB Course Catalog - 11.4.26]
-ORDER BY Title_Short_Description ASC
-SELECT *
-FROM Courses
-ORDER BY CourseTitle ASC
-
-SELECT *
+-- Persons (the 400 mock students + 644 professors)
+INSERT INTO Persons
+	(ProfessorID, FirstName,LastName)
+SELECT ProfessorID, FirstName, LastName
 FROM Professors
-SELECT CreditMin
-FROM Courses
-SELECT *
-FROM CourseOfferings
+UNION ALL -- Use UNION ALL Here because if a student and a professor has the same first and last name we would lose data
+SELECT NULL, first_name, last_name
+FROM STUDENT_MOCK_DATA;
 
---INSERT INTO CourseOfferings (CourseID)
---SELECT CourseID
---FROM Courses
-
---INSERT INTO CourseOfferings (ProfessorID)
---SELECT ProfessorID
---FROM Professors
- 
---INSERT INTO CourseOfferings (MeetingTypeID)
---SELECT MeetingTypeID
---FROM MeetingTypes
-
---INSERT INTO CourseOfferings (LocationID)
---SELECT LocationID
---FROM Locations
-
---INSERT INTO CourseOfferings (TermID)
---SELECT TermID
---FROM StudentTerms
-
-
--- Course Offerings is generated however need to inner join to get rid of all the null values
-
-
-SELECT * 
-FROM CourseOfferings
-/* ===========================
-		Restrictions (Status: Completed)
- ============================= */
-INSERT INTO Restrictions(
-	RestrictionDescription
+WITH Numbered AS (            -- the students, numbered 0, 1, 2, ...
+    SELECT PersonalID,
+           ROW_NUMBER() OVER (ORDER BY PersonalID) - 1 AS rn
+    FROM Persons
+    WHERE ProfessorID IS NULL
+),
+Majors AS (                   -- the 4 majors, numbered 0–3
+    SELECT * 
+	FROM (VALUES
+        (0, 'ISAT'),       -- ← replace with your real major names
+        (1, 'CSCI'),
+        (2, 'MATH'),
+        (3, 'PSYC')
+    ) AS m(idx, MajorName)
+),
+Classes AS (                  -- the 6 classifications, numbered 0–5
+    SELECT * 
+	FROM (VALUES
+        (0, 'Incoming'), (1, 'Freshman'), (2, 'Sophomore'),
+        (3, 'Junior'),   (4, 'Senior'),   (5, 'Alumni')
+    ) AS c(idx, Descr)
 )
-
-SELECT Course_Major_Minor_Concentration_Restrictions
-FROM [USCB Course Catalog - 11.4.26]
-WHERE Course_Major_Minor_Concentration_Restrictions is not null 
-UNION
-SELECT Course_Level_Restrictions
-FROM [USCB Course Catalog - 11.4.26]
-WHERE Course_Level_Restrictions is not null 
-UNION
-SELECT Course_Department_Restrictions
-FROM [USCB Course Catalog - 11.4.26]
-WHERE Course_Department_Restrictions is not null 
-UNION
-SELECT Course_Class_Restrictions
-FROM [USCB Course Catalog - 11.4.26]
-WHERE Course_Class_Restrictions is not null
-UNION
-SELECT Course_Degree_Restrictions
-FROM [USCB Course Catalog - 11.4.26]
-WHERE Course_Degree_Restrictions is not null
-UNION
-SELECT Course_Program_Restrictions
-FROM [USCB Course Catalog - 11.4.26]
-WHERE Course_Program_Restrictions is not null
-UNION
-SELECT Course_Campus_Restrictions
-FROM [USCB Course Catalog - 11.4.26]
-WHERE Course_Campus_Restrictions is not null
-UNION
-SELECT Course_College_Restrictions
-FROM [USCB Course Catalog - 11.4.26]
-WHERE Course_College_Restrictions is not null
-UNION 
-SELECT Course_Std_Attribute_Restrictions
-FROM [USCB Course Catalog - 11.4.26]
-WHERE Course_Std_Attribute_Restrictions is not null
-UNION 
-SELECT Course_Cohort_Restrictions
-FROM [USCB Course Catalog - 11.4.26]
-WHERE Course_Cohort_Restrictions is not null
--- Restrictions (Test)
-SELECT *
-FROM Restrictions
-
-SELECT *
-FROM [USCB Course Catalog - 11.4.26]
+UPDATE p
+SET Major            = m.MajorName,
+    ClassificationID = cl.ClassificationID
+FROM Persons p
+JOIN Numbered n         ON n.PersonalID = p.PersonalID
+JOIN Majors m           ON m.idx = n.rn / 60                  -- every 60 students → next major
+JOIN Classes c          ON c.idx = (n.rn % 60) / 10           -- every 10 within a major → next classification
+JOIN Classifications cl ON cl.StudentClassificationDescription = c.Descr;
 
 /* ============================================================
-					Classifications insert (Status: Completed)
-=============================================================== */
+	NOTES: Assigning majors and classifications to students
+   ============================================================
+	Goal: 240 students -> 60 per major (4 majors),
+	      and within each major, 10 per classification (6 classifications).
+	      The other 160 mock students are extras and stay NULL.
 
-INSERT INTO Classifications (StudentClassificationDescription)
-VALUES ('Incoming'), ('Freshman'), ('Sophomore'), ('Junior'), ('Senior'), ('Alumni');
+	WITH (CTE):
+	  Creates temporary, named results that only exist for the one
+	  statement right after it (the UPDATE). Nothing is saved.
+	  Run the whole block, from WITH to the final semicolon, together.
 
--- Classifications (Test)
+	Numbered:
+	  Numbers only the students (ProfessorID IS NULL skips professors)
+	  0, 1, 2, ... in order of PersonalID.
+	  The first student (PersonalID 645) gets rn = 0.
+
+	Majors / Classes:
+	  Small lookup lists that map a position number to a value.
+	  Majors:  0-3 -> major name
+	  Classes: 0-5 -> classification description
+
+	The math:
+	  rn / 60         -> which major (integer division drops the decimal)
+	                     rn 0-59 = major 0, 60-119 = major 1, ...
+	                     rn 240+ = 4 or more -> no match -> student skipped
+	  (rn % 60) / 10  -> which classification within that major
+	                     % (modulo) = the remainder after dividing
+	                     positions 0-9 = Incoming, 10-19 = Freshman, ...
+
+	JOIN Classifications
+	  Turns the description (e.g. 'Freshman') into the real
+	  ClassificationID from the Classifications table, so the
+	  foreign key always gets a valid ID, even if IDs change.
+
+	SET
+	  Saves the major name and the ClassificationID into Persons.
+
+	Example: PersonalID 720 -> rn 75
+	  75 / 60 = 1           -> Major 2
+	  (75 % 60) / 10 = 1    -> Freshman -> ClassificationID looked up
+
+	Note: descriptions in Classes must be spelled exactly like the
+	      ones in the Classifications table, or those students get no classification.
+   ============================================================ */
+  --INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+  --SELECT PersonalID
+  --FROM Persons
+  --JOIN 
+  --SELECT CourseOfferingID
+  --FROM CourseOfferings
+  --JOIN
+  --SELECT EnrollmentStatusID
+  --FROM EnrollmentStatuses
+
+  --SELECT *
+  --FROM CourseOfferings
+  
+  --EnrollmentID       INT IDENTITY(1,1) PRIMARY KEY,
+  --  PersonalID         INT NOT NULL,
+  --  CourseOfferingID   INT NOT NULL,
+  --  EnrollmentStatusID INT NOT NULL,
+  --  Grade              VARCHAR(2) NULL,  
+
+
+
+
+/* ==================================================================
+		NOTES
+===================================================================== */
+-- SUBSTRING pulls out part of a piece of text, given where to start and how many characters to take.
+--   text:   the column or string to cut from
+--   start:  the position of the first character to take (counting starts at 1)
+--   length: how many characters to take
+-- CHARINDEX finds the position of a character, so you can start or stop at that
+-- character instead of at a fixed number.
+-- UNOIN ALL: does not merge duplicats
+-- LTRIM and RTRIM: remove an spaces from the left and right of a selected text
+
+--select *
+--from StudentTerms
+--order by StartDate
+
+--select *
+--from CourseOfferings
+/* ==================================================
+		StudentTerms: add a StartDate so terms sort in order
+   ================================================== */
+
+-- 1. Add the column
+ALTER TABLE StudentTerms ADD StartDate DATE;
+GO
+
+
+-- 2. Fill in a start date for each term
+--    (dates only need to be in the right order, not exact)
+UPDATE t
+SET StartDate = d.StartDate
+FROM StudentTerms AS t
+JOIN (VALUES
+    ('Fall 2013',   '2013-08-15'),
+
+    ('Spring 2014', '2014-01-10'),
+    ('Summer 2014', '2014-05-20'),
+    ('Fall 2014',   '2014-08-15'),
+
+    ('Spring 2015', '2015-01-10'),
+    ('Summer 2015', '2015-05-20'),
+    ('Fall 2015',   '2015-08-15'),
+
+    ('Spring 2016', '2016-01-10'),
+    ('Summer 2016', '2016-05-20'),
+    ('Fall 2016',   '2016-08-15'),
+
+    ('Spring 2017', '2017-01-10'),
+    ('Summer 2017', '2017-05-20'),
+    ('Fall 2017',   '2017-08-15'),
+
+    ('Spring 2018', '2018-01-10'),
+    ('Summer 2018', '2018-05-20'),
+    ('Fall 2018',   '2018-08-15'),
+
+    ('Spring 2019', '2019-01-10'),
+    ('Summer 2019', '2019-05-20'),
+    ('Fall 2019',   '2019-08-15'),
+
+    ('Spring 2020', '2020-01-10'),
+    ('Summer 2020', '2020-05-20'),
+    ('Fall 2020',   '2020-08-15'),
+
+    ('Spring 2021', '2021-01-10'),
+    ('Summer 2021', '2021-05-20'),
+    ('Fall 2021',   '2021-08-15'),
+
+    ('Spring 2022', '2022-01-10'),
+    ('Summer 2022', '2022-05-20'),
+    ('Fall 2022',   '2022-08-15'),
+
+    ('Spring 2023', '2023-01-10'),
+    ('Summer 2023', '2023-05-20'),
+    ('Fall 2023',   '2023-08-15'),
+
+    ('Spring 2024', '2024-01-10'),
+    ('Summer 2024', '2024-05-20'),
+    ('Fall 2024',   '2024-08-15'),
+
+    ('Spring 2025', '2025-01-10'),
+    ('Summer 2025', '2025-05-20'),
+    ('Fall 2025',   '2025-08-15'),
+
+    ('Spring 2026', '2026-01-10'),
+    ('Summer 2026', '2026-05-20'),
+    ('Fall 2026',   '2026-08-15')
+) AS d(Description, StartDate)
+    ON d.Description = t.Description;
+GO
+
+/*
+-- Run these to add Term ID 
+ALTER TABLE CourseOfferings ADD TermID INT;
+GO
+
+UPDATE co
+SET TermID = t.TermID
+FROM CourseOfferings AS co
+JOIN StudentTerms AS t
+    ON t.Description = co.Term;
+
 SELECT *
-FROM Classifications
+FROM CourseOfferings
 
--- ClassificationID
--- StudentClassificationDescription
--- StudentType 
+ALTER TABLE CourseOfferings ADD CONSTRAINT FK_CourseOfferings_TermID
+    FOREIGN KEY (TermID) REFERENCES StudentTerms(TermID);
 
-/* ===========================================
-			Degrees (Status: Complete)
-	========================================== */
+ALTER TABLE CourseOfferings DROP COLUMN Term;
+*/
 
--- Assigning values based off of the student majors that we will be mocking
-INSERT INTO [Degrees] (DegreeDescription)
-VALUES ('ISAT'), ('CSCI'), ('MATH'), ('PSYC')
+/* =================================================
+		7. INSERTS INTO ENROLLMENTS TABLE (CSCI and PSYC)
+=================================================== */
+-------------------- Populate Table: Patients
+--SET IDENTITY_INSERT Patients ON
 
--- Degrees (Test)
-SELECT *
-FROM [Degrees]
+--INSERT INTO Patients(PatientID,LastName,FirstName,SSN,Phone,Email,Address1,Address2,City,State) VALUES (1,'Yurtsev','Meaghan','872-44-5568','678-382-5649','myurtsevf@netvibes.com','9 Kings Pass',NULL,'Duluth','GA');
+--INSERT INTO Patients(PatientID,LastName,FirstName,SSN,Phone,Email,Address1,Address2,City,State) VALUES (2,'Rechert','Tristam','821-21-7414','803-304-7744','trechert2@ebay.co.uk','4231 Redwing Avenue',NULL,'Columbia','SC');
+--INSERT INTO Patients(PatientID,LastName,FirstName,SSN,Phone,Email,Address1,Address2,City,State) VALUES (3,'Binnion','Marty','750-88-5595','404-347-0967','mbinnioni@rediff.com','55099 Del Mar Road',NULL,'Atlanta','GA');
+--INSERT INTO Patients(PatientID,LastName,FirstName,SSN,Phone,Email,Address1,Address2,City,State) VALUES (4,'Lackney','Juliette','691-21-2961','770-472-2495','jlackneyd@buzzfeed.com','7779 Dunning Parkway',NULL,'Atlanta','GA');
+--INSERT INTO Patients(PatientID,LastName,FirstName,SSN,Phone,Email,Address1,Address2,City,State) VALUES (5,'McCowen','Tibold','664-50-8193','404-756-7013','tmccowen0@yahoo.com','298 Division Point','Room 1595','Atlanta','GA');
+--INSERT INTO Patients(PatientID,LastName,FirstName,SSN,Phone,Email,Address1,Address2,City,State) VALUES (6,'Von Welden','Don','609-11-1794','803-500-4511','dvonwelden1@domainmarket.com','6836 Chive Point',NULL,'Columbia','SC');
+--INSERT INTO Patients(PatientID,LastName,FirstName,SSN,Phone,Email,Address1,Address2,City,State) VALUES (7,'Sheppard','Julie','587-69-8180','843-489-7338','jsheppardj@dedecms.com','67708 Quincy Center',NULL,'Charleston','SC');
+--INSERT INTO Patients(PatientID,LastName,FirstName,SSN,Phone,Email,Address1,Address2,City,State) VALUES (8,'Slimme','Dilan','537-13-9226','404-193-1670','dslimme6@wufoo.com','46350 West Road',NULL,'Atlanta','GA');
+--INSERT INTO Patients(PatientID,LastName,FirstName,SSN,Phone,Email,Address1,Address2,City,State) VALUES (9,'Harroway','Latisha','532-46-8331','706-304-4693','lharroway9@canalblog.com','62249 Glendale Circle',NULL,'Augusta','GA');
+--INSERT INTO Patients(PatientID,LastName,FirstName,SSN,Phone,Email,Address1,Address2,City,State) VALUES (10,'Ralph','Melvin','525-33-3273','912-111-4459','mralphg@facebook.com','46 Delaware Parkway',NULL,'Savannah','GA');
+--INSERT INTO Patients(PatientID,LastName,FirstName,SSN,Phone,Email,Address1,Address2,City,State) VALUES (11,'Godsafe','Saxe','471-62-1196','770-471-5427','sgodsafe7@statcounter.com','83 Donald Hill',NULL,'Duluth','GA');
+--INSERT INTO Patients(PatientID,LastName,FirstName,SSN,Phone,Email,Address1,Address2,City,State) VALUES (12,'Noble','Orazio','468-43-2630','404-321-8008','onoble4@cnbc.com','327 Merchant Pass',NULL,'Atlanta','GA');
+--INSERT INTO Patients(PatientID,LastName,FirstName,SSN,Phone,Email,Address1,Address2,City,State) VALUES (13,'Lenahan','Isaak','466-90-1812','770-429-1594','ilenahanb@usgs.gov','691 Arkansas Alley',NULL,'Duluth','GA');
+--INSERT INTO Patients(PatientID,LastName,FirstName,SSN,Phone,Email,Address1,Address2,City,State) VALUES (14,'Farrans','Michaelina','446-53-8870','864-422-4618','mfarrans8@accuweather.com','6 Fulton Hill',NULL,'Greenville','SC');
+--INSERT INTO Patients(PatientID,LastName,FirstName,SSN,Phone,Email,Address1,Address2,City,State) VALUES (15,'Bromell','Zebadiah','382-04-9405','843-938-8518','zbromell5@cafepress.com','7642 Garrison Crossing',NULL,'Myrtle Beach','SC');
+--INSERT INTO Patients(PatientID,LastName,FirstName,SSN,Phone,Email,Address1,Address2,City,State) VALUES (16,'Greensmith','Gerda','330-64-4528','912-580-4678','ggreensmithh@ted.com','2390 Sullivan Street',NULL,'Savannah','GA');
+--INSERT INTO Patients(PatientID,LastName,FirstName,SSN,Phone,Email,Address1,Address2,City,State) VALUES (17,'Tarbet','Gard','293-63-9618','404-299-1273','gtarbete@tmall.com','6735 Northwestern Court','Apt 706','Atlanta','GA');
+--INSERT INTO Patients(PatientID,LastName,FirstName,SSN,Phone,Email,Address1,Address2,City,State) VALUES (18,'Auty','Daniele','276-02-5173','404-414-4949','dautya@nba.com','65 Texas Street',NULL,'Atlanta','GA');
+--INSERT INTO Patients(PatientID,LastName,FirstName,SSN,Phone,Email,Address1,Address2,City,State) VALUES (19,'Cruess','Amie','247-12-7127','404-183-0435','acruessc@blogspot.com','34 Sullivan Terrace',NULL,'Atlanta','GA');
+--INSERT INTO Patients(PatientID,LastName,FirstName,SSN,Phone,Email,Address1,Address2,City,State) VALUES (20,'Kliment','Corbett','244-14-2994','912-771-7571','ckliment3@barnesandnoble.com','63369 Monterey Junction',NULL,'Savannah','GA');
+
+--SET IDENTITY_INSERT Patients OFF
+
+-- Populate table: Enrollments (CSCI and PSYC)
+
+SET IDENTITY_INSERT Enrollments ON
+/* ================================
+-- CSCI Inserts
+=================================== */
+-- Assuming all incoming students information has been processed however since they arent freshmen they arent enrolled in any courses
+-- Also assuming the incoming students have no course enrollmentstatusID due to not being enrolled in courses
+-- ALSO assuming EnrollmentStatusID is null 
+-- UNDER the assumption that the Grade
+
+-- CSCI Incoming (Fall 2026) Inserts
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID) VALUES (705, NULL, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID) VALUES (706, NULL, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID) VALUES (707, NULL, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID) VALUES (708, NULL, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID) VALUES (709, NULL, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID) VALUES (710, NULL, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID) VALUES (711, NULL, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID) VALUES (712, NULL, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID) VALUES (713, NULL, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID) VALUES (714, NULL, NULL );
+
+-- CSCI Freshman (Fall 2026) Inserts
+
+/* Freshman Enrollment into B101*/
+--- Course 1
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (715, 1223, 1, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (716, 1223, 1, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (717, 1223, 1, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (718, 1223, 1, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (719, 1223, 1, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (720, 1223, 1, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (721, 1223, 1, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (722, 1223, 1, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (723, 1223, 1, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (724, 1223, 1, NULL );
+ --- Course 2
+ --- Course 3
+ --- Course 4
+ --- possible Course 5
+ --- Ensure Credit total is under 18
+
+/* CSCI Sophmore (Fall 2026) Inserts */
+--- Course 1
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (725);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (726 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (727 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (728 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (729);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (730 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (731 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (732 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (733);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (734 );
+ --- Course 2
+ --- Course 3
+ --- Course 4
+ --- possible Course 5
+ --- Ensure Credit total is under 18
+
+/* CSCI Junior (Fall 2026) Inserts */
+--- Course 1
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (735);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (736 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (737 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (738 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (739);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (740 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (741 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (742 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (743);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (744 );
+ --- Course 2
+ --- Course 3
+ --- Course 4
+ --- possible Course 5
+ --- Ensure Credit total is under 18
+
+/* CSCI Senior (Fall 2026) Inserts */
+--- Course 1
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (745);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (746 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (747 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (748 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (749);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (750 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (751 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (752 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (753);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (754 );
+ --- Course 2
+ --- Course 3
+ --- Course 4
+ --- possible Course 5
+ --- Ensure Credit total is under 18
+
+/* CSCI Alumni (Fall 2026) Inserts */
+-- Alumni possibly doesn't need to go into the enrollments table unless the purpose is to see enrollment history
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (755);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (756 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (757 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (758 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (759);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (760 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (761 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (762 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (763);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (764 );
+
+/* ================================
+-- PSYC Incoming Insert
+=================================== */
+-- PSYC Incoming (Fall 2026) Inserts
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID) VALUES (705, NULL, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID) VALUES (706, NULL, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID) VALUES (707, NULL, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID) VALUES (708, NULL, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID) VALUES (709, NULL, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID) VALUES (710, NULL, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID) VALUES (711, NULL, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID) VALUES (712, NULL, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID) VALUES (713, NULL, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID) VALUES (714, NULL, NULL );
+
+-- PSYC Freshman (Fall 2026) Inserts
+
+--- Course 1
+/* Freshman Enrollment into B101*/
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (825, 1223, 1, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (826, 1223, 1, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (827, 1223, 1, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (828, 1223, 1, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (829, 1223, 1, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (830, 1223, 1, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (831, 1223, 1, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (832, 1223, 1, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (833, 1223, 1, NULL );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (834, 1223, 1, NULL );
+ --- Course 2
+ --- Course 3
+ --- Course 4
+ --- possible Course 5
+ --- Ensure Credit total is under 18
+
+/* PSYC Sophmore (Fall 2026) Inserts */
+--- Course 1
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (835);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (836 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (837 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (838 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (839);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (840 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (841 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (842 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (843);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (844 );
+ --- Course 2
+ --- Course 3
+ --- Course 4
+ --- possible Course 5
+ --- Ensure Credit total is under 18
+
+/* PSYC Junior (Fall 2026) Inserts */
+--- Course 1
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (845);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (846 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (847 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (848 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (849);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (850 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (851 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (852 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (853);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (854 );
+ --- Course 2
+ --- Course 3
+ --- Course 4
+ --- possible Course 5
+ --- Ensure Credit total is under 18
+
+/* PSYC Senior (Fall 2026) Inserts */
+--- Course 1
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (855);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (856 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (857 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (858 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (859);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (860 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (861 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (862 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (863);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (864 );
+ --- Course 2
+ --- Course 3
+ --- Course 4
+ --- possible Course 5
+ --- Ensure Credit total is under 18
+
+/* PSYC Alumni (Fall 2026) Inserts */
+-- Alumni possibly doesn't need to go into the enrollments table unless the purpose is to see enrollment history
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (865);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (866 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (867 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (868 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (869);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (870 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (871 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (872 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (873);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID/*, Grade*/) VALUES (874 );
 
 
-/* =================================== 
-		1ST YEAR STUDENT INSERT
-=====================================*/ 
--- No longer have a students table instead have a persons table
---SELECT TOP 10 *
---FROM STUDENT_MOCK_DATA
+SET IDENTITY_INSERT Enrollments OFF
 
---SELECT *
---FROM Students
+-- ENGL B101 has a courseID = 13
+SELECT DISTINCT CourseSubject
+FROM Courses
 
+ORDER BY CourseSubject;
+ SELECT * 
+ FROM Persons
+ WHERE Major = 'PSYC'
 
---INSERT INTO Students (USCBID, FirstName, LastName)
---SELECT USCB_ID, first_name, last_name
---FROM STUDENT_MOCK_DATA
+  SELECT *
+ FROM Classifications
 
-/* =======================================
-				Enrollments
-=========================================*/
+ SELECT *
+ FROM CourseOfferings
+ WHERE CourseID = '13' AND TermID = 'Fall 2026' AND MeetingTypeDesc = 'Class' AND CourseOfferingID = '1223'
 
+ SELECT *
+ FROM Courses
+ WHERE CourseSubject = 'ENGL' 
 
---SELECT co.CRN, co.Credits
---FROM [USCB Course Offerings - 11.4.26] AS co
---INNER JOIN Students 
-
---SELECT *
---FROM Students
-
---CREATE TABLE Enrollments ( -- Got rid of CourseBillingLineItems and input that information here
---	PersonalID INT,
---	CourseOfferingID INT,
---	Grade VARCHAR(20),
---	RestrictionID INT,
---	CreditHours INT,
---	CourseID INT
-
---SELECT *
---FROM [USCB Course Catalog - 11.4.26]
-
-
-
+ SELECT *
+ FROM EnrollmentStatuses
 
