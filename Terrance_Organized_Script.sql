@@ -17,6 +17,8 @@
 ===================================================================== */
 
 DROP TABLE IF EXISTS Enrollments;
+DROP TABLE IF EXISTS EnrollmentStatuses;
+DROP TABLE IF EXISTS Grades;
 DROP TABLE IF EXISTS Persons;
 DROP TABLE IF EXISTS CourseOfferings;
 DROP TABLE IF EXISTS DegreeProgramPlans;
@@ -30,7 +32,7 @@ DROP TABLE IF EXISTS Courses;
 DROP TABLE IF EXISTS StudentTerms;
 DROP TABLE IF EXISTS Locations;
 DROP TABLE IF EXISTS Departments;
-DROP TABLE IF EXISTS EnrollmentStatuses;
+
 GO
 
 
@@ -118,6 +120,13 @@ CREATE TABLE EnrollmentStatuses (
 );
 GO
 
+CREATE TABLE Grades (
+    GradeID     INT IDENTITY(1,1) PRIMARY KEY,
+    LetterGrade VARCHAR(2) NOT NULL UNIQUE,
+    GradePoints DECIMAL(3,2) NOT NULL
+);
+GO
+
 /* ==================================================================
 		3. CREATE TABLES WITH FOREIGN KEYS (after their parents)
 ===================================================================== */
@@ -174,15 +183,18 @@ CREATE TABLE Enrollments (
     PersonalID         INT NOT NULL,
     CourseOfferingID   INT NOT NULL,
     EnrollmentStatusID INT NOT NULL,
-    Grade              VARCHAR(2) NULL,          -- NULL until the course is completed
+    GradeID              INT NULL,       
 
-    CONSTRAINT UQ_Enrollments_Person_Course UNIQUE (PersonalID, CourseOfferingID),
+    CONSTRAINT UQ_Enrollments_Person_Course
+		UNIQUE (PersonalID, CourseOfferingID),
     CONSTRAINT FK_Enrollments_PersonalID
         FOREIGN KEY (PersonalID) REFERENCES Persons(PersonalID),
     CONSTRAINT FK_Enrollments_CourseOfferingID
         FOREIGN KEY (CourseOfferingID) REFERENCES CourseOfferings(CourseOfferingID),
     CONSTRAINT FK_Enrollments_StatusID
-        FOREIGN KEY (EnrollmentStatusID) REFERENCES EnrollmentStatuses(EnrollmentStatusID)
+        FOREIGN KEY (EnrollmentStatusID) REFERENCES EnrollmentStatuses(EnrollmentStatusID),
+    CONSTRAINT FK_Enrollments_GradeID          
+        FOREIGN KEY (GradeID) REFERENCES Grades(GradeID)
 );
 GO
 
@@ -297,6 +309,68 @@ INSERT INTO StudentTerms
 SELECT DISTINCT Academic_Period_Desc
 FROM [USCB Course Offerings - 11.4.26];
 
+-- Add start date terms in order
+UPDATE t
+SET StartDate = d.StartDate
+FROM StudentTerms AS t
+JOIN (VALUES
+    ('Fall 2013',   '2013-08-15'),
+
+    ('Spring 2014', '2014-01-10'),
+    ('Summer 2014', '2014-05-20'),
+    ('Fall 2014',   '2014-08-15'),
+
+    ('Spring 2015', '2015-01-10'),
+    ('Summer 2015', '2015-05-20'),
+    ('Fall 2015',   '2015-08-15'),
+
+    ('Spring 2016', '2016-01-10'),
+    ('Summer 2016', '2016-05-20'),
+    ('Fall 2016',   '2016-08-15'),
+
+    ('Spring 2017', '2017-01-10'),
+    ('Summer 2017', '2017-05-20'),
+    ('Fall 2017',   '2017-08-15'),
+
+    ('Spring 2018', '2018-01-10'),
+    ('Summer 2018', '2018-05-20'),
+    ('Fall 2018',   '2018-08-15'),
+
+    ('Spring 2019', '2019-01-10'),
+    ('Summer 2019', '2019-05-20'),
+    ('Fall 2019',   '2019-08-15'),
+
+    ('Spring 2020', '2020-01-10'),
+    ('Summer 2020', '2020-05-20'),
+    ('Fall 2020',   '2020-08-15'),
+
+    ('Spring 2021', '2021-01-10'),
+    ('Summer 2021', '2021-05-20'),
+    ('Fall 2021',   '2021-08-15'),
+
+    ('Spring 2022', '2022-01-10'),
+    ('Summer 2022', '2022-05-20'),
+    ('Fall 2022',   '2022-08-15'),
+
+    ('Spring 2023', '2023-01-10'),
+    ('Summer 2023', '2023-05-20'),
+    ('Fall 2023',   '2023-08-15'),
+
+    ('Spring 2024', '2024-01-10'),
+    ('Summer 2024', '2024-05-20'),
+    ('Fall 2024',   '2024-08-15'),
+
+    ('Spring 2025', '2025-01-10'),
+    ('Summer 2025', '2025-05-20'),
+    ('Fall 2025',   '2025-08-15'),
+
+    ('Spring 2026', '2026-01-10'),
+    ('Summer 2026', '2026-05-20'),
+    ('Fall 2026',   '2026-08-15')
+) AS d(Description, StartDate)
+    ON d.Description = t.Description;
+GO
+
 -- Courses
 INSERT INTO Courses (CourseTitle, CourseSubject, CourseNum, CourseDescription, CreditMin, CreditMax)
 SELECT DISTINCT MAX(Title_Short_Description), Subject, Course_Number, MAX(Course_Description), MIN(Minimum_Credit), MAX(Maximum_Credit)
@@ -317,6 +391,10 @@ INSERT INTO EnrollmentStatuses (StatusDescription)
 VALUES ('Enrolled'), ('Completed'), ('Dropped');
 GO
 
+-- Grades
+INSERT INTO Grades (LetterGrade, GradePoints)
+VALUES ('A', 4.00), ('B', 3.00), ('C', 2.00), ('D', 1.00), ('F', 0.00);
+GO
 
 /* ==================================================================
 		6. POPULATE MAIN TABLES
@@ -435,6 +513,944 @@ JOIN Classifications cl ON cl.StudentClassificationDescription = c.Descr;
 
 -- TODO: Enrollments insert
 
+-- INCOMING ISAT STUDENT 1
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (645, 3568, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (645, 6008, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (645, 1215, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (645, 5037, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (645, 364, 1);
+
+-- INCOMING ISAT STUDENT 2
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (646, 3568, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (646, 6008, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (646, 1215, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (646, 5037, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (646, 364, 1);
+
+-- INCOMING ISAT STUDENT 3
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (647, 3568, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (647, 6008, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (647, 1215, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (647, 5037, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (647, 364, 1);
+
+-- INCOMING ISAT STUDENT 4
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (648, 3568, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (648, 6008, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (648, 1215, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (648, 5037, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (648, 364, 1);
+
+-- INCOMING ISAT STUDENT 5
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (649, 3568, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (649, 6008, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (649, 1215, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (649, 5037, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (649, 364, 1);
+
+-- INCOMING ISAT STUDENT 6
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (650, 3568, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (650, 6008, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (650, 1215, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (650, 5037, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (650, 364, 1);
+
+-- INCOMING ISAT STUDENT 7
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (651, 3568, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (651, 6008, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (651, 1215, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (651, 5037, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (651, 364, 1);
+
+-- INCOMING ISAT STUDENT 8
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (652, 3568, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (652, 6008, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (652, 1215, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (652, 5037, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (652, 364, 1);
+
+-- INCOMING ISAT STUDENT 9
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (653, 3568, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (653, 6008, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (653, 1215, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (653, 5037, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (653, 364, 1);
+
+-- INCOMING ISAT STUDENT 10
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (654, 3568, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (654, 6008, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (654, 1215, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (654, 5037, 1);
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES (654, 364, 1);
+
+
+
+/* ===========================
+		FRESHMAN ISAT
+================================ */
+
+-- ===== Student 655 =====
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID)
+VALUES
+
+    /* FALL 2025 */
+    (655, 3566, 2, 1),        -- ISAT B102 INTRO TO HTML & CSS
+    (655, 5997, 2, 2),        -- MATH B115 PRE-CALCULUS
+    (655, 1215, 2, 1),        -- ENGL B101 COMPOSITION AND RHETORIC
+    (655, 1446, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+    (655, 370, 2, 1),         -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2026 */
+    (655, 4066, 2, 1),        -- ISAT B104 COMPTR PROGRAMMING TECHNIQUES, PRACTICES, & TOOLS
+    (655, 7019, 2, 3),        -- MATH B141 CALCULUS I
+    (655, 7337, 2, 2),        -- ISAT B150 INTRO TO COMPUTER SCIENCE
+    (655, 3397, 2, 1),        -- ENGL B102 COMPOSITION AND LITERATURE
+    (655, 45, 2, 1);          -- GENERAL EDUCATION ELECTIVE
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES
+
+    /* SECOND YEAR ENROLLMENTS */
+    (655, 7179, 1),        -- ISAT B145 OOP I
+    (655, 8124, 1),        -- ISAT B201 INTRO TO COMPUTER SECURITY
+    (655, 9447, 1),        -- ISAT B211 DIGITAL LOGIC DESIGN
+    (655, 6221, 1),        -- GE NATURAL SCIENCE ELECTIVE WITH LAB
+    (655, 7909, 1);        -- GE ELECTIVE
+
+-- Student 656 
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID)
+VALUES
+    /* FALL 2025 */
+    (656, 3566, 2, 1),        -- ISAT B102 INTRO TO HTML & CSS
+    (656, 5997, 2, 2),        -- MATH B115 PRE-CALCULUS
+    (656, 1215, 2, 1),        -- ENGL B101 COMPOSITION AND RHETORIC
+    (656, 1446, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+    (656, 370, 2, 1),         -- GENERAL EDUCATION ELECTIVE
+    /* SPRING 2026 */
+    (656, 4066, 2, 1),        -- ISAT B104 COMPTR PROGRAMMING TECHNIQUES, PRACTICES, & TOOLS
+    (656, 7019, 2, 3),        -- MATH B141 CALCULUS I
+    (656, 7337, 2, 2),        -- ISAT B150 INTRO TO COMPUTER SCIENCE
+    (656, 3397, 2, 1),        -- ENGL B102 COMPOSITION AND LITERATURE
+    (656, 45, 2, 1);          -- GENERAL EDUCATION ELECTIVE
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES
+
+    /* SECOND YEAR ENROLLMENTS */
+    (656, 7179, 1),        -- ISAT B145 OOP I
+    (656, 8124, 1),        -- ISAT B201 INTRO TO COMPUTER SECURITY
+    (656, 9447, 1),        -- ISAT B211 DIGITAL LOGIC DESIGN
+    (656, 6221, 1),        -- GE NATURAL SCIENCE ELECTIVE WITH LAB
+    (656, 7909, 1);        -- GE ELECTIVE
+
+-- Student 657
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID)
+VALUES
+
+    /* FALL 2025 */
+    (657, 3566, 2, 1),        -- ISAT B102 INTRO TO HTML & CSS
+    (657, 5997, 2, 2),        -- MATH B115 PRE-CALCULUS
+    (657, 1215, 2, 1),        -- ENGL B101 COMPOSITION AND RHETORIC
+    (657, 1446, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+    (657, 370, 2, 1),         -- GENERAL EDUCATION ELECTIVE
+    
+    /* SPRING 2026 */
+    (657, 4066, 2, 1),        -- ISAT B104 COMPTR PROGRAMMING TECHNIQUES, PRACTICES, & TOOLS
+    (657, 7019, 2, 3),        -- MATH B141 CALCULUS I
+    (657, 7337, 2, 2),        -- ISAT B150 INTRO TO COMPUTER SCIENCE
+    (657, 3397, 2, 1),        -- ENGL B102 COMPOSITION AND LITERATURE
+    (657, 45, 2, 1);          -- GENERAL EDUCATION ELECTIVE
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES
+    /* SECOND YEAR ENROLLMENTS */
+    (657, 7179, 1),        -- ISAT B145 OOP I
+    (657, 8124, 1),        -- ISAT B201 INTRO TO COMPUTER SECURITY
+    (657, 9447, 1),        -- ISAT B211 DIGITAL LOGIC DESIGN
+    (657, 6221, 1),        -- GE NATURAL SCIENCE ELECTIVE WITH LAB
+    (657, 7909, 1);        -- GE ELECTIVE
+
+-- Student 658
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID)
+VALUES
+
+    /* FALL 2025 */
+    (658, 3566, 2, 1),        -- ISAT B102 INTRO TO HTML & CSS
+    (658, 5997, 2, 2),        -- MATH B115 PRE-CALCULUS
+    (658, 1215, 2, 1),        -- ENGL B101 COMPOSITION AND RHETORIC
+    (658, 1446, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+    (658, 370, 2, 1),         -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2026 */
+    (658, 4066, 2, 1),        -- ISAT B104 COMPTR PROGRAMMING TECHNIQUES, PRACTICES, & TOOLS
+    (658, 7019, 2, 3),        -- MATH B141 CALCULUS I
+    (658, 7337, 2, 2),        -- ISAT B150 INTRO TO COMPUTER SCIENCE
+    (658, 3397, 2, 1),        -- ENGL B102 COMPOSITION AND LITERATURE
+    (658, 45, 2, 1);          -- GENERAL EDUCATION ELECTIVE
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES
+
+    /* SECOND YEAR ENROLLMENTS */
+    (658, 7179, 1),        -- ISAT B145 OOP I
+    (658, 8124, 1),        -- ISAT B201 INTRO TO COMPUTER SECURITY
+    (658, 9447, 1),        -- ISAT B211 DIGITAL LOGIC DESIGN
+    (658, 6221, 1),        -- GE NATURAL SCIENCE ELECTIVE WITH LAB
+    (658, 7909, 1);        -- GE ELECTIVE
+
+-- Student 659 
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID)
+VALUES
+
+    /* FALL 2025 */
+    (659, 3566, 2, 1),        -- ISAT B102 INTRO TO HTML & CSS
+    (659, 5997, 2, 2),        -- MATH B115 PRE-CALCULUS
+    (659, 1215, 2, 1),        -- ENGL B101 COMPOSITION AND RHETORIC
+    (659, 1446, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+    (659, 370, 2, 1),         -- GENERAL EDUCATION ELECTIVE
+    
+    /* SPRING 2026 */
+    (659, 4066, 2, 1),        -- ISAT B104 COMPTR PROGRAMMING TECHNIQUES, PRACTICES, & TOOLS
+    (659, 7019, 2, 3),        -- MATH B141 CALCULUS I
+    (659, 7337, 2, 2),        -- ISAT B150 INTRO TO COMPUTER SCIENCE
+    (659, 3397, 2, 1),        -- ENGL B102 COMPOSITION AND LITERATURE
+    (659, 45, 2, 1);          -- GENERAL EDUCATION ELECTIVE
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES
+
+    /* SECOND YEAR ENROLLMENTS */
+    (659, 7179, 1),        -- ISAT B145 OOP I
+    (659, 8124, 1),        -- ISAT B201 INTRO TO COMPUTER SECURITY
+    (659, 9447, 1),        -- ISAT B211 DIGITAL LOGIC DESIGN
+    (659, 6221, 1),        -- GE NATURAL SCIENCE ELECTIVE WITH LAB
+    (659, 7909, 1);        -- GE ELECTIVE
+
+-- Student 660
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID)
+VALUES
+
+    /* FALL 2025 */
+    (660, 3566, 2, 1),        -- ISAT B102 INTRO TO HTML & CSS
+    (660, 5997, 2, 2),        -- MATH B115 PRE-CALCULUS
+    (660, 1215, 2, 1),        -- ENGL B101 COMPOSITION AND RHETORIC
+    (660, 1446, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+    (660, 370, 2, 1),         -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2026 */
+    (660, 4066, 2, 1),        -- ISAT B104 COMPTR PROGRAMMING TECHNIQUES, PRACTICES, & TOOLS
+    (660, 7019, 2, 3),        -- MATH B141 CALCULUS I
+    (660, 7337, 2, 2),        -- ISAT B150 INTRO TO COMPUTER SCIENCE
+    (660, 3397, 2, 1),        -- ENGL B102 COMPOSITION AND LITERATURE
+    (660, 45, 2, 1);          -- GENERAL EDUCATION ELECTIVE
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES
+
+    /* SECOND YEAR ENROLLMENTS */
+    (660, 7179, 1),        -- ISAT B145 OOP I
+    (660, 8124, 1),        -- ISAT B201 INTRO TO COMPUTER SECURITY
+    (660, 9447, 1),        -- ISAT B211 DIGITAL LOGIC DESIGN
+    (660, 6221, 1),        -- GE NATURAL SCIENCE ELECTIVE WITH LAB
+    (660, 7909, 1);        -- GE ELECTIVE
+
+-- Student 661
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID)
+VALUES
+
+    /* FALL 2025 */
+    (661, 3566, 2, 1),        -- ISAT B102 INTRO TO HTML & CSS
+    (661, 5997, 2, 2),        -- MATH B115 PRE-CALCULUS
+    (661, 1215, 2, 1),        -- ENGL B101 COMPOSITION AND RHETORIC
+    (661, 1446, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+    (661, 370, 2, 1),         -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2026 */
+    (661, 4066, 2, 1),        -- ISAT B104 COMPTR PROGRAMMING TECHNIQUES, PRACTICES, & TOOLS
+    (661, 7019, 2, 3),        -- MATH B141 CALCULUS I
+    (661, 7337, 2, 2),        -- ISAT B150 INTRO TO COMPUTER SCIENCE
+    (661, 3397, 2, 1),        -- ENGL B102 COMPOSITION AND LITERATURE
+    (661, 45, 2, 1);          -- GENERAL EDUCATION ELECTIVE
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES
+
+    /* SECOND YEAR ENROLLMENTS */
+    (661, 7179, 1),        -- ISAT B145 OOP I
+    (661, 8124, 1),        -- ISAT B201 INTRO TO COMPUTER SECURITY
+    (661, 9447, 1),        -- ISAT B211 DIGITAL LOGIC DESIGN
+    (661, 6221, 1),        -- GE NATURAL SCIENCE ELECTIVE WITH LAB
+    (661, 7909, 1);        -- GE ELECTIVE
+
+-- Student 662 
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID)
+VALUES
+
+    /* FALL 2025 */
+    (662, 3566, 2, 1),        -- ISAT B102 INTRO TO HTML & CSS
+    (662, 5997, 2, 2),        -- MATH B115 PRE-CALCULUS
+    (662, 1215, 2, 1),        -- ENGL B101 COMPOSITION AND RHETORIC
+    (662, 1446, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+    (662, 370, 2, 1),         -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2026 */
+    (662, 4066, 2, 1),        -- ISAT B104 COMPTR PROGRAMMING TECHNIQUES, PRACTICES, & TOOLS
+    (662, 7019, 2, 3),        -- MATH B141 CALCULUS I
+    (662, 7337, 2, 2),        -- ISAT B150 INTRO TO COMPUTER SCIENCE
+    (662, 3397, 2, 1),        -- ENGL B102 COMPOSITION AND LITERATURE
+    (662, 45, 2, 1);          -- GENERAL EDUCATION ELECTIVE
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES
+
+    /* SECOND YEAR ENROLLMENTS */
+    (662, 7179, 1),        -- ISAT B145 OOP I
+    (662, 8124, 1),        -- ISAT B201 INTRO TO COMPUTER SECURITY
+    (662, 9447, 1),        -- ISAT B211 DIGITAL LOGIC DESIGN
+    (662, 6221, 1),        -- GE NATURAL SCIENCE ELECTIVE WITH LAB
+    (662, 7909, 1);        -- GE ELECTIVE
+
+-- Student 663
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID)
+VALUES
+
+    /* FALL 2025 */
+    (663, 3566, 2, 1),        -- ISAT B102 INTRO TO HTML & CSS
+    (663, 5997, 2, 2),        -- MATH B115 PRE-CALCULUS
+    (663, 1215, 2, 1),        -- ENGL B101 COMPOSITION AND RHETORIC
+    (663, 1446, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+    (663, 370, 2, 1),         -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2026 */
+    (663, 4066, 2, 1),        -- ISAT B104 COMPTR PROGRAMMING TECHNIQUES, PRACTICES, & TOOLS
+    (663, 7019, 2, 3),        -- MATH B141 CALCULUS I
+    (663, 7337, 2, 2),        -- ISAT B150 INTRO TO COMPUTER SCIENCE
+    (663, 3397, 2, 1),        -- ENGL B102 COMPOSITION AND LITERATURE
+    (663, 45, 2, 1);          -- GENERAL EDUCATION ELECTIVE
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES
+
+    /* SECOND YEAR ENROLLMENTS */
+    (663, 7179, 1),        -- ISAT B145 OOP I
+    (663, 8124, 1),        -- ISAT B201 INTRO TO COMPUTER SECURITY
+    (663, 9447, 1),        -- ISAT B211 DIGITAL LOGIC DESIGN
+    (663, 6221, 1),        -- GE NATURAL SCIENCE ELECTIVE WITH LAB
+    (663, 7909, 1);        -- GE ELECTIVE
+
+-- Student 664
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID)
+VALUES
+
+    /* FALL 2025 */
+    (664, 3566, 2, 1),        -- ISAT B102 INTRO TO HTML & CSS
+    (664, 5997, 2, 2),        -- MATH B115 PRE-CALCULUS
+    (664, 1215, 2, 1),        -- ENGL B101 COMPOSITION AND RHETORIC
+    (664, 1446, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+    (664, 370, 2, 1),         -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2026 */
+    (664, 4066, 2, 1),        -- ISAT B104 COMPTR PROGRAMMING TECHNIQUES, PRACTICES, & TOOLS
+    (664, 7019, 2, 3),        -- MATH B141 CALCULUS I
+    (664, 7337, 2, 2),        -- ISAT B150 INTRO TO COMPUTER SCIENCE
+    (664, 3397, 2, 1),        -- ENGL B102 COMPOSITION AND LITERATURE
+    (664, 45, 2, 1)         -- GENERAL EDUCATION ELECTIVE
+
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES
+    
+    /* SECOND YEAR ENROLLMENTS */
+    (664, 7179, 1),        -- ISAT B145 OOP I
+    (664, 8124, 1),        -- ISAT B201 INTRO TO COMPUTER SECURITY
+    (664, 9447, 1),        -- ISAT B211 DIGITAL LOGIC DESIGN
+    (664, 6221, 1),        -- GE NATURAL SCIENCE ELECTIVE WITH LAB
+    (664, 7909, 1);        -- GE ELECTIVE
+
+/* ===========================
+		SOPHMORE ISAT
+================================ */
+
+-- STUDENT 665
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID)
+VALUES
+
+    /* FIRST YEAR ENROLLMENTS */
+
+    /* FALL 2024 */
+    (665, 3564, 2, 2),        -- ISAT B102 INTRO TO HTML & CSS
+    (665, 5990, 2, 1),        -- MATH B115 PRE-CALCULUS
+    (665, 1124, 2, 1),        -- ENGL B101 COMPOSITION AND RHETORIC
+    (665, 1444, 2, 3),        -- GENERAL EDUCATION ELECTIVE
+    (665, 13, 2, 1),          -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2025 */
+    (665, 4064, 2, 2),        -- ISAT B104 COMPTR PROGRAMMING TECHNIQUES, PRACTICES, & TOOLS
+    (665, 7016, 2, 1),        -- MATH B141 CALCULUS I
+    (665, 7347, 2, 2),        -- ISAT B150 INTRO TO COMPUTER SCIENCE
+    (665, 3359, 2, 2),        -- ENGL B102 COMPOSITION AND LITERATURE
+    (665, 7922, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+
+    /* SECOND YEAR ENROLLMENTS */
+
+    /* FALL 2025 */
+    (665, 7177, 2, 2),        -- ISAT B145 OBJECT-ORIENTED PROGRAMMING
+    (665, 8122, 2, 3),        -- ISAT B201 INTRO TO COMPUTER SECURITY
+    (665, 9445, 2, 2),        -- ISAT B211 DIGITAL LOGIC DESIGN
+    (665, 4929, 2, 1),        -- GENERAL EDUCATION ELECTIVE (WITH LAB)
+    (665, 45, 2, 1),          -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2026 */
+    (665, 7226, 2, 1),        -- ISAT B146 OBJECT-ORIENTED PROGRAMMING II
+    (665, 9034, 2, 3),        -- ISAT B207 COMPUTER SYSTEM ADMINISTRATION
+    (665, 9565, 2, 2),        -- ISAT B212 INTRO TO COMPUTER ARCHITECTURE
+    (665, 4913, 2, 1),        -- GE NATURAL SCIENCE ELECTIVE
+    (665, 10851, 2, 1);       -- STAT B240 FUNDAMENTAL OF PROBABILITY & STATISTICS
+
+/* UP COMING CLASS */
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES
+    /* FALL 2026 */
+    (665, 14229, 1),       -- ISAT B320 DATABASE MANAGEMENT SYSTEMS I
+    (665, 17155, 1),       -- MGMT B371 PRINCIPLE OF MANAGEMENT AND LEADERSHIP
+    (665, 16233, 1),       -- ISAT B350 INTRODUCTION TO DATA STRUCTURES AND ALGORITHMS
+    (665, 2171, 1),        -- GE EDUCATION (GE) ELECTIVE
+    (665, 14013, 1);       -- ISAT B317 DIGITAL FORENSICS
+
+
+-- STUDENT 666
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID)
+VALUES
+
+    /* FIRST YEAR ENROLLMENTS */
+
+    /* FALL 2024 */
+    (666, 3564, 2, 2),        -- ISAT B102 INTRO TO HTML & CSS
+    (666, 5990, 2, 1),        -- MATH B115 PRE-CALCULUS
+    (666, 1124, 2, 3),        -- ENGL B101 COMPOSITION AND RHETORIC
+    (666, 1444, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+    (666, 13, 2, 1),          -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2025 */
+    (666, 4064, 2, 1),        -- ISAT B104 COMPTR PROGRAMMING TECHNIQUES, PRACTICES, & TOOLS
+    (666, 7016, 2, 3),        -- MATH B141 CALCULUS I
+    (666, 7347, 2, 2),        -- ISAT B150 INTRO TO COMPUTER SCIENCE
+    (666, 3359, 2, 1),        -- ENGL B102 COMPOSITION AND LITERATURE
+    (666, 7922, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+
+    /* SECOND YEAR ENROLLMENTS */
+
+    /* FALL 2025 */
+    (666, 7177, 2, 1),        -- ISAT B145 OBJECT-ORIENTED PROGRAMMING
+    (666, 8122, 2, 2),        -- ISAT B201 INTRO TO COMPUTER SECURITY
+    (666, 9445, 2, 1),        -- ISAT B211 DIGITAL LOGIC DESIGN
+    (666, 4929, 2, 2),        -- GENERAL EDUCATION ELECTIVE (WITH LAB)
+    (666, 45, 2, 1),          -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2026 */
+    (666, 7226, 2, 1),        -- ISAT B146 OBJECT-ORIENTED PROGRAMMING II
+    (666, 9034, 2, 3),        -- ISAT B207 COMPUTER SYSTEM ADMINISTRATION
+    (666, 9565, 2, 2),        -- ISAT B212 INTRO TO COMPUTER ARCHITECTURE
+    (666, 4913, 2, 1),        -- GE NATURAL SCIENCE ELECTIVE
+    (666, 10851, 2, 1);       -- STAT B240 FUNDAMENTAL OF PROBABILITY & STATISTICS
+
+/* UP COMING CLASS */
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES
+    /* FALL 2026 */
+    (666, 14229, 1),       -- ISAT B320 DATABASE MANAGEMENT SYSTEMS I
+    (666, 17155, 1),       -- MGMT B371 PRINCIPLE OF MANAGEMENT AND LEADERSHIP
+    (666, 16233, 1),       -- ISAT B350 INTRODUCTION TO DATA STRUCTURES AND ALGORITHMS
+    (666, 2171, 1),        -- GE EDUCATION (GE) ELECTIVE
+    (666, 14013, 1);       -- ISAT B317 DIGITAL FORENSICS
+
+
+-- STUDENT 667
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID)
+VALUES
+
+    /* FIRST YEAR ENROLLMENTS */
+
+    /* FALL 2024 */
+    (667, 3564, 2, 1),        -- ISAT B102 INTRO TO HTML & CSS
+    (667, 5990, 2, 1),        -- MATH B115 PRE-CALCULUS
+    (667, 1124, 2, 1),        -- ENGL B101 COMPOSITION AND RHETORIC
+    (667, 1444, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+    (667, 13, 2, 1),          -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2025 */
+    (667, 4064, 2, 1),        -- ISAT B104 COMPTR PROGRAMMING TECHNIQUES, PRACTICES, & TOOLS
+    (667, 7016, 2, 3),        -- MATH B141 CALCULUS I
+    (667, 7347, 2, 2),        -- ISAT B150 INTRO TO COMPUTER SCIENCE
+    (667, 3359, 2, 1),        -- ENGL B102 COMPOSITION AND LITERATURE
+    (667, 7922, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+
+    /* SECOND YEAR ENROLLMENTS */
+
+    /* FALL 2025 */
+    (667, 7177, 2, 1),        -- ISAT B145 OBJECT-ORIENTED PROGRAMMING
+    (667, 8122, 2, 1),        -- ISAT B201 INTRO TO COMPUTER SECURITY
+    (667, 9445, 2, 1),        -- ISAT B211 DIGITAL LOGIC DESIGN
+    (667, 4929, 2, 1),        -- GENERAL EDUCATION ELECTIVE (WITH LAB)
+    (667, 45, 2, 1),          -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2026 */
+    (667, 7226, 2, 1),        -- ISAT B146 OBJECT-ORIENTED PROGRAMMING II
+    (667, 9034, 2, 3),        -- ISAT B207 COMPUTER SYSTEM ADMINISTRATION
+    (667, 9565, 2, 2),        -- ISAT B212 INTRO TO COMPUTER ARCHITECTURE
+    (667, 4913, 2, 1),        -- GE NATURAL SCIENCE ELECTIVE
+    (667, 10851, 2, 1);       -- STAT B240 FUNDAMENTAL OF PROBABILITY & STATISTICS
+
+/* UP COMING CLASS */
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES
+    /* FALL 2026 */
+    (667, 14229, 1),       -- ISAT B320 DATABASE MANAGEMENT SYSTEMS I
+    (667, 17155, 1),       -- MGMT B371 PRINCIPLE OF MANAGEMENT AND LEADERSHIP
+    (667, 16233, 1),       -- ISAT B350 INTRODUCTION TO DATA STRUCTURES AND ALGORITHMS
+    (667, 2171, 1),        -- GE EDUCATION (GE) ELECTIVE
+    (667, 14013, 1);       -- ISAT B317 DIGITAL FORENSICS
+
+
+-- STUDENT 668
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID)
+VALUES
+
+    /* FIRST YEAR ENROLLMENTS */
+
+    /* FALL 2024 */
+    (668, 3564, 2, 1),        -- ISAT B102 INTRO TO HTML & CSS
+    (668, 5990, 2, 1),        -- MATH B115 PRE-CALCULUS
+    (668, 1124, 2, 1),        -- ENGL B101 COMPOSITION AND RHETORIC
+    (668, 1444, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+    (668, 13, 2, 1),          -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2025 */
+    (668, 4064, 2, 1),        -- ISAT B104 COMPTR PROGRAMMING TECHNIQUES, PRACTICES, & TOOLS
+    (668, 7016, 2, 3),        -- MATH B141 CALCULUS I
+    (668, 7347, 2, 2),        -- ISAT B150 INTRO TO COMPUTER SCIENCE
+    (668, 3359, 2, 1),        -- ENGL B102 COMPOSITION AND LITERATURE
+    (668, 7922, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+
+    /* SECOND YEAR ENROLLMENTS */
+
+    /* FALL 2025 */
+    (668, 7177, 2, 2),        -- ISAT B145 OBJECT-ORIENTED PROGRAMMING
+    (668, 8122, 2, 1),        -- ISAT B201 INTRO TO COMPUTER SECURITY
+    (668, 9445, 2, 2),        -- ISAT B211 DIGITAL LOGIC DESIGN
+    (668, 4929, 2, 1),        -- GENERAL EDUCATION ELECTIVE (WITH LAB)
+    (668, 45, 2, 1),          -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2026 */
+    (668, 7226, 2, 2),        -- ISAT B146 OBJECT-ORIENTED PROGRAMMING II
+    (668, 9034, 2, 3),        -- ISAT B207 COMPUTER SYSTEM ADMINISTRATION
+    (668, 9565, 2, 2),        -- ISAT B212 INTRO TO COMPUTER ARCHITECTURE
+    (668, 4913, 2, 1),        -- GE NATURAL SCIENCE ELECTIVE
+    (668, 10851, 2, 1);       -- STAT B240 FUNDAMENTAL OF PROBABILITY & STATISTICS
+
+/* UP COMING CLASS */
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES
+    /* FALL 2026 */
+    (668, 14229, 1),       -- ISAT B320 DATABASE MANAGEMENT SYSTEMS I
+    (668, 17155, 1),       -- MGMT B371 PRINCIPLE OF MANAGEMENT AND LEADERSHIP
+    (668, 16233, 1),       -- ISAT B350 INTRODUCTION TO DATA STRUCTURES AND ALGORITHMS
+    (668, 2171, 1),        -- GE EDUCATION (GE) ELECTIVE
+    (668, 14013, 1);       -- ISAT B317 DIGITAL FORENSICS
+
+
+-- STUDENT 669
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID)
+VALUES
+
+    /* FIRST YEAR ENROLLMENTS */
+
+    /* FALL 2024 */
+    (669, 3564, 2, 1),        -- ISAT B102 INTRO TO HTML & CSS
+    (669, 5990, 2, 3),        -- MATH B115 PRE-CALCULUS
+    (669, 1124, 2, 1),        -- ENGL B101 COMPOSITION AND RHETORIC
+    (669, 1444, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+    (669, 13, 2, 1),          -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2025 */
+    (669, 4064, 2, 1),        -- ISAT B104 COMPTR PROGRAMMING TECHNIQUES, PRACTICES, & TOOLS
+    (669, 7016, 2, 3),        -- MATH B141 CALCULUS I
+    (669, 7347, 2, 2),        -- ISAT B150 INTRO TO COMPUTER SCIENCE
+    (669, 3359, 2, 1),        -- ENGL B102 COMPOSITION AND LITERATURE
+    (669, 7922, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+
+    /* SECOND YEAR ENROLLMENTS */
+
+    /* FALL 2025 */
+    (669, 7177, 2, 1),        -- ISAT B145 OBJECT-ORIENTED PROGRAMMING
+    (669, 8122, 2, 2),        -- ISAT B201 INTRO TO COMPUTER SECURITY
+    (669, 9445, 2, 1),        -- ISAT B211 DIGITAL LOGIC DESIGN
+    (669, 4929, 2, 2),        -- GENERAL EDUCATION ELECTIVE (WITH LAB)
+    (669, 45, 2, 1),          -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2026 */
+    (669, 7226, 2, 1),        -- ISAT B146 OBJECT-ORIENTED PROGRAMMING II
+    (669, 9034, 2, 3),        -- ISAT B207 COMPUTER SYSTEM ADMINISTRATION
+    (669, 9565, 2, 2),        -- ISAT B212 INTRO TO COMPUTER ARCHITECTURE
+    (669, 4913, 2, 1),        -- GE NATURAL SCIENCE ELECTIVE
+    (669, 10851, 2, 1);       -- STAT B240 FUNDAMENTAL OF PROBABILITY & STATISTICS
+
+/* UP COMING CLASS */
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES
+    /* FALL 2026 */
+    (669, 14229, 1),       -- ISAT B320 DATABASE MANAGEMENT SYSTEMS I
+    (669, 17155, 1),       -- MGMT B371 PRINCIPLE OF MANAGEMENT AND LEADERSHIP
+    (669, 16233, 1),       -- ISAT B350 INTRODUCTION TO DATA STRUCTURES AND ALGORITHMS
+    (669, 2171, 1),        -- GE EDUCATION (GE) ELECTIVE
+    (669, 14013, 1);       -- ISAT B317 DIGITAL FORENSICS
+
+
+-- STUDENT 670
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID)
+VALUES
+
+    /* FIRST YEAR ENROLLMENTS */
+
+    /* FALL 2024 */
+    (670, 3564, 2, 1),        -- ISAT B102 INTRO TO HTML & CSS
+    (670, 5990, 2, 3),        -- MATH B115 PRE-CALCULUS
+    (670, 1124, 2, 1),        -- ENGL B101 COMPOSITION AND RHETORIC
+    (670, 1444, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+    (670, 13, 2, 1),          -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2025 */
+    (670, 4064, 2, 3),        -- ISAT B104 COMPTR PROGRAMMING TECHNIQUES, PRACTICES, & TOOLS
+    (670, 7016, 2, 3),        -- MATH B141 CALCULUS I
+    (670, 7347, 2, 2),        -- ISAT B150 INTRO TO COMPUTER SCIENCE
+    (670, 3359, 2, 2),        -- ENGL B102 COMPOSITION AND LITERATURE
+    (670, 7922, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+
+    /* SECOND YEAR ENROLLMENTS */
+
+    /* FALL 2025 */
+    (670, 7177, 2, 1),        -- ISAT B145 OBJECT-ORIENTED PROGRAMMING
+    (670, 8122, 2, 1),        -- ISAT B201 INTRO TO COMPUTER SECURITY
+    (670, 9445, 2, 1),        -- ISAT B211 DIGITAL LOGIC DESIGN
+    (670, 4929, 2, 1),        -- GENERAL EDUCATION ELECTIVE (WITH LAB)
+    (670, 45, 2, 2),          -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2026 */
+    (670, 7226, 2, 2),        -- ISAT B146 OBJECT-ORIENTED PROGRAMMING II
+    (670, 9034, 2, 3),        -- ISAT B207 COMPUTER SYSTEM ADMINISTRATION
+    (670, 9565, 2, 2),        -- ISAT B212 INTRO TO COMPUTER ARCHITECTURE
+    (670, 4913, 2, 2),        -- GE NATURAL SCIENCE ELECTIVE
+    (670, 10851, 2, 1);       -- STAT B240 FUNDAMENTAL OF PROBABILITY & STATISTICS
+
+/* UP COMING CLASS */
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES
+    /* FALL 2026 */
+    (670, 14229, 1),       -- ISAT B320 DATABASE MANAGEMENT SYSTEMS I
+    (670, 17155, 1),       -- MGMT B371 PRINCIPLE OF MANAGEMENT AND LEADERSHIP
+    (670, 16233, 1),       -- ISAT B350 INTRODUCTION TO DATA STRUCTURES AND ALGORITHMS
+    (670, 2171, 1),        -- GE EDUCATION (GE) ELECTIVE
+    (670, 14013, 1);       -- ISAT B317 DIGITAL FORENSICS
+
+
+-- STUDENT 671
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID)
+VALUES
+
+    /* FIRST YEAR ENROLLMENTS */
+
+    /* FALL 2024 */
+    (671, 3564, 2, 2),        -- ISAT B102 INTRO TO HTML & CSS
+    (671, 5990, 2, 1),        -- MATH B115 PRE-CALCULUS
+    (671, 1124, 2, 2),        -- ENGL B101 COMPOSITION AND RHETORIC
+    (671, 1444, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+    (671, 13, 2, 1),          -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2025 */
+    (671, 4064, 2, 1),        -- ISAT B104 COMPTR PROGRAMMING TECHNIQUES, PRACTICES, & TOOLS
+    (671, 7016, 2, 3),        -- MATH B141 CALCULUS I
+    (671, 7347, 2, 2),        -- ISAT B150 INTRO TO COMPUTER SCIENCE
+    (671, 3359, 2, 2),        -- ENGL B102 COMPOSITION AND LITERATURE
+    (671, 7922, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+
+    /* SECOND YEAR ENROLLMENTS */
+
+    /* FALL 2025 */
+    (671, 7177, 2, 1),        -- ISAT B145 OBJECT-ORIENTED PROGRAMMING
+    (671, 8122, 2, 1),        -- ISAT B201 INTRO TO COMPUTER SECURITY
+    (671, 9445, 2, 2),        -- ISAT B211 DIGITAL LOGIC DESIGN
+    (671, 4929, 2, 2),        -- GENERAL EDUCATION ELECTIVE (WITH LAB)
+    (671, 45, 2, 1),          -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2026 */
+    (671, 7226, 2, 1),        -- ISAT B146 OBJECT-ORIENTED PROGRAMMING II
+    (671, 9034, 2, 3),        -- ISAT B207 COMPUTER SYSTEM ADMINISTRATION
+    (671, 9565, 2, 2),        -- ISAT B212 INTRO TO COMPUTER ARCHITECTURE
+    (671, 4913, 2, 1),        -- GE NATURAL SCIENCE ELECTIVE
+    (671, 10851, 2, 2);       -- STAT B240 FUNDAMENTAL OF PROBABILITY & STATISTICS
+
+/* UP COMING CLASS */
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES
+    /* FALL 2026 */
+    (671, 14229, 1),       -- ISAT B320 DATABASE MANAGEMENT SYSTEMS I
+    (671, 17155, 1),       -- MGMT B371 PRINCIPLE OF MANAGEMENT AND LEADERSHIP
+    (671, 16233, 1),       -- ISAT B350 INTRODUCTION TO DATA STRUCTURES AND ALGORITHMS
+    (671, 2171, 1),        -- GE EDUCATION (GE) ELECTIVE
+    (671, 14013, 1);       -- ISAT B317 DIGITAL FORENSICS
+
+
+-- STUDENT 672
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID)
+VALUES
+
+    /* FIRST YEAR ENROLLMENTS */
+
+    /* FALL 2024 */
+    (672, 3564, 2, 1),        -- ISAT B102 INTRO TO HTML & CSS
+    (672, 5990, 2, 3),        -- MATH B115 PRE-CALCULUS
+    (672, 1124, 2, 2),        -- ENGL B101 COMPOSITION AND RHETORIC
+    (672, 1444, 2, 2),        -- GENERAL EDUCATION ELECTIVE
+    (672, 13, 2, 1),          -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2025 */
+    (672, 4064, 2, 1),        -- ISAT B104 COMPTR PROGRAMMING TECHNIQUES, PRACTICES, & TOOLS
+    (672, 7016, 2, 3),        -- MATH B141 CALCULUS I
+    (672, 7347, 2, 2),        -- ISAT B150 INTRO TO COMPUTER SCIENCE
+    (672, 3359, 2, 1),        -- ENGL B102 COMPOSITION AND LITERATURE
+    (672, 7922, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+
+    /* SECOND YEAR ENROLLMENTS */
+
+    /* FALL 2025 */
+    (672, 7177, 2, 1),        -- ISAT B145 OBJECT-ORIENTED PROGRAMMING
+    (672, 8122, 2, 1),        -- ISAT B201 INTRO TO COMPUTER SECURITY
+    (672, 9445, 2, 1),        -- ISAT B211 DIGITAL LOGIC DESIGN
+    (672, 4929, 2, 1),        -- GENERAL EDUCATION ELECTIVE (WITH LAB)
+    (672, 45, 2, 1),          -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2026 */
+    (672, 7226, 2, 1),        -- ISAT B146 OBJECT-ORIENTED PROGRAMMING II
+    (672, 9034, 2, 3),        -- ISAT B207 COMPUTER SYSTEM ADMINISTRATION
+    (672, 9565, 2, 2),        -- ISAT B212 INTRO TO COMPUTER ARCHITECTURE
+    (672, 4913, 2, 1),        -- GE NATURAL SCIENCE ELECTIVE
+    (672, 10851, 2, 1);       -- STAT B240 FUNDAMENTAL OF PROBABILITY & STATISTICS
+
+/* UP COMING CLASS */
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES
+    /* FALL 2026 */
+    (672, 14229, 1),       -- ISAT B320 DATABASE MANAGEMENT SYSTEMS I
+    (672, 17155, 1),       -- MGMT B371 PRINCIPLE OF MANAGEMENT AND LEADERSHIP
+    (672, 16233, 1),       -- ISAT B350 INTRODUCTION TO DATA STRUCTURES AND ALGORITHMS
+    (672, 2171, 1),        -- GE EDUCATION (GE) ELECTIVE
+    (672, 14013, 1);       -- ISAT B317 DIGITAL FORENSICS
+
+
+-- STUDENT 673
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID)
+VALUES
+
+    /* FIRST YEAR ENROLLMENTS */
+
+    /* FALL 2024 */
+    (673, 3564, 2, 1),        -- ISAT B102 INTRO TO HTML & CSS
+    (673, 5990, 2, 1),        -- MATH B115 PRE-CALCULUS
+    (673, 1124, 2, 1),        -- ENGL B101 COMPOSITION AND RHETORIC
+    (673, 1444, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+    (673, 13, 2, 1),          -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2025 */
+    (673, 4064, 2, 1),        -- ISAT B104 COMPTR PROGRAMMING TECHNIQUES, PRACTICES, & TOOLS
+    (673, 7016, 2, 3),        -- MATH B141 CALCULUS I
+    (673, 7347, 2, 2),        -- ISAT B150 INTRO TO COMPUTER SCIENCE
+    (673, 3359, 2, 1),        -- ENGL B102 COMPOSITION AND LITERATURE
+    (673, 7922, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+
+    /* SECOND YEAR ENROLLMENTS */
+
+    /* FALL 2025 */
+    (673, 7177, 2, 1),        -- ISAT B145 OBJECT-ORIENTED PROGRAMMING
+    (673, 8122, 2, 1),        -- ISAT B201 INTRO TO COMPUTER SECURITY
+    (673, 9445, 2, 1),        -- ISAT B211 DIGITAL LOGIC DESIGN
+    (673, 4929, 2, 1),        -- GENERAL EDUCATION ELECTIVE (WITH LAB)
+    (673, 45, 2, 1),          -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2026 */
+    (673, 7226, 2, 1),        -- ISAT B146 OBJECT-ORIENTED PROGRAMMING II
+    (673, 9034, 2, 3),        -- ISAT B207 COMPUTER SYSTEM ADMINISTRATION
+    (673, 9565, 2, 2),        -- ISAT B212 INTRO TO COMPUTER ARCHITECTURE
+    (673, 4913, 2, 1),        -- GE NATURAL SCIENCE ELECTIVE
+    (673, 10851, 2, 1);       -- STAT B240 FUNDAMENTAL OF PROBABILITY & STATISTICS
+
+/* UP COMING CLASS */
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES
+    /* FALL 2026 */
+    (673, 14229, 1),       -- ISAT B320 DATABASE MANAGEMENT SYSTEMS I
+    (673, 17155, 1),       -- MGMT B371 PRINCIPLE OF MANAGEMENT AND LEADERSHIP
+    (673, 16233, 1),       -- ISAT B350 INTRODUCTION TO DATA STRUCTURES AND ALGORITHMS
+    (673, 2171, 1),        -- GE EDUCATION (GE) ELECTIVE
+    (673, 14013, 1);       -- ISAT B317 DIGITAL FORENSICS
+
+
+-- STUDENT 674
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID)
+VALUES
+
+    /* FIRST YEAR ENROLLMENTS */
+
+    /* FALL 2024 */
+    (674, 3564, 2, 1),        -- ISAT B102 INTRO TO HTML & CSS
+    (674, 5990, 2, 1),        -- MATH B115 PRE-CALCULUS
+    (674, 1124, 2, 1),        -- ENGL B101 COMPOSITION AND RHETORIC
+    (674, 1444, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+    (674, 13, 2, 1),          -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2025 */
+    (674, 4064, 2, 1),        -- ISAT B104 COMPTR PROGRAMMING TECHNIQUES, PRACTICES, & TOOLS
+    (674, 7016, 2, 3),        -- MATH B141 CALCULUS I
+    (674, 7347, 2, 2),        -- ISAT B150 INTRO TO COMPUTER SCIENCE
+    (674, 3359, 2, 1),        -- ENGL B102 COMPOSITION AND LITERATURE
+    (674, 7922, 2, 1),        -- GENERAL EDUCATION ELECTIVE
+
+    /* SECOND YEAR ENROLLMENTS */
+
+    /* FALL 2025 */
+    (674, 7177, 2, 1),        -- ISAT B145 OBJECT-ORIENTED PROGRAMMING
+    (674, 8122, 2, 1),        -- ISAT B201 INTRO TO COMPUTER SECURITY
+    (674, 9445, 2, 1),        -- ISAT B211 DIGITAL LOGIC DESIGN
+    (674, 4929, 2, 1),        -- GENERAL EDUCATION ELECTIVE (WITH LAB)
+    (674, 45, 2, 1),          -- GENERAL EDUCATION ELECTIVE
+
+    /* SPRING 2026 */
+    (674, 7226, 2, 1),        -- ISAT B146 OBJECT-ORIENTED PROGRAMMING II
+    (674, 9034, 2, 3),        -- ISAT B207 COMPUTER SYSTEM ADMINISTRATION
+    (674, 9565, 2, 2),        -- ISAT B212 INTRO TO COMPUTER ARCHITECTURE
+    (674, 4913, 2, 1),        -- GE NATURAL SCIENCE ELECTIVE
+    (674, 10851, 2, 1);       -- STAT B240 FUNDAMENTAL OF PROBABILITY & STATISTICS
+
+/* UP COMING CLASS */
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
+VALUES
+    /* FALL 2026 */
+    (674, 14229, 1),       -- ISAT B320 DATABASE MANAGEMENT SYSTEMS I
+    (674, 17155, 1),       -- MGMT B371 PRINCIPLE OF MANAGEMENT AND LEADERSHIP
+    (674, 16233, 1),       -- ISAT B350 INTRODUCTION TO DATA STRUCTURES AND ALGORITHMS
+    (674, 2171, 1),        -- GE EDUCATION (GE) ELECTIVE
+    (674, 14013, 1);       -- ISAT B317 DIGITAL FORENSICS
+
+
+select *
+from Persons
+where ProfessorID is null 
+	and ClassificationID = 2
+	and Major = 'ISAT'
+
+select *
+from EnrollmentStatuses
+
+SELECT
+	p.PersonalID,
+    p.FirstName,
+    p.LastName,
+    e.*
+FROM Enrollments AS e
+JOIN Persons AS p
+    ON p.PersonalID = e.PersonalID
+
+SELECT *
+FROM Enrollments
+
 
 /* ==================================================================
 		NOTES
@@ -463,67 +1479,7 @@ ALTER TABLE StudentTerms ADD StartDate DATE;
 GO
 
 -- 2. Fill in a start date for each term
---    (dates only need to be in the right order, not exact)
-UPDATE t
-SET StartDate = d.StartDate
-FROM StudentTerms AS t
-JOIN (VALUES
-    ('Fall 2013',   '2013-08-15'),
 
-    ('Spring 2014', '2014-01-10'),
-    ('Summer 2014', '2014-05-20'),
-    ('Fall 2014',   '2014-08-15'),
-
-    ('Spring 2015', '2015-01-10'),
-    ('Summer 2015', '2015-05-20'),
-    ('Fall 2015',   '2015-08-15'),
-
-    ('Spring 2016', '2016-01-10'),
-    ('Summer 2016', '2016-05-20'),
-    ('Fall 2016',   '2016-08-15'),
-
-    ('Spring 2017', '2017-01-10'),
-    ('Summer 2017', '2017-05-20'),
-    ('Fall 2017',   '2017-08-15'),
-
-    ('Spring 2018', '2018-01-10'),
-    ('Summer 2018', '2018-05-20'),
-    ('Fall 2018',   '2018-08-15'),
-
-    ('Spring 2019', '2019-01-10'),
-    ('Summer 2019', '2019-05-20'),
-    ('Fall 2019',   '2019-08-15'),
-
-    ('Spring 2020', '2020-01-10'),
-    ('Summer 2020', '2020-05-20'),
-    ('Fall 2020',   '2020-08-15'),
-
-    ('Spring 2021', '2021-01-10'),
-    ('Summer 2021', '2021-05-20'),
-    ('Fall 2021',   '2021-08-15'),
-
-    ('Spring 2022', '2022-01-10'),
-    ('Summer 2022', '2022-05-20'),
-    ('Fall 2022',   '2022-08-15'),
-
-    ('Spring 2023', '2023-01-10'),
-    ('Summer 2023', '2023-05-20'),
-    ('Fall 2023',   '2023-08-15'),
-
-    ('Spring 2024', '2024-01-10'),
-    ('Summer 2024', '2024-05-20'),
-    ('Fall 2024',   '2024-08-15'),
-
-    ('Spring 2025', '2025-01-10'),
-    ('Summer 2025', '2025-05-20'),
-    ('Fall 2025',   '2025-08-15'),
-
-    ('Spring 2026', '2026-01-10'),
-    ('Summer 2026', '2026-05-20'),
-    ('Fall 2026',   '2026-08-15')
-) AS d(Description, StartDate)
-    ON d.Description = t.Description;
-GO
 
 /* Run these to add Term ID 
 ALTER TABLE CourseOfferings ADD TermID INT;
