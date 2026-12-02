@@ -269,7 +269,7 @@ SELECT
 FROM CourseOfferings AS co
 JOIN Courses AS c       ON c.CourseID = co.CourseID
 JOIN StudentTerms AS t  ON t.TermID = co.TermID
-WHERE c.CourseSubject = 'ISAT'  AND t.TermID = 27    
+WHERE c.CourseSubject = 'SPAN'  AND t.TermID = 14   
 ORDER BY t.StartDate, c.CourseNum;
 
 SELECT *
@@ -856,3 +856,4 @@ JOIN StudentTerms AS t  ON t.TermID = co.TermID
 WHERE t.StartDate BETWEEN '2022-08-01' AND '2026-12-31'
   AND t.Description NOT LIKE 'Summer%'
 ORDER BY t.StartDate, c.CourseSubject, c.CourseNum, co.CourseOfferingID;
+

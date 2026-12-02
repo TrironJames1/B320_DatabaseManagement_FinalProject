@@ -504,6 +504,9 @@ JOIN Classifications cl ON cl.StudentClassificationDescription = c.Descr;
    All classes Enrolled (status 1), no grades yet.
    ================================================================== */
 
+/*
+ CORRECT COMMENT OUT INCOMING STUDENTS AND MOVE THE STUDENT ID UP 10  FOR EACH GROUP
+*/
 -- STUDENT 645 (INCOMING ISAT STUDENT 1)
 INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID)
 VALUES
@@ -5511,6 +5514,23 @@ VALUES
     (824, 3551, 2, 2),        -- FREE ELECTIVE: HIST B102 EURO CIV FROM THE MID-17TH CEN
     (824, 45, 2, 2);          -- GE ELECTIVE: ARTS B100 WORKSHOP FOR NON-MAJORS
 
+
+-- 2 Professors are taking couuses
+    -- Dr. Erdei took Spanish I last semester and is taking Spanish I this semester
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID)
+VALUES
+
+    (236, 2042, 2, 3),      -- SPANISH I: SPRING 2026
+    (236, 2058, 2, 2)       -- SPANISH II: FALL 2026
+ 
+    -- Dr. Pawelek  took ISAT B104 2 years ago, ISAT B320 and ISAT B145
+INSERT INTO Enrollments (PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID)
+VALUES
+
+    (236, 2042, 2, 3),      -- ISAT  B104 2 YEARS AGO
+    (236, 2042, 2, 3),      -- ISAT B320: LAST YEAR
+    (236, 2058, 2, 2)       -- ISAT B145: LAST YEAR
+    
 
 /* ==================================================================
 		NOTES
