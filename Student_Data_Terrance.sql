@@ -4,8 +4,8 @@
 	Assignment: Student Mock Data
 ========================================== */
 
-select *
-from [STUDENT_MOCK_DATA]
+	select *
+	from [STUDENT_MOCK_DATA]
 
 -- Create Incoming students
 -- There are 10 incoming students for each major

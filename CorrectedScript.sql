@@ -97,8 +97,7 @@ GO
 -- Terrance
 CREATE TABLE Classifications (
 	ClassificationID INT IDENTITY(1,1) PRIMARY KEY,
-	StudentClassificationDescription VARCHAR(MAX),
-	StudentType VARCHAR(MAX)
+	StudentClassificationDescription VARCHAR(MAX)
 );
 GO
 
@@ -180,17 +179,16 @@ GO
 -- Students point back at Enrollments made a circular reference.
 CREATE TABLE Students (
 	StudentID INT IDENTITY(1,1) PRIMARY KEY,
+	USCBID VARCHAR(20),
 	FirstName VARCHAR(50),
 	LastName VARCHAR(50),
-	[Address] VARCHAR(50),
-	[State] CHAR(2),
-	[City] VARCHAR(50),
-	StudentType VARCHAR(50),
-	RestrictionID INT,           -- was VARCHAR(MAX); must match Restrictions.RestrictionID (INT)
 	DegreeID INT,                -- was VARCHAR(MAX); must match Degrees.DegreeID (INT)
 	StudentClassificationID INT NOT NULL,
-	DegreeProgramPlanID INT NOT NULL,
-
+	Major VARCHAR(MAX),
+	Minor VARCHAR(MAX),
+	Concentration VARCHAR(MAX),
+	RestrictionID INT,           -- was VARCHAR(MAX); must match Restrictions.RestrictionID (INT)
+	
 	CONSTRAINT FK_Students_RestrictionID
 	FOREIGN KEY (RestrictionID) REFERENCES Restrictions(RestrictionID),
 
@@ -198,14 +196,12 @@ CREATE TABLE Students (
 	FOREIGN KEY (DegreeID) REFERENCES [Degrees](DegreeID),
 
 	CONSTRAINT FK_Students_StudentClassificationID
-	FOREIGN KEY (StudentClassificationID) REFERENCES Classifications(ClassificationID),
-
-	CONSTRAINT FK_Students_DegreeProgramPlanID
-	FOREIGN KEY (DegreeProgramPlanID) REFERENCES DegreeProgramPlans(DegreeProgramPlanID)
+	FOREIGN KEY (StudentClassificationID) REFERENCES Classifications(ClassificationID)
 );
 GO
 
-
+select *
+from Students
 
 -- TRIRON
 CREATE TABLE Enrollments (

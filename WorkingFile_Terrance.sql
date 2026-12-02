@@ -5,6 +5,202 @@
 
 */
 
+
+-- Dropping tables if they exist.
+-- Child tables (the ones holding foreign keys) are dropped first,
+-- otherwise SQL Server refuses to drop a table another table still points to.
+DROP TABLE IF EXISTS CourseBillingLineItems;
+DROP TABLE IF EXISTS Enrollments;
+DROP TABLE IF EXISTS Students;
+DROP TABLE IF EXISTS CourseOfferings;
+DROP TABLE IF EXISTS DegreeProgramPlans;
+DROP TABLE IF EXISTS Professors;
+DROP TABLE IF EXISTS Prereqs;
+DROP TABLE IF EXISTS Classifications;
+DROP TABLE IF EXISTS Restrictions;
+DROP TABLE IF EXISTS [Degrees];
+DROP TABLE IF EXISTS MeetingTypes;
+DROP TABLE IF EXISTS Courses;
+DROP TABLE IF EXISTS StudentTerms;
+DROP TABLE IF EXISTS Locations;
+DROP TABLE IF EXISTS Departments;
+GO
+
+-- Imported source data
+SELECT *
+FROM [USCB Course Offerings - 11.4.26];
+
+SELECT *
+FROM [USCB Course Catalog - 11.4.26];
+
+
+SELECT *
+FROM VendorCopy;
+GO
+
+/*
+   Create look up tables first (the ones without foriegn keys)
+ */
+
+-- Terrance
+CREATE TABLE Departments (
+	DepartmentID INT IDENTITY(1,1) PRIMARY KEY,
+	DepartmentDescription VARCHAR(MAX)
+);
+GO
+
+-- TRIRON
+CREATE TABLE Locations (
+	LocationID INT IDENTITY(1,1) PRIMARY KEY,
+	CollegeDescription VARCHAR(MAX),
+	BuildingDescription VARCHAR(MAX),
+	RoomNum VARCHAR(50)
+);
+GO
+
+-- TRIRON
+CREATE TABLE StudentTerms (		-- Deleted Date due to the column Academic_Period_Desc within the CourseOfferings table 
+-- offering both the term and the year of the term
+-- Instead of the date will just input the Academic_Period_Desc into the Desction for the table
+	TermID INT IDENTITY(1,1) PRIMARY KEY,
+	Description VARCHAR(MAX)
+);
+GO
+
+-- TRIRON
+CREATE TABLE Courses (
+	CourseID INT IDENTITY(1,1) PRIMARY KEY,
+	CourseTitle VARCHAR(50),
+	CourseDescription VARCHAR(MAX),
+	CreditMin INT,
+	CreditMax INT
+);
+GO
+
+-- Terrance
+CREATE TABLE MeetingTypes (
+	MeetingTypeID INT IDENTITY(1,1) PRIMARY KEY,
+	MeetingTypeDescription VARCHAR(MAX)
+);
+GO
+
+-- TRIRON
+CREATE TABLE [Degrees] (
+	DegreeID INT IDENTITY(1,1) PRIMARY KEY,
+	DegreeDescription VARCHAR(MAX)
+);
+GO
+
+-- Terrance
+CREATE TABLE Restrictions (
+	RestrictionID INT IDENTITY(1,1) PRIMARY KEY,
+	RestrictionDescription VARCHAR(MAX)
+);
+GO
+
+-- Terrance
+CREATE TABLE Classifications (
+	ClassificationID INT IDENTITY(1,1) PRIMARY KEY,
+	StudentClassificationDescription VARCHAR(MAX),
+	StudentType VARCHAR(MAX)
+);
+GO
+
+-- Terrance
+CREATE TABLE Prereqs (
+	PrereqID INT IDENTITY(1,1) PRIMARY KEY,
+	PrereqDescription VARCHAR(MAX)
+);
+GO
+
+/* 
+Tables with foreign keys need to created after their parents
+*/
+
+-- TRIRON
+CREATE TABLE Professors (
+	ProfessorID INT IDENTITY(1,1) PRIMARY KEY,
+	FullName VARCHAR(50),
+	DepartmentID INT NOT NULL,
+
+	CONSTRAINT FK_Professors_DepartmentID
+	FOREIGN KEY (DepartmentID) REFERENCES Departments(DepartmentID)
+);
+GO
+
+
+
+-- TRIRON
+CREATE TABLE CourseOfferings (
+	CourseOfferingID INT IDENTITY(1,1) PRIMARY KEY,
+	CourseID INT NOT NULL,
+	Term             VARCHAR(50),
+    Professor        VARCHAR(100),
+    [Subject]        VARCHAR(20),
+    CourseNumber     VARCHAR(20),
+    Section          VARCHAR(20),
+    Title            VARCHAR(200),
+    Credits          VARCHAR(10),
+    MeetingTypeDesc  VARCHAR(50),
+    [Days]           VARCHAR(20),
+    [Time]           VARCHAR(50),
+    LocationID       INT NULL,
+
+    CONSTRAINT FK_CourseOfferings_CourseID
+        FOREIGN KEY (CourseID) REFERENCES Courses(CourseID),
+    CONSTRAINT FK_CourseOfferings_LocationID
+        FOREIGN KEY (LocationID) REFERENCES Locations(LocationID)
+);
+GO
+
+
+
+-- TRIRON
+-- EnrollmentID removed: Enrollments already stores StudentID, so having
+-- Students point back at Enrollments made a circular reference.
+CREATE TABLE Students (
+	StudentID INT IDENTITY(1,1) PRIMARY KEY,
+	USCBID VARCHAR(20) NOT NULL,
+	FirstName VARCHAR(50),
+	LastName VARCHAR(50),
+	StudentClassificationID INT NOT NULL,
+	DegreeID INT,          
+	Major VARCHAR(MAX),
+	Minor VARCHAR(MAX),
+	Concentration VARCHAR(MAX),
+	RestrictionID INT,         
+
+	CONSTRAINT FK_Students_RestrictionID
+	FOREIGN KEY (RestrictionID) REFERENCES Restrictions(RestrictionID),
+
+	CONSTRAINT FK_Students_DegreeID
+	FOREIGN KEY (DegreeID) REFERENCES [Degrees](DegreeID),
+
+	CONSTRAINT FK_Students_StudentClassificationID   
+	FOREIGN KEY (StudentClassificationID) REFERENCES Classifications(ClassificationID),
+);
+GO
+
+
+
+-- TRIRON
+-- Making the assumption that all students financial responsibilities to the school are taken car of
+CREATE TABLE Enrollments (
+    EnrollmentID     INT IDENTITY(1,1) PRIMARY KEY,
+    StudentID        INT NOT NULL,
+    CourseOfferingID INT NOT NULL,
+
+    CONSTRAINT UQ_Enrollments_Student_Course
+        UNIQUE (StudentID, CourseOfferingID),
+
+    CONSTRAINT FK_Enrollments_StudentID
+        FOREIGN KEY (StudentID) REFERENCES Students(StudentID),
+
+    CONSTRAINT FK_Enrollments_CourseOfferingID
+        FOREIGN KEY (CourseOfferingID) REFERENCES CourseOfferings(CourseOfferingID)
+);
+GO
+
 -- Data Scrubbing
 
 -- Course offering start at column "Title"
@@ -252,16 +448,25 @@ WHERE Course_Department_Restrictions IS NOT NULL
 
 
 /* ============================================================
-		Classifications insert (dependent on student data)
+					Classifications insert 
 =============================================================== */
-INSERT INTO Classifications(
-	-- StudentClasifcationDescription
-	-- Student
-);
+
+INSERT INTO Classifications (StudentClassificationDescription)
+VALUES ('Incoming'), ('Freshman'), ('Sophomore'), ('Junoir'), ('Senior');
+
+-- In final version just make sure to add Alumni in the first insert statement
+INSERT INTO Classifications (StudentClassificationDescription)
+VALUES ('Alumni');
 
 /* ============================================================
-		Classifications insert (dependent on student data)
+					Classifications insert 
 =============================================================== */
+SELECT *
+FROM Classifications
+
+-- ClassificationID
+-- StudentClassificationDescription
+-- StudentType 
 
 
 
@@ -308,8 +513,136 @@ WHERE Course_Description LIKE '%(%)%';
 =====================================*/ 
 
 select *
+from Persons
+
+select *
 from [STUDENT_MOCK_DATA]
 
+SELECT *
+FROM [Degrees]
+
+SELECT *
+FROM Classifications
+
+SELECT *
+FROM Students
+
+SELECT *
+FROM Locations
+
+/* ===================================
+		CourseOfferings
+======================================*/
+ 
+INSERT INTO CourseOfferings
+    (CourseID, Term, Professor, [Subject], CourseNumber, Section,
+     Title, Credits, MeetingTypeDesc, [Days], [Time], LocationID)
+SELECT DISTINCT
+    c.CourseID, col.ACADEMIC_PERIOD_DESC, col.Professor, col.Subject,
+    cc.Course_Number, col.Section, col.Title, col.Credits,
+    col.MEETING_TYPE_DESC, col.Days, col.Time,
+    l.LocationID
+FROM [USCB Course Offerings - 11.4.26] AS col
+INNER JOIN Courses AS c ON col.Title = c.CourseTitle
+INNER JOIN [USCB Course Catalog - 11.4.26] AS cc ON c.CourseTitle = cc.Title_Short_Description
+LEFT JOIN Locations AS l
+    ON  l.CollegeDescription  = col.CAMPUS_DESC 
+    AND l.BuildingDescription = col.Building
+    AND l.RoomNum             = col.Room
+
+ALTER TABLE [USCB Course Offerings - 11.4.26]
+ADD CourseOfferingID INT IDENTITY(1,1) PRIMARY KEY;
+
+SELECT *
+FROM Courses
+
+SELECT *
+FROM StudentTerms
+
+SELECT *
+FROM Locations
+
+SELECT *
+FROM [USCB Course Offerings - 11.4.26]
+/* ===================================
+		CourseOfferings
+======================================*/
+SELECT *
+FROM CourseOfferings
+
+-- Each CourseOfferings row  should have:
+-- A primary key `CourseOfferingID`
+-- CourseID
+-- ProffesorID
+-- CRN 
+-- MeetingType
+-- LocationID (Tell where the class is located)
+-- What term is this course in
+SELECT *
+FROM StudentTerms
+
+ALTER TABLE StudentTerms
+DROP COLUMN IF EXISTS [Date]
+
+SELECT *
+FROM [USCB Course Offerings - 11.4.26]
+/* =================================== 
+			Professors
+=====================================*/ 
+INSERT INTO Professors (FirstName, LastName)
+SELECT DISTINCT
+    LTRIM(RTRIM(SUBSTRING(Professor, CHARINDEX(',', Professor) + 1, LEN(Professor)))),
+    LTRIM(RTRIM(LEFT(Professor, CHARINDEX(',', Professor) - 1)))
+FROM [USCB Course Offerings - 11.4.26] 
+WHERE Professor LIKE '%,%';
+
+/* =================================== 
+			Professors
+=====================================*/ 
+-- I believe we should leave out the CRN and the Department Id because if we realy want to include the CRN we can and
+-- we dont need a department for the professor because can figure out the department from the Courses table.
+
+SELECT
+    Professor,
+    LEFT(Professor, CHARINDEX(' ', Professor) - 1) AS FirstName,
+    SUBSTRING(Professor, CHARINDEX(' ', Professor) + 1, LEN(Professor)) AS LastName
+
+FROM [USCB Course Offerings - 11.4.26]
+WHERE Professor LIKE '% %';
+
+SELECT *
+FROM Professors
+
+SELECT *
+FROM Departments
+
+SELECT *
+FROM [USCB Course Offerings - 11.4.26]
+
+SELECT *
+FROM [USCB Course Catalog - 11.4.26]
+
+SELECT *
+FROM Courses
+
+
+/* =================================== 
+			Enrollments
+=====================================*/ 
+
+
+
+/* =================================== 
+			Enrollments
+=====================================*/ 
+-- EnrollemntID, PK
+-- StudentID,FK
+-- CourseOfferingID, FK
+-- Grade
+-- RestrictionID, FK
+
+SELECT *
+FROM Enrollments
 /* =================================== 
 		1ST YEAR STUDENT INSERT
 =====================================*/ 
@@ -317,3 +650,10 @@ from [STUDENT_MOCK_DATA]
 SELECT TOP 10 *
 FROM STUDENT_MOCK_DATA
 
+SELECT *
+FROM Students
+
+
+INSERT INTO Students (USCBID, FirstName, LastName)
+SELECT USCB_ID, first_name, last_name
+FROM STUDENT_MOCK_DATA
