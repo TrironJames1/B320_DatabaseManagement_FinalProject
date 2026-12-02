@@ -512,6 +512,8 @@ WHERE Course_Description LIKE '%(%)%';
 		END OF NEW INFORMATION
 =====================================*/ 
 
+select *
+from Persons
 
 select *
 from [STUDENT_MOCK_DATA]
