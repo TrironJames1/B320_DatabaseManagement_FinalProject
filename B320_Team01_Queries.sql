@@ -216,7 +216,7 @@ WITH StudentSemesters AS (       -- one row per student per semester, with their
         Major,
         Term,
         StartDate,
-        MIN(GradePoints) AS LowestGrade
+        MIN(GradePoints) AS [Lowest Grade]
     FROM vw_EnrollmentDetails
     WHERE Major IN ('CSCI', 'ISAT')
         AND EnrollmentStatusID = 2                    -- Completed classes only
@@ -224,7 +224,7 @@ WITH StudentSemesters AS (       -- one row per student per semester, with their
 ),
 Numbered AS (                    -- number each student's semesters 1, 2, 3, ... in order
     SELECT *,
-           ROW_NUMBER() OVER (PARTITION BY PersonalID ORDER BY StartDate) AS SemesterNum
+           ROW_NUMBER() OVER (PARTITION BY PersonalID ORDER BY StartDate) AS [Semester Num]
     FROM StudentSemesters
 )
 SELECT
