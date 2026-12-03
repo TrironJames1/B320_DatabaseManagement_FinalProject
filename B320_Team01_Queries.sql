@@ -216,7 +216,7 @@ WITH StudentSemesters AS (       -- one row per student per semester, with their
         Major,
         Term,
         StartDate,
-        MIN(GradePoints) AS [Lowest Grade]
+        MIN(GradePoints) AS LowestGrade
     FROM vw_EnrollmentDetails
     WHERE Major IN ('CSCI', 'ISAT')
         AND EnrollmentStatusID = 2                    -- Completed classes only
@@ -224,7 +224,7 @@ WITH StudentSemesters AS (       -- one row per student per semester, with their
 ),
 Numbered AS (                    -- number each student's semesters 1, 2, 3, ... in order
     SELECT *,
-           ROW_NUMBER() OVER (PARTITION BY PersonalID ORDER BY StartDate) AS [Semester Num]
+           ROW_NUMBER() OVER (PARTITION BY PersonalID ORDER BY StartDate) AS SemesterNum
     FROM StudentSemesters
 )
 SELECT
@@ -266,7 +266,10 @@ SELECT
     co.CourseOfferingID,
     c.CourseSubject + ' ' + c.CourseNum AS Course,
     c.CourseTitle,
-    co.Professor,
+    (SELECT STRING_AGG(p.LastName + ', ' + p.FirstName, '; ')    -- all instructors (co-taught = 2 names)
+     FROM OfferingInstructors AS oi
+     INNER JOIN Professors AS p ON p.ProfessorID = oi.ProfessorID
+     WHERE oi.CourseOfferingID = co.CourseOfferingID) AS Professors,
     co.[Days],
     co.[Time],
     COUNT(ed.EnrollmentID)              AS StudentsEnrolled,
@@ -281,6 +284,6 @@ WHERE c.CourseSubject IN ('CSCI', 'ISAT', 'MATH', 'STAT')
     AND t.Description = 'Fall 2026'
     AND (co.MeetingTypeDesc IS NULL OR co.MeetingTypeDesc <> 'Exam')   -- skip exam-only rows
 GROUP BY t.Description, co.CourseOfferingID, c.CourseSubject, c.CourseNum,
-         c.CourseTitle, co.Professor, co.[Days], co.[Time]
+         c.CourseTitle, co.[Days], co.[Time]
 HAVING COUNT(ed.EnrollmentID) < 10
 ORDER BY StudentsEnrolled, Course;
