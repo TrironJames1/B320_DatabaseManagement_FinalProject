@@ -433,3 +433,60 @@ Things to keep in mind:
 - 698 is still listed as Alumni even though they did not finish all of the MATH requirements.
 - The old name for 689 is not saved anywhere except a comment in the script.
 - The TermIDs in the StudentStandings inserts are hard-coded (7 = Fall 2022 ... 29 = Fall 2026). If StudentTerms is rebuilt in a different order they will need to be updated.
+
+## 12-2-26 to 12-3-26 (night): Terrance Dessaure (6 hrs)
+
+Queries:
+- Wrote the queries for the Registrar's and Dr. Canada's requirements:
+  1. Student transcript
+  2. CS students by classification
+  3. Students who passed all courses with a C or better, by semester and classification
+  4. CS & Math department courses: number and % of CS students with C or better vs. not
+  5. Course offerings with fewer than 10 students (break-even)
+- Moved all views, functions, and queries into a separate file: `FinalProject_Queries.sql`
+- Views: `vw_EnrollmentDetails` (all the enrollment joins in one place) and `vw_CurrentStudents` (no professors, alumni, transferred, or expelled)
+- Functions: `fn_StudentGPA`, `fn_Transcript`, `fn_DeptCourseResults`
+
+Fixed Enrollment IDs:
+- Found students showing up in terms they never took (Fall 2013, summers). The CourseOffering, Course, Term, and Professor IDs changed every time the tables were rebuilt because the INSERT ... SELECT statements had no ORDER BY.
+- Remapped every enrollment to the correct course and term.
+- Also fixed rows in the Second Year and Third Year blocks that used offering IDs from the wrong semester.
+
+No More Importing Excel Files:
+- Exported our finished tables (Departments, Locations, StudentTerms, Courses, Professors, CourseOfferings, Persons) and turned them into `SET IDENTITY_INSERT` inserts, 1000 rows per batch. The IDs can no longer change.
+- The script now builds everything from scratch. The original cleaning and build queries are kept in a commented-out APPENDIX at the end of the script.
+- Added `SET NOCOUNT ON` so the script runs faster.
+
+Data Changes:
+- Changed 60 grades in ISAT, MATH, and STAT classes to D's and F's, so the reports show students not passing (the special-case students were left alone).
+- First Year students now start in Fall 2026 (the current semester), so they have no completed classes yet. Incoming students start in Spring 2027.
+
+Co-Teaching:
+- Found 6 ISAT/CSCI sections taught by two professors (e.g., ISAT B145 Fall 2023: Canada and Thrasher). Each one was stored as two separate offerings.
+- Added the bridge table `OfferingInstructors` (CourseOfferingID, ProfessorID) and merged each pair into one offering.
+- Removed the Professor text column from CourseOfferings. Query 5 now lists all instructors with STRING_AGG.
+
+Documentation:
+- Wrote up naming conventions, design assumptions, and how CAST, CASE, window functions, and views are used
+
+Course Restrictions:
+- Added the ISAT course restrictions from the ISAT 4-year course plan and the catalog prerequisites.
+- Moved RestrictionID from Persons to Courses, since restrictions belong to a course, not a student.
+- Courses.RestrictionID is a foreign key to Restrictions. NULL means the course has no restriction.
+- Restrictions now has 6 rows:
+  1. ISAT/CSCI Majors Only (ISAT B320, B321, B350, B416, B470)
+  2. ISAT/CSCI Majors Only; Junior or Senior Standing (ISAT B437)
+  3. ISAT/CSCI Majors Only; Consent of Instructor (ISAT B499)
+  4. Junior Standing (MGMT B371)
+  5. Consent of Instructor (ISAT B409)
+  6. Cybersecurity Concentration (ISAT B201, B317, B318, B401, B455)
+- The courses are linked with UPDATE statements right after the Courses insert.
+- Restrictions is now created before Courses and dropped after it, so the foreign key doesn't cause errors.
+- Design choice: each course has at most one restriction. When a course has two rules (like ISAT B437), they are combined into one description. A CourseRestrictions bridge table would allow several separate restrictions per course.
+- ISAT B415 (Network Security) is in the plan but not in the course catalog, so it has no restriction.
+
+Known Limitations:
+- A course changing rooms mid-semester would overwrite its LocationID. The fix would be an OfferingLocations table with StartDate/EndDate.
+
+
+
