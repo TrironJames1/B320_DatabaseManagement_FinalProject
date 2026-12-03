@@ -469,6 +469,24 @@ Co-Teaching:
 Documentation:
 - Wrote up naming conventions, design assumptions, and how CAST, CASE, window functions, and views are used
 
+Course Restrictions:
+- Added the ISAT course restrictions from the ISAT 4-year course plan and the catalog prerequisites.
+- Moved RestrictionID from Persons to Courses, since restrictions belong to a course, not a student.
+- Courses.RestrictionID is a foreign key to Restrictions. NULL means the course has no restriction.
+- Restrictions now has 6 rows:
+  1. ISAT/CSCI Majors Only (ISAT B320, B321, B350, B416, B470)
+  2. ISAT/CSCI Majors Only; Junior or Senior Standing (ISAT B437)
+  3. ISAT/CSCI Majors Only; Consent of Instructor (ISAT B499)
+  4. Junior Standing (MGMT B371)
+  5. Consent of Instructor (ISAT B409)
+  6. Cybersecurity Concentration (ISAT B201, B317, B318, B401, B455)
+- The courses are linked with UPDATE statements right after the Courses insert.
+- Restrictions is now created before Courses and dropped after it, so the foreign key doesn't cause errors.
+- Design choice: each course has at most one restriction. When a course has two rules (like ISAT B437), they are combined into one description. A CourseRestrictions bridge table would allow several separate restrictions per course.
+- ISAT B415 (Network Security) is in the plan but not in the course catalog, so it has no restriction.
+
 Known Limitations:
 - A course changing rooms mid-semester would overwrite its LocationID. The fix would be an OfferingLocations table with StartDate/EndDate.
-- Restrictions and Degrees are still empty.
+
+
+
