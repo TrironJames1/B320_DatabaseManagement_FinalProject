@@ -49045,6 +49045,7 @@ JOIN Majors m           ON m.idx = n.rn / 60                  -- every 60 studen
 JOIN Classes c          ON c.idx = (n.rn % 60) / 10           -- every 10 within a major → next classification
 JOIN Classifications cl ON cl.StudentClassificationDescription = c.Descr;
 
+
 /* ============================================================
 	NOTES: Assigning majors and classifications to students
    ============================================================
@@ -53452,7 +53453,1900 @@ VALUES
     (824, 20911, 2, 2),        -- FREE ELECTIVE: HIST B102 EURO CIV FROM THE MID-17TH CEN
     (824, 20502, 2, 2);       -- GE ELECTIVE: ARTS B100 WORKSHOP FOR NON-MAJORS
 
+	/*=======================
+		Freshman ENROLLMENT
+	======================== */
+-- CSCI Incoming (Fall 2026) Inserts (16 Credit Hours)
+--- Course 1 (B101) Composistion and Rhetoric (3 Credit Hours), Days: (M W F), TIme: 8:30AM - 9:20AM
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (715, 10514, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (716, 10514, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (717, 10514, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (718, 10514, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (719, 10514, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (720, 10514, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (721, 10514, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (722, 10514, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (723, 10514, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (724, 10514, 1, 1 );
+ --- Course 2 (B104) Comptr Programming and Techniques, Practices, & Tools (3 Credit Hours), Days: (M W F), Time: 9:50AM - 10:40 AM
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (715, 10418, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (716, 10418, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (717, 10418, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (718, 10418, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (719, 10418, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (720, 10418, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (721, 10418, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (722, 10418, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (723, 10418, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (724, 10418, 1, 1 );
+ --- Course 3 (B115) Pre-Calculus (4 Credit Hours), Days: (M W F) Time: 11:15am-12:25 PM
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (715, 10765, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (716, 10765, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (717, 10765, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (718, 10765, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (719, 10765, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (720, 10765, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (721, 10765, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (722, 10765, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (723, 10765, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (724, 10765, 1, 1 );
+--- Course 4 (B111) Hist Am from Discovery to 1865 (ONLINE)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (715, 10581, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (716, 10581, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (717, 10581, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (718, 10581, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (719, 10581, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (720, 10581, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (721, 10581, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (722, 10581, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (723, 10581, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (724, 10581, 1, 2 );
+--- Course 5 (B100) Workshop for Non-Majors, Days: (T Th)  Time: 2:20PM-4:45PM
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (715, 10160, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (716, 10160, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (717, 10160, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (718, 10160, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (719, 10160, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (720, 10160, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (721, 10160, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (722, 10160, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (723, 10160, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (724, 10160, 1, 2 );
 
+
+/* =======================
+	Sophmore ENROLLMENT
+	=======================*/
+-- CSCI Sophmore (Fall 2025) Inserts: (16 Total Credit Hours)
+--- Course 1 Fall 2025 (B101) Composistion and Rhetoric (3 Credit Hours) TIme: 8:30AM - 9:20AM
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (725, 9524, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (726, 9524, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (727, 9524, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (728, 9524, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (729, 9524, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (730, 9524, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (731, 9524, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (732, 9524, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (733, 9524, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (734, 9524, 2, 1 );
+ --- Course 2 Fall 2025 (B104) Comptr Programming and Techniques, Practices, & Tools (3 Credit Hours), Days (M W F), Time: 12:40PM - 1:30 PM
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (725, 9412, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (726, 9412, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (727, 9412, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (728, 9412, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (729, 9412, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (730, 9412, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (731, 9412, 2, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (732, 9412, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (733, 9412, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (734, 9412, 2, 1 );
+ --- Course 3 Fall 2025 (B115) Pre-Calculus (4 Credit Hours), (ONLINE)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (725, 9753, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (726, 9753, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (727, 9753, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (728, 9753, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (729, 9753, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (730, 9753, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (731, 9753, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (732, 9753, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (733, 9753, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (734, 9753, 2, 2 );
+--- Course 4 Fall 2025 (B111) Hist Am from Discovery to 1865, Days: (M W), Time 10:00 Am - 11:15AM, (3 credit hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (725, 9615, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (726, 9615, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (727, 9615, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (728, 9615, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (729, 9615, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (730, 9615, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (731, 9615, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (732, 9615, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (733, 9615, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (734, 9615, 2, 1 );
+--- Course 5 Fall 2025 (B100) Workshop for Non-Majors, Days: (T Th)  Time: 2:30PM-4:45PM
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (725, 9188, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (726, 9188, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (727, 9188, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (728, 9188, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (729, 9188, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (730, 9188, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (731, 9188, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (732, 9188, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (733, 9188, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (734, 9188, 2, 1 );
+
+--- Sophmore Spring 2026 (Total 16 Credit Hours)
+-- Assuming the students are currently in the spring semester and enrolling for the following fall semester
+--- Course 1 Spring 2026 (B150) Introduction to Computer Science (ONLINE) (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (725, 20749, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (726, 20749, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (727, 20749, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (728, 20749, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (729, 20749, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (730, 20749, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (731, 20749, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (732, 20749, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (733, 20749, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (734, 20749, 2, 2 );
+---Course 2 Spring 2026 (B141) Calculus 1, Days: (M W F), Time: (8:30AM - 9:40AM), (4 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (725, 21082, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (726, 21082, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (727, 21082, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (728, 21082, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (729, 21082, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (730, 21082, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (731, 21082, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (732, 21082, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (733, 21082, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (734, 21082, 2, 2 );
+--- Course 3 Spring 2026 (B102) Composition and Literature, Days: (M W F), Time: (9:50AM-10:40AM), (3 Credit Hours)
+-- Prereq: Have to have taken B101 Composition and Rhetoric First
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (725, 20852, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (726, 20852, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (727, 20852, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (728, 20852, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (729, 20852, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (730, 20852, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (731, 20852, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (732, 20852, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (733, 20852, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (734, 20852, 2, 2 );
+--- Course 4 Spring 2026 (B101) Beginning Spanish 1, Days: (T Th), Time: (12:40PM-1:55PM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (725, 21308, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (726, 21308, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (727, 21308, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (728, 21308, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (729, 21308, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (730, 21308, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (731, 21308, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (732, 21308, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (733, 21308, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (734, 21308, 2, 1 );
+--- Course 5 Spring 2026 (B140) Public Communication, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (725, 20702, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (726, 20702, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (727, 20702, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (728, 20702, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (729, 20702, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (730, 20702, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (731, 20702, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (732, 20702, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (733, 20702, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (734, 20702, 2, 2 );
+
+--- Sophmore Fall 2026 (Total 14 Credit Hours)
+--- Course 1 Fall 2026 (B145) Object-Oriented Programming 1 (4 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (725, 10420, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (726, 10420, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (727, 10420, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (728, 10420, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (729, 10420, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (730, 10420, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (731, 10420, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (732, 10420, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (733, 10420, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (734, 10420, 2, 2 );
+--- Course 2 Fall 2026 (B142) Calculus 2, Days: (M W F), Time: (8:15 AM - 9:25 AM)  (4 credit hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (725, 10777, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (726, 10777, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (727, 10777, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (728, 10777, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (729, 10777, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (730, 10777, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (731, 10777, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (732, 10777, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (733, 10777, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (734, 10777, 2, 1 );
+--- Course 3 Fall 2026 (B102) Introduction to HTML & CSS, Days: (T Th), Time: (12:40PM-1:55PM) (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (725, 10415, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (726, 10415, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (727, 10415, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (728, 10415, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (729, 10415, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (730, 10415, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (731, 10415, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (732, 10415, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (733, 10415, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (734, 10415, 2, 2 );
+--- Course 4 Fall 2026 (B102) Beginning Spanish 2, Days: (M W F), Time: (2:05 PM - 3:45 PM) (4 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (725, 11012, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (726, 11012, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (727, 11012, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (728, 11012, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (729, 11012, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (730, 11012, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (731, 11012, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (732, 11012, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (733, 11012, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (734, 11012, 2, 2 );
+ 
+ /* =========================
+		Junior ENROLLMENT
+	========================== */
+/* CSCI Junior (Fall 2024) Inserts */
+--- Course 1
+--- Course 1 Fall 2024 (B101) Composistion and Rhetoric (3 Credit Hours) (ONLINE)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 8533, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 8533, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 8533, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 8533, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 8533, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 8533, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 8533, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 8533, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 8533, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 8533, 2, 2 );
+ --- Course 2 Fall 2024 (B104) Comptr Programming and Techniques, Practices, & Tools (3 Credit Hours), Days (M W F), Time: 12:40PM - 1:30 PM
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 8443, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 8443, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 8443, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 8443, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 8443, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 8443, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 8443, 2, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 8443, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 8443, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 8443, 2, 2 );
+ --- Course 3 Fall 2024 (B115) PreCalculus Mathematics, Days: (M W F), Time: (11:15AM - 12:20PM), (4 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 8819, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 8819, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 8819, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 8819, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 8819, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 8819, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 8819, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 8819, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 8819, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 8819, 2, 2 );
+--- Course 4 Fall 2024 (B111) Hist Am from Discovery to 1865, Days: (T Th), Time: (9:50AM-11:05AM), (3 credit hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 8640, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 8640, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 8640, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 8640, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 8640, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 8640, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 8640, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 8640, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 8640, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 8640, 2, 1 );
+--- Course 5 Fall 2024 (B100) Workshop for Non-Majors, Days: (T Th)  Time: (2:05PM- 4:20PM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 8232, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 8232, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 8232, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 8232, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 8232, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 8232, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 8232, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 8232, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 8232, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 8232, 2, 1 );
+
+--- Junior Spring 2025 (Total 16 Credit Hours)
+-- Assuming the students are currently in the spring semester and enrolling for the following fall semester
+--- Course 1 Spring 2025 (B150) Introduction to Computer Science (ONLINE) (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 19830, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 19830, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 19830, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 19830, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 19830, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 19830, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 19830, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 19830, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 19830, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 19830, 2, 2 );
+---Course 2 Spring 2025 (B141) Calculus 1, Days: (M W F), Time: (8:30AM - 9:40AM), (4 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 20167, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 20167, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 20167, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 20167, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 20167, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 20167, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 20167, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 20167, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 20167, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 20167, 2, 1 );
+--- Course 3 Spring 2025 (B102) Composition and Literature, Days: (M W F), Time: (9:50AM-11:05AM), (3 Credit Hours)
+-- Prereq: Have to have taken B101 Composition and Rhetoric First
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 19936, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 19936, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 19936, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 19936, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 19936, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 19936, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 19936, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 19936, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 19936, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 19936, 2, 2 );
+--- Course 4 Spring 2025 (B101) Beginning Spanish 1, Days: (T Th), Time: (12:40PM-1:55PM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 20413, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 20413, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 20413, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 20413, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 20413, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 20413, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 20413, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 20413, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 20413, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 20413, 2, 1 );
+--- Course 5 Spring 2025 (B140) Public Communication, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 19789, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 19789, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 19789, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 19789, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 19789, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 19789, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 19789, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 19789, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 19789, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 19789, 2, 2 );
+
+--- Junior Fall 2025 (Total 14 Credit Hours)
+--- Course 1 Fall 2025 (B145) Object-Oriented Programming 1, Days: (M W F), Time: (2:05PM - 3:15PM) (4 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 9415, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 9415, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 9415, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 9415, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 9415, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 9415, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 9415, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 9415, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 9415, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 9415, 2, 1 );
+--- Course 2 Fall 2025 (B142) Calculus 2, Days: (M W F), Time: (8:15 AM - 9:25 AM)  (4 credit hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 9776, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 9776, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 9776, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 9776, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 9776, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 9776, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 9776, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 9776, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 9776, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 9776, 2, 2 );
+--- Course 3 Fall 2025 (B102) Introduction to HTML & CSS, Days: (T Th), Time: (12:40PM-1:55PM) (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 9411, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 9411, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 9411, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 9411, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 9411, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 9411, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 9411, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 9411, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 9411, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 9411, 2, 2 );
+--- Course 4 Fall 2025 (B102) Beginning Spanish 2, Days: (M W), Time: (5:00PM - 6:15PM) (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 10042, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 10042, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 10042, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 10042, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 10042, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 10042, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 10042, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 10042, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 10042, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 10042, 2, 2 );
+
+
+--- Junior Spring 2026 (15 Total Credit Hours)
+--- Course 1 Spring 2026 (B146) Object-Oriented Programming 2, Days: (M W F), Time: (2:05PM-3:15PM), (4 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 20748, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 20748, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 20748, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 20748, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 20748, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 20748, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 20748, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 20748, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 20748, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 20748, 2, 1 );
+--- Course 2 Spring 2026 (B240) Calculus 3, Days: (M W F), Time: (9:50AM-11:00AM), (4 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 21088, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 21088, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 21088, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 21088, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 21088, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 21088, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 21088, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 21088, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 21088, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 21088, 2, 2 );
+--- Course 3 Spring 2026 (B240) C++ Programming, Days: (M W), Time: (11:15AM-12:30PM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 20752, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 20752, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 20752, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 20752, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 20752, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 20752, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 20752, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 20752, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 20752, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 20752, 2, 2 );
+--- Course 4 Spring 2026 (B280) Computational Mathematics, Days: (M W F), Time: (8:30AM-9:40AM), (4 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 20755, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 20755, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 20755, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 20755, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 20755, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 20755, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 20755, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 20755, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 20755, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 20755, 2, 2 );
+
+
+--- Junior Fall 2026 (16 Total Credit Hours)
+--- Course 1 Fall 2026 (B350) Intro to Data Structures and Algorithms, Days: (M W F), Time: (10:50AM-11:40AM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 10431, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 10431, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 10431, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 10431, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 10431, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 10431, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 10431, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 10431, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 10431, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 10431, 1, 2 );
+--- Course 2 Fall 2026 (B320) Database Management Systems, Days: (M W F), Time: (10:50AM-11:40AM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 10430, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 10430, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 10430, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 10430, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 10430, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 10430, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 10430, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 10430, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 10430, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 10430, 1, 1 );
+--- Course 3 Fall 2026 (B340) Intro to Probability & Statistics, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 11028, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 11028, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 11028, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 11028, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 11028, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 11028, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 11028, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 11028, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 11028, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 11028, 1, 1 );
+--- Course 4 Fall 2026 (B101) and (B101L) Physics of How Things Work 1 with Lab, (ONLINE), (4 Credits Together)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 10880, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 10880, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 10880, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 10880, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 10880, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 10880, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 10880, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 10880, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 10880, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 10880, 1, 2 );
+--- (B101L)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 10881, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 10881, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 10881, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 10881, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 10881, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 10881, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 10881, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 10881, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 10881, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 10881, 1, 1 );
+--- Course 5 Fall 2026 (B101) Introductory Sociology, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (735, 10982, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (736, 10982, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (737, 10982, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (738, 10982, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (739, 10982, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (740, 10982, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (741, 10982, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (742, 10982, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (743, 10982, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (744, 10982, 1, 2 );
+-- /* =========================
+--		Senior ENROLLMENT
+-- ============================ */
+/* CSCI Senior (Fall 2023) Inserts */
+--- Course 1
+--- Course 1 Fall 2023 (B101) Composistion and Rhetoric (3 Credit Hours) (ONLINE)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 7621, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 7621, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 7621, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 7621, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 7621, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 7621, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 7621, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 7621, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 7621, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 7621, 2, 2 );
+ --- Course 2 Fall 2023 (B104) Comptr Programming and Techniques, Practices, & Tools (3 Credit Hours), Days (M W F), Time: 12:40PM - 1:30 PM
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 7536, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 7536, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 7536, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 7536, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 7536, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 7536, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 7536, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 7536, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 7536, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 7536, 2, 1 );
+ --- Course 3 Fall 2023 (B115) PreCalculus Mathematics, Days: (M W F), Time: (11:15AM - 12:20PM), (4 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 7835, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 7835, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 7835, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 7835, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 7835, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 7835, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 7835, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 7835, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 7835, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 7835, 2, 2 );
+--- Course 4 Fall 2023 (B111) Hist Am from Discovery to 1865, Days: (T Th), Time: (9:50AM-11:05AM), (3 credit hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 7710, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 7710, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 7710, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 7710, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 7710, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 7710, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 7710, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 7710, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 7710, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 7710, 2, 2 );
+--- Course 5 Fall 2023 (B100) Workshop for Non-Majors, Days: (T Th)  Time: (2:05PM- 4:20PM, (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 7312, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 7312, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 7312, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 7312, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 7312, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 7312, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 7312, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 7312, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 7312, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 7312, 2, 2 );
+
+--- Senior Spring 2024 (Total 16 Credit Hours)
+-- Assuming the students are currently in the spring semester and enrolling for the following fall semester
+--- Course 1 Spring 2024 (B150) Introduction to Computer Science (ONLINE) (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 18960, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 18960, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 18960, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 18960, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 18960, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 18960, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 18960, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 18960, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 18960, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 18960, 2, 1 );
+---Course 2 Spring 2024 (B141) Calculus 1, Days: (M W F), Time: (8:30AM - 9:40AM), (4 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 19265, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 19265, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 19265, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 19265, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 19265, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 19265, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 19265, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 19265, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 19265, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 19265, 2, 1 );
+--- Course 3 Spring 2024 (B102) Composition and Literature, Days: (M W F), Time: (9:50AM-11:05AM), (3 Credit Hours)
+-- Prereq: Have to have taken B101 Composition and Rhetoric First
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 19071, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 19071, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 19071, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 19071, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 19071, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 19071, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 19071, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 19071, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 19071, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 19071, 2, 2 );
+--- Course 4 Spring 2024 (B101) Beginning Spanish 1, Days: (T Th), Time: (12:40PM-1:55PM),(3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 19533, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 19533, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 19533, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 19533, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 19533, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 19533, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 19533, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 19533, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 19533, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 19533, 2, 1 );
+--- Course 5 Spring 2024 (B140) Public Communication, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 18924, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 18924, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 18924, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 18924, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 18924, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 18924, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 18924, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 18924, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 18924, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 18924, 2, 1 );
+
+--- Senior Fall 2024 (Total 14 Credit Hours)
+--- Course 1 Fall 2024 (B145) Object-Oriented Programming 1, Days: (M W F), Time: (2:05PM - 3:15PM) (4 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 8446, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 8446, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 8446, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 8446, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 8446, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 8446, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 8446, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 8446, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 8446, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 8446, 2, 1 );
+--- Course 2 Fall 2024 (B142) Calculus 2, Days: (M W F), Time: (8:15 AM - 9:25 AM)  (4 credit hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 8828, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 8828, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 8828, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 8828, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 8828, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 8828, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 8828, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 8828, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 8828, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 8828, 2, 1 );
+--- Course 3 Fall 2024 (B102) Introduction to HTML & CSS, Days: (T Th), Time: (12:40PM-1:55PM) (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 8441, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 8441, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 8441, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 8441, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 8441, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 8441, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 8441, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 8441, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 8441, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 8441, 2, 2 );
+--- Course 4 Fall 2024 (B102) Beginning Spanish 2, Days: (M W), Time: (5:00PM - 6:15PM) (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 9086, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 9086, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 9086, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 9086, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 9086, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 9086, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 9086, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 9086, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 9086, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 9086, 2, 2 );
+
+
+--- Senior Spring 2025 (15 Total Credit Hours)
+--- Course 1 Spring 2025 (B146) Object-Oriented Programming 2, Days: (M W F), Time: (2:05PM-3:15PM), (4 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 19828, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 19828, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 19828, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 19828, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 19828, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 19828, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 19828, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 19828, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 19828, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 19828, 2, 1 );
+--- Course 2 Spring 2025 (B240) Calculus 3, Days: (M W F), Time: (9:50AM-11:00AM), (4 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 20178, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 20178, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 20178, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 20178, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 20178, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 20178, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 20178, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 20178, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 20178, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 20178, 2, 1 );
+--- Course 3 Spring 2025 (B240) C++ Programming, Days: (M W), Time: (11:15AM-12:30PM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 19835, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 19835, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 19835, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 19835, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 19835, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 19835, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 19835, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 19835, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 19835, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 19835, 2, 2 );
+--- Course 4 Spring 2025 (B280) Computational Mathematics, Days: (M W F), Time: (8:30AM-9:40AM), (4 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 19837, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 19837, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 19837, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 19837, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 19837, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 19837, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 19837, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 19837, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 19837, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 19837, 2, 2 );
+
+--- Senior Fall 2025 (16 Total Credit Hours)
+--- Course 1 Fall 2025 (B350) Intro to Data Structures and Algorithms, Days: (M W F), Time: (10:50AM-11:40AM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 9427, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 9427, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 9427, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 9427, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 9427, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 9427, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 9427, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 9427, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 9427, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 9427, 2, 2 );
+--- Course 2 Fall 2025 (B320) Database Management Systems, Days: (M W F), Time: (10:50AM-11:40AM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 9424, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 9424, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 9424, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 9424, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 9424, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 9424, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 9424, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 9424, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 9424, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 9424, 2, 2 );
+--- Course 3 Fall 2025 (B340) Intro to Probability & Statistics, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 10061, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 10061, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 10061, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 10061, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 10061, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 10061, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 10061, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 10061, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 10061, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 10061, 2, 2 );
+--- Course 4 Fall 2025 (B101) and (B101L) Physics of How Things Work 1 with Lab, (ONLINE), (4 Credits Together)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 9878, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 9878, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 9878, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 9878, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 9878, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 9878, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 9878, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 9878, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 9878, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 9878, 2, 1 );
+--- (B101L)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 9879, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 9879, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 9879, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 9879, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 9879, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 9879, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 9879, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 9879, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 9879, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 9879, 2, 1 );
+--- Course 5 Fall 2025 (B101) Introductory Sociology, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 10007, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 10007, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 10007, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 10007, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 10007, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 10007, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 10007, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 10007, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 10007, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 10007, 2, 2 );
+--/* CSCI Senior (Spring 2026) Inserts (15 Credit Hours Total*/
+---Course 1 Spring 2026 (B416) Introduction to Computer Networks, Days: (T TH), Time: (9:50AM-11:05AM), (3 Credit Hours);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 20763, 2, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 20763, 2, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 20763, 2, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 20763, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 20763, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 20763, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 20763, 2, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 20763, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 20763, 2, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 20763, 2, 2);
+--- Course 2 Spring 2026 (B365) Computer Graphics, Days: (M W), Time: (3:30PM-4:45PM), (3 Credit Hours) 
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 20756, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 20756, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 20756, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 20756, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 20756, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 20756, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 20756, 2, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 20756, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 20756, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 20756, 2, 1);
+--- Course 3 Spring 2026 (B422) Data Mining, Days: (T TH), Time: (11:15AM-12:30PM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 20764, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 20764, 2, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 20764, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 20764, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 20764, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 20764, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 20764, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 20764, 2, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 20764, 2, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 20764, 2, 2);
+--- Course 4 Spring 2026 (B324) Food & Culture, (Online), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 21267, 2, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 21267, 2, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 21267, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 21267, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 21267, 2, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 21267, 2, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 21267, 2, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 21267, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 21267, 2, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 21267, 2, 2);
+--- Course 5 Spirng 2026 (B262) Introduction to Technical Writing, Days:(T Th), Time: (8:15AM-9:30AM)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 20877, 2, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 20877, 2, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 20877, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 20877, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 20877, 2, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 20877, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 20877, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 20877, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 20877, 2, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 20877, 2, 1);
+
+--- CSCI Senior Fall 2026 Enrollments
+--- Course 1 Fall 2026 (B466) Data Visualization, Days(T Th), Time:(2:05PM-3:20PM) (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 10436, 1, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 10436, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 10436, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 10436, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 10436, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 10436, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 10436, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 10436, 1, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 10436, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 10436, 1, 1);
+--- Course 2 Fall 2026 (B450) Modeling and Simulation, Days(T TH), TIme:(11:15AM-12:30PM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 10434, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 10434, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 10434, 1, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 10434, 1, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 10434, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 10434, 1, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 10434, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 10434, 1, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 10434, 1, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 10434, 1, 1);
+--- Course 3 (B220) Elementary Statistics for Sociology (ONLINE) (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 10987, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 10987, 1, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 10987, 1, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 10987, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 10987, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 10987, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 10987, 1, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 10987, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 10987, 1, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 10987, 1, 2);
+--- Course 4 (B210) Painting 1, Days: (M W), Time: (8:50AM - 11:05AM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 10179, 1, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 10179, 1, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 10179, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 10179, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 10179, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 10179, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 10179, 1, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 10179, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 10179, 1, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 10179, 1, 2);
+--- Course 5 (B102) Intro to Philosophy, (Online) (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (745, 10876, 1, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (746, 10876, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (747, 10876, 1, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (748, 10876, 1, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (749, 10876, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (750, 10876, 1, 1);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (751, 10876, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (752, 10876, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (753, 10876, 1, 2);
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (754, 10876, 1, 2);
+
+
+
+-- /* =============================
+--		ALUMNI ENROLLMENT
+--	============================ */
+--/* CSCI Alumni (Fall 2026) Inserts */
+---- Alumni possibly doesn't need to go into the enrollments table unless the purpose is to see enrollment history
+--INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (755);
+--INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (756 );
+--INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (757 );
+--INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (758 );
+--INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (759);
+--INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (760 );
+--INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (761 );
+--INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (762 );
+--INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (763);
+--INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (764 );
+
+--/* ================================
+---- PSYC Freshman Insert
+--=================================== */
+---- PSYC Freshman (Fall 2026) Inserts
+
+----- Course 1
+--/* Freshman Enrollment into B101*/
+--- Course 1 (B101) Composistion and Rhetoric, Days: (M W), Time: (9:50AM-11:05AM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (835, 10508, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (836, 10508, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (837, 10508, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (838, 10508, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (839, 10508, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (840, 10508, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (841, 10508, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (842, 10508, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (843, 10508, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (844, 10508, 1, 2 );
+ --- Course 2 (B101) Beginning Spanish 1, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (835, 10998, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (836, 10998, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (837, 10998, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (838, 10998, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (839, 10998, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (840, 10998, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (841, 10998, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (842, 10998, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (843, 10998, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (844, 10998, 1, 2 );
+ --- Course 3 (B101) Physics of How Things Work 1 with Lab, (ONLINE), (4 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (835, 10880, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (836, 10880, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (837, 10880, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (838, 10880, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (839, 10880, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (840, 10880, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (841, 10880, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (842, 10880, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (843, 10880, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (844, 10880, 1, 1 );
+--(B101L) Lab
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (835, 10881, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (836, 10881, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (837, 10881, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (838, 10881, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (839, 10881, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (840, 10881, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (841, 10881, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (842, 10881, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (843, 10881, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (844, 10881, 1, 1 );
+ --- Course 4 (B101) Introduction to Psychology, Days:(T TH), Time:(8:15AM-9:30AM)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (835, 10903, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (836, 10903, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (837, 10903, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (838, 10903, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (839, 10903, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (840, 10903, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (841, 10903, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (842, 10903, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (843, 10903, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (844, 10903, 1, 2 );
+ --- Course 5 (B101) The Student in the University, Days:(M W), Time:(8:15AM-9:30AM)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (835, 11046, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (836, 11046, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (837, 11046, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (838, 11046, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (839, 11046, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (840, 11046, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (841, 11046, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (842, 11046, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (843, 11046, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (844, 11046, 1, 2 );
+
+
+/* ==================================
+	PSYC Sophmore (Fall 2025) Inserts 
+========================================*/ 
+
+-- Sophmore Fall 2025
+--- Course 1 (B101) Composistion and Rhetoric, Days: (M W F), Time: (8:30AM-9:20AM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (845, 9524, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (846, 9524, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (847, 9524, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (848, 9524, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (849, 9524, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (850, 9524, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (851, 9524, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (852, 9524, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (853, 9524, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (854, 9524, 2, 2 );
+ --- Course 2 (B101) Beginning Spanish 1, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (845, 10021, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (846, 10021, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (847, 10021, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (848, 10021, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (849, 10021, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (850, 10021, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (851, 10021, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (852, 10021, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (853, 10021, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (854, 10021, 2, 2 );
+ --- Course 3 (B101) Physics of How Things Work 1 with Lab, (ONLINE), (4 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (845, 9878, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (846, 9878, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (847, 9878, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (848, 9878, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (849, 9878, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (850, 9878, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (851, 9878, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (852, 9878, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (853, 9878, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (854, 9878, 2, 1 );
+--(B101L) Lab
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (845, 9879, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (846, 9879, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (847, 9879, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (848, 9879, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (849, 9879, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (850, 9879, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (851, 9879, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (852, 9879, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (853, 9879, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (854, 9879, 2, 2 );
+ --- Course 4 (B101) Introduction to Psychology, (ONLINE)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (845, 9902, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (846, 9902, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (847, 9902, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (848, 9902, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (849, 9902, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (850, 9902, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (851, 9902, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (852, 9902, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (853, 9902, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (854, 9902, 2, 2 );
+ --- Course 5 (B101) The Student in the University, Days:(M W), Time:(8:15AM-9:30AM)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (845, 10082, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (846, 10082, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (847, 10082, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (848, 10082, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (849, 10082, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (850, 10082, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (851, 10082, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (852, 10082, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (853, 10082, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (854, 10082, 2, 2 );
+
+-- Sophmore Spring 2026
+--- Course 1 (B102) Composition and Literature, Days:(M W F), Time:(2:05PM-3:20PM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (845, 20844, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (846, 20844, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (847, 20844, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (848, 20844, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (849, 20844, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (850, 20844, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (851, 20844, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (852, 20844, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (853, 20844, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (854, 20844, 2, 2 );
+--- Course 2 (B102) Beginning Spanish 2, (ONLINE) (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (845, 21310, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (846, 21310, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (847, 21310, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (848, 21310, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (849, 21310, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (850, 21310, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (851, 21310, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (852, 21310, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (853, 21310, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (854, 21310, 2, 1 );
+--- Course 3 (B111) US History to 1865, Days:(T TH), Time:(9:50AM-11:05AM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (845, 20914, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (846, 20914, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (847, 20914, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (848, 20914, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (849, 20914, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (850, 20914, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (851, 20914, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (852, 20914, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (853, 20914, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (854, 20914, 2, 2 );
+--- Course 4 (B101) Experiential Mathematics, (ONLINE), (3 Credits)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (845, 21050, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (846, 21050, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (847, 21050, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (848, 21050, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (849, 21050, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (850, 21050, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (851, 21050, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (852, 21050, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (853, 21050, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (854, 21050, 2, 1 );
+--- Course 5 (B105) History of Western Art 1, Days:(T TH), Time:(9:50 AM- 11:05AM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (845, 20495, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (846, 20495, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (847, 20495, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (848, 20495, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (849, 20495, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (850, 20495, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (851, 20495, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (852, 20495, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (853, 20495, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (854, 20495, 2, 1 );
+
+
+-- Sophmore Fall 2026
+--- Course 1 (B140) Public Communication, Days:(M W), Time:(9:50AM-11:05AM)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (845, 10379, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (846, 10379, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (847, 10379, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (848, 10379, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (849, 10379, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (850, 10379, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (851, 10379, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (852, 10379, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (853, 10379, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (854, 10379, 1, 2 );
+--- Course 2 (B200) Research Methods in Psychology, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (845, 10908, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (846, 10908, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (847, 10908, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (848, 10908, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (849, 10908, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (850, 10908, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (851, 10908, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (852, 10908, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (853, 10908, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (854, 10908, 1, 2 );
+--- Course 3 (B311) Abnormal Psychology, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (845, 10923, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (846, 10923, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (847, 10923, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (848, 10923, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (849, 10923, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (850, 10923, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (851, 10923, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (852, 10923, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (853, 10923, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (854, 10923, 1, 1 );
+--- Course 4 (B321) Life Span Developmental Psyc, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (845, 10925, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (846, 10925, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (847, 10925, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (848, 10925, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (849, 10925, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (850, 10925, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (851, 10925, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (852, 10925, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (853, 10925, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (854, 10925, 1, 1 );
+--- Course 5 (B100) Workshop for Non-Majors, Days:(T TH), Time:(2:30PM-4:45PM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (845, 10160, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (846, 10160, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (847, 10160, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (848, 10160, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (849, 10160, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (850, 10160, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (851, 10160, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (852, 10160, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (853, 10160, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (854, 10160, 1, 2 );
+
+/* ================================
+	PSYC Junior Inserts
+==================================*/
+-- Junior Fall 2024
+--- Course 1 (B101) Composistion and Rhetoric, Days: (M W F), Time: (9:50AM-10:40AM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 8543, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 8543, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 8543, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 8543, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 8543, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 8543, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 8543, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 8543, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 8543, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 8543, 2, 2 );
+ --- Course 2 (B101) Beginning Spanish 1, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 9069, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 9069, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 9069, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 9069, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 9069, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 9069, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 9069, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 9069, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 9069, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 9069, 2, 2 ); 
+ --- Course 3 (B101) Physics of How Things Work 1 with Lab, (ONLINE), (4 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 8931, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 8931, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 8931, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 8931, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 8931, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 8931, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 8931, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 8931, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 8931, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 8931, 2, 2 );
+--(B101L) Lab
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 8932, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 8932, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 8932, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 8932, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 8932, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 8932, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 8932, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 8932, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 8932, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 8932, 2, 1 );
+ --- Course 4 (B101) Introduction to Psychology, Days:(T TH), Time:(9:50AM-11:05AM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 8958, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 8958, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 8958, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 8958, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 8958, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 8958, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 8958, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 8958, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 8958, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 8958, 2, 2 );
+ --- Course 5 (B101) The Student in the University, Days:(M W), Time:(8:15AM-9:30AM)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 9114, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 9114, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 9114, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 9114, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 9114, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 9114, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 9114, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 9114, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 9114, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 9114, 2, 2 );
+
+-- Junior Spring 2025
+--- Course 1 (B102) Composition and Literature, Days:(M W F), Time:(2:05PM-3:20PM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 19936, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 19936, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 19936, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 19936, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 19936, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 19936, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 19936, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 19936, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 19936, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 19936, 2, 2 );
+--- Course 2 (B102) Beginning Spanish 2, (ONLINE) (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 20417, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 20417, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 20417, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 20417, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 20417, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 20417, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 20417, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 20417, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 20417, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 20417, 2, 2 );
+--- Course 3 (B111) US History to 1865, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 20019, 2, 1 );			
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 20019, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 20019, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 20019, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 20019, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 20019, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 20019, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 20019, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 20019, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 20019, 2, 1 );
+--- Course 4 (B101) Experiential Mathematics, (ONLINE), (3 Credits)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 20138, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 20138, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 20138, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 20138, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 20138, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 20138, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 20138, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 20138, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 20138, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 20138, 2, 1 );
+--- Course 5 (B105) History of Western Art 1, Days:(T TH), Time:(9:50 AM- 11:05AM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 19606, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 19606, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 19606, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 19606, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 19606, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 19606, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 19606, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 19606, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 19606, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 19606, 2, 2 );
+
+
+-- Junior Fall 2025
+--- Course 1 (B140) Public Communication, Days:(M W), Time:(9:50AM-11:05AM)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 9374, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 9374, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 9374, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 9374, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 9374, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 9374, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 9374, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 9374, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 9374, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 9374, 2, 2 );
+--- Course 2 (B200) Research Methods in Psychology, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 9910, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 9910, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 9910, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 9910, 2, 1 );	
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 9910, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 9910, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 9910, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 9910, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 9910, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 9910, 2, 2 );
+--- Course 3 (B311) Abnormal Psychology, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 9927, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 9927, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 9927, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 9927, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 9927, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 9927, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 9927, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 9927, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 9927, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 9927, 2, 2 );
+--- Course 4 (B321) Life Span Developmental Psyc, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 9931, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 9931, 2, 1 );		
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 9931, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 9931, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 9931, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 9931, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 9931, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 9931, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 9931, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 9931, 2, 1 );
+--- Course 5 (B100) Workshop for Non-Majors, Days:(T TH), Time:(2:30PM-4:45PM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 9188, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 9188, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 9188, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 9188, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 9188, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 9188, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 9188, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 9188, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 9188, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 9188, 2, 1 );
+
+-- Spring 2026
+--- Course 1 (B202) Psychological Statistics, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 21212, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 21212, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 21212, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 21212, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 21212, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 21212, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 21212, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 21212, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 21212, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 21212, 2, 1 );
+--- Course 2 (B341) Personlity Theory, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 21229, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 21229, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 21229, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 21229, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 21229, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 21229, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 21229, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 21229, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 21229, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 21229, 2, 2 );
+--- Course 3 (B212) Applied Psychology, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 21213, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 21213, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 21213, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 21213, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 21213, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 21213, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 21213, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 21213, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 21213, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 21213, 2, 1 );
+--- Course 4 (B170) Fundamentals of Acting, Days:( M W F), Time:(8:30AM-9:20AM)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 21342, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 21342, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 21342, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 21342, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 21342, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 21342, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 21342, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 21342, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 21342, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 21342, 2, 2 );
+--- Course 5 (B380) Cultural Psychology, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 21233, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 21233, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 21233, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 21233, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 21233, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 21233, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 21233, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 21233, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 21233, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 21233, 2, 1 );
+
+--- Fall 2026
+--- Course 1 (B302) Learning and Memory, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 10919, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 10919, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 10919, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 10919, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 10919, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 10919, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 10919, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 10919, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 10919, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 10919, 1, 2 );
+--- Course 2 (B214) Human Sexual Behavior
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 10915, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 10915, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 10915, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 10915, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 10915, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 10915, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 10915, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 10915, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 10915, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 10915, 1, 2 );
+--- Course 3 (B200) Intro to Physical Geography, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 10575, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 10575, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 10575, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 10575, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 10575, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 10575, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 10575, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 10575, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 10575, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 10575, 1, 1 );
+--- Course 4 (B110) Formal Logical Deduction Info, (ONLINE),  (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 10877, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 10877, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 10877, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 10877, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 10877, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 10877, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 10877, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 10877, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 10877, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 10877, 1, 2 );
+--- Course 5 (B312) Bioethics, Days:( M W), Time: (8:50AM-11:05AM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (855, 10878, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (856, 10878, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (857, 10878, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (858, 10878, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (859, 10878, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (860, 10878, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (861, 10878, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (862, 10878, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (863, 10878, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (864, 10878, 1, 2 );
+
+/* =====================================
+	PSYC Senior (Fall 2026) Inserts
+===================================== */
+-- Fall 2023
+--- Course 1 (B101) Composistion and Rhetoric, Days: (M W F), Time: (9:00-9:50AM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 7621, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 7621, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 7621, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 7621, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 7621, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 7621, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 7621, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 7621, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 7621, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 7621, 2, 1 );
+ --- Course 2 (B101) Beginning Spanish 1, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 8119, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 8119, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 8119, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 8119, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 8119, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 8119, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 8119, 2, 1 );--
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 8119, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 8119, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 8119, 2, 1 ); 
+ --- Course 3 (B101) Physics of How Things Work 1 with Lab, (ONLINE), (4 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 7994, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 7994, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 7994, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 7994, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 7994, 2, 2 );--
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 7994, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 7994, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 7994, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 7994, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 7994, 2, 2 );
+--(B101L) Lab
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 7995, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 7995, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 7995, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 7995, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 7995, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 7995, 2, 1 );--
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 7995, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 7995, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 7995, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 7995, 2, 1 );
+ --- Course 4 (B101) Introduction to Psychology, Days:(T TH), Time:(6:00PM-7:15PM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 8018, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 8018, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 8018, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 8018, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 8018, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 8018, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 8018, 2, 1 );--
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 8018, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 8018, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 8018, 2, 2 );
+ --- Course 5 (B101) The Student in the University, Days:(T TH), Time:(8:00AM-9:15AM)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 8167, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 8167, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 8167, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 8167, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 8167, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 8167, 2, 1 );--
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 8167, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 8167, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 8167, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 8167, 2, 1 );
+
+-- Senior Spring 2024
+--- Course 1 (B102) Composition and Literature, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 19057, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 19057, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 19057, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 19057, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 19057, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 19057, 2, 1 );--
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 19057, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 19057, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 19057, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 19057, 2, 1 );
+--- Course 2 (B102) Beginning Spanish 2, (ONLINE) (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 19536, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 19536, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 19536, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 19536, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 19536, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 19536, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 19536, 2, 2 ); --
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 19536, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 19536, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 19536, 2, 1 );
+--- Course 3 (B395) History of Human Rights, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 19148, 2, 1 );			
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 19148, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 19148, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 19148, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 19148, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 19148, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 19148, 2, 1 ); --
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 19148, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 19148, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 19148, 2, 2 );
+--- Course 4 (B101) Experiential Mathematics, (ONLINE), (3 Credits)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 19237, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 19237, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 19237, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 19237, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 19237, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 19237, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 19237, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 19237, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 19237, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 19237, 2, 1 );
+--- Course 5 (B105) History of Western Art 1, Days:(T TH), Time:(9:50 AM- 11:05AM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 18733, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 18733, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 18733, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 18733, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 18733, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 18733, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 18733, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 18733, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 18733, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 18733, 2, 2 );
+
+-- Senior Fall 2024
+--- Course 1 (B140) Public Communication, Days:(M W), Time:(9:50AM-11:05AM)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 8412, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 8412, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 8412, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 8412, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 8412, 2, 2 ); -- Section Done
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 8412, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 8412, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 8412, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 8412, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 8412, 2, 1 );
+--- Course 2 (B200) Research Methods in Psychology, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 8962, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 8962, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 8962, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 8962, 2, 2 );	
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 8962, 2, 2 ); -- 
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 8962, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 8962, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 8962, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 8962, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 8962, 2, 1 );
+--- Course 3 (B311) Abnormal Psychology, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 8978, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 8978, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 8978, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 8978, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 8978, 2, 2 );-- 
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 8978, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 8978, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 8978, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 8978, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 8978, 2, 2 );
+--- Course 4 (B321) Life Span Developmental Psyc, Days:(M W), Time:(11:15AM-12:30PM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 8982, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 8982, 2, 1 );		
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 8982, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 8982, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 8982, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 8982, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 8982, 2, 1 );-- 
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 8982, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 8982, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 8982, 2, 2 );
+--- Course 5 (B100) Workshop for Non-Majors, Days:(T TH), Time:(2:05PM-4:20PM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 8232, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 8232, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 8232, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 8232, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 8232, 2, 2 ); -- 
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 8232, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 8232, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 8232, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 8232, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 8232, 2, 1 );
+
+-- Spring 2025
+--- Course 1 (B202) Psychological Statistics, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 20314, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 20314, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 20314, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 20314, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 20314, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 20314, 2, 2 ); --
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 20314, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 20314, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 20314, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 20314, 2, 2 );
+--- Course 2 (B341) Personlity Theory, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 20333, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 20333, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 20333, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 20333, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 20333, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 20333, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 20333, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 20333, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 20333, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 20333, 2, 1 );
+--- Course 3 (B214) Human Sexual Behavior, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 20315, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 20315, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 20315, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 20315, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 20315, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 20315, 2, 2 ); 
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 20315, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 20315, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 20315, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 20315, 2, 2 );
+--- Course 4 (B170) Fundamentals of Acting, Days:( M W F), Time:(8:30AM-9:20AM)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 20447, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 20447, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 20447, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 20447, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 20447, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 20447, 2, 2 ); --- section done
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 20447, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 20447, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 20447, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 20447, 2, 1 );
+--- Course 5 (B380) Cultural Psychology, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 20336, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 20336, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 20336, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 20336, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 20336, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 20336, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 20336, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 20336, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 20336, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 20336, 2, 1 );
+
+
+--- Fall 2025
+--- Course 1 (B302) Learning and Memory, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 9923, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 9923, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 9923, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 9923, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 9923, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 9923, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 9923, 2, 1 ); --
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 9923, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 9923, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 9923, 2, 1 );
+--- Course 2 (B214) Human Sexual Behavior
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 9915, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 9915, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 9915, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 9915, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 9915, 2, 1 );-- 
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 9915, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 9915, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 9915, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 9915, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 9915, 2, 2 );
+--- Course 3 (B200) Intro to Physical Geography, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 9607, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 9607, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 9607, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 9607, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 9607, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 9607, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 9607, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 9607, 2, 2 ); --
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 9607, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 9607, 2, 2 );
+--- Course 4 (B104) Computer Programming Techniques,  (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 9412, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 9412, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 9412, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 9412, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 9412, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 9412, 2, 2 ); -- 
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 9412, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 9412, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 9412, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 9412, 2, 1 );
+--- Course 5 (B211) Digital Logic Design, Days:(T TH), Time:(12:40PM-1:55PM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 9421, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 9421, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 9421, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 9421, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 9421, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 9421, 2, 1 ); -- 
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 9421, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 9421, 2, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 9421, 2, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 9421, 2, 1 );
+--Spring 2026
+--- Course 1 (B361) Biological Psychology, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 21231, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 21231, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 21231, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 21231, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 21231, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 21231, 1, 2 ); 
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 21231, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 21231, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 21231, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 21231, 1, 2 );
+--- Course 2 (B409) Positive Psychology, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 21235, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 21235, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 21235, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 21235, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 21235, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 21235, 1, 2 ); 
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 21235, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 21235, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 21235, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 21235, 1, 1 );
+--- Course 3 (B221) Microeconomics, Days:(M W F), Time:(8:30AM-9:20AM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 20783, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 20783, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 20783, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 20783, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 20783, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 20783, 1, 1 ); 
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 20783, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 20783, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 20783, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 20783, 1, 2 );
+--- Course 4 (B110) Introduction to Music, (ONLINE) (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 21126, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 21126, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 21126, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 21126, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 21126, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 21126, 1, 2 ); 
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 21126, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 21126, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 21126, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 21126, 1, 1 );
+--- Course 5 (B341) Personality Theory, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 21229, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 21229, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 21229, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 21229, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 21229, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 21229, 1, 1 ); 
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 21229, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 21229, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 21229, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 21229, 1, 1 );
+
+-- Fall 2026
+--- Course 1 (B494) Advanced Research Methods Psyc, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 10945, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 10945, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 10945, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 10945, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 10945, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 10945, 1, 1 ); 
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 10945, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 10945, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 10945, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 10945, 1, 1 );
+--- Course 2 (B413) Trauma and Recovery, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 10940, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 10940, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 10940, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 10940, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 10940, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 10940, 1, 1 ); 
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 10940, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 10940, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 10940, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 10940, 1, 2 );
+--- Course 3 (B324) Food and Culture, Days: (T TH), Time: (3:30PM-4:45PM), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 10961, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 10961, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 10961, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 10961, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 10961, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 10961, 1, 2 ); 
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 10961, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 10961, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 10961, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 10961, 1, 1 );
+--- Course 4 (B101) Basic Health, (ONLINE), (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 10948, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 10948, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 10948, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 10948, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 10948, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 10948, 1, 2 ); 
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 10948, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 10948, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 10948, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 10948, 1, 1 );
+--- Course 5 (Nutrition), ONLINE, (3 Credit Hours)
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (865, 10950, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (866, 10950, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (867, 10950, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (868, 10950, 1, 1 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (869, 10950, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (870, 10950, 1, 1 ); 
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (871, 10950, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (872, 10950, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (873, 10950, 1, 2 );
+INSERT INTO Enrollments(PersonalID, CourseOfferingID, EnrollmentStatusID, GradeID) VALUES (874, 10950, 1, 1 );
+ 
 /* ##################################################################
    SPECIAL CASES
    TermIDs: 10 = Fall 2022, 24 = Spring 2023, 11 = Fall 2023, 25 = Spring 2024,
