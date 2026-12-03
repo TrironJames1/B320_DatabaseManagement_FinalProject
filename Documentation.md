@@ -386,3 +386,50 @@ Check for:
 - Make corrections to course offerings
 - Make corrections to Enrollments after creating enrollment status
 - Run update for StudentTerms to give start dates to all the terms. (Do this so when we are looking at a students history in the future we can order the by the start dates)
+
+## 12-2-26: Terrance Dessaure (4 hrs)
+
+MATH Enrollments:
+
+Created the enrollment inserts for the MATH majors (775-824) using the B.S. Mathematics (Mathematical Sciences) 4-year sample plan, in the same format as the ISAT enrollments.
+Classes were only assigned in terms where they actually show up in our course offerings data (Fall 2022 - Fall 2026, no summers).
+Gaps in the MATH data:
+Many upper-level MATH classes are rarely offered, so some students take them later or earlier than the plan ("TAKEN LATER THAN PLAN" in the comments).
+Alumni are missing MATH B230, B410, and B480 because they were never offered when the students were eligible.
+Current students are still missing MATH B230, B450, B411/B451, and B480 (not offered in any term they have reached yet).
+Missing slots were filled with GE/free electives offered that term.
+
+Incoming Students:
+
+We decided to keep 6 classifications with 10 students each per major, but removed the enrollment inserts for the incoming students (ISAT 645-654 and MATH 765-774).
+Incoming students are still in the Persons table with the Incoming classification, they just have no enrollments yet. Enrollments start with First Year.
+Note: any query that INNER JOINs Persons to Enrollments will not show incoming students. Use a LEFT JOIN to include them.
+
+Special Cases (Additional Mock-up Data):
+
+New tables:
+AcademicStandings: lookup table (Good Standing, Academic Probation, Disciplinary Warning, Transferred, Expelled)
+StudentStandings: holds a student's standing for a term (PersonalID, TermID, StandingID, Notes). No row for a term = Good Standing.
+
+Professors taking courses:
+Dr. Ronald Erdei (236): SPAN B101 in Spring 2026 (Completed), SPAN B102 in Fall 2026 (Enrolled)
+Dr. Lukasz Pawelek (25): ISAT B104 in Fall 2024, ISAT B320 and ISAT B145 in Fall 2025
+
+Probation after 1st semester, recovered in 2nd (1 per year): 695, 685, 675, 665
+Probation after 5th semester, recovered in 6th: 697, 687
+
+Transferred after 1st year (1 per year): 696, 686, 676, 666. Their enrollments after the 1st year were removed.
+
+Changed major from ISAT to MATH after 5th semester (after ISAT B320): 698, 688. Their classes after the 5th semester were changed to MATH classes and their Major was updated.
+
+Cheating in ISAT B320: 699. Got an F in B320 in Fall 2024 (1st offence). Retook B320 in Fall 2025 and was caught again (2nd offence), failed every course that semester, and was expelled. We made both incidents the same student so the 1st offence is in the data.
+
+Name change: 4th year ISAT student 689 (Maryl Pardue) changed their name to Axl Heimdallson this semester.
+All of these are in the SPECIAL CASES section at the end of the script, and each student's enrollment block is labeled with their special case.
+
+Things to keep in mind:
+
+- Classifications did not change (still 10 per group), so a transferred or expelled student still shows their original classification. Check StudentStandings for their real status.
+- 698 is still listed as Alumni even though they did not finish all of the MATH requirements.
+- The old name for 689 is not saved anywhere except a comment in the script.
+- The TermIDs in the StudentStandings inserts are hard-coded (7 = Fall 2022 ... 29 = Fall 2026). If StudentTerms is rebuilt in a different order they will need to be updated.
