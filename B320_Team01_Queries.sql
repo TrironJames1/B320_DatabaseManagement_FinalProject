@@ -389,7 +389,7 @@ SELECT cs.PersonalID,
        g.PreviousGPA,
        g.CurrentGPA
 FROM vw_CurrentStudents AS cs
-CROSS APPLY (
+CROSS APPLY (                                                               --- Cross apply instead of cross join because cross apply looks for correlation on a row to row basis.
     SELECT dbo.fn_StudentGPAThroughDate(cs.PersonalID, DATEADD(DAY, -1, @TermStart)) AS PreviousGPA,
            dbo.fn_StudentGPAThroughDate(cs.PersonalID, @TermStart)                   AS CurrentGPA
 ) AS g
@@ -435,8 +435,8 @@ GO
     WITH Attempts AS (
     SELECT PersonalID, FirstName, LastName, Course, CourseTitle,
            Term, StartDate, EnrollmentStatusID, LetterGrade,
-           ROW_NUMBER() OVER (PARTITION BY PersonalID, Course ORDER BY StartDate) AS AttemptNo,
-           COUNT(*)     OVER (PARTITION BY PersonalID, Course)                    AS Attempts
+           ROW_NUMBER() OVER (PARTITION BY PersonalID, Course ORDER BY StartDate) AS AttemptNo,    ---- Row number assigns unique ints to each row
+           COUNT(*)     OVER (PARTITION BY PersonalID, Course)                    AS Attempts      --- Partition by divides result sets into smaller groups
     FROM vw_EnrollmentDetails
     WHERE EnrollmentStatusID <> 3            -- ignores the courses that were drops
     )
