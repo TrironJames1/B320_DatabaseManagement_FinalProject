@@ -1,5 +1,5 @@
 /*
-	Developer:  Dessaure, Terrance
+	Developer:  Dessaure, Terrance & James, Triron
 	Course:     B320
 	Assignment: Final Project
 
