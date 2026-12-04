@@ -183,10 +183,16 @@ GO
    The Registrar's office has to generate student transcripts.
    Change the 695 to any student's PersonalID.
 ------------------------------------------------------------------ */
-SELECT *, dbo.fn_StudentGPA(695) AS CumulativeGPA
+
+-- Transcript: every class, in term order
+SELECT *
 FROM dbo.fn_Transcript(695)
 ORDER BY StartDate, Course;
 
+-- Cumulative GPA for the bottom of the transcript
+SELECT FirstName, LastName, dbo.fn_StudentGPA(PersonalID) AS CumulativeGPA
+FROM Persons
+WHERE PersonalID = 695;
 
 /* ------------------------------------------------------------------
    QUERY 2: CS STUDENTS BY CLASSIFICATION
@@ -236,7 +242,7 @@ SELECT
         WHEN 3 THEN 'Third Year'
         ELSE 'Fourth Year'
     END AS Classification,
-    SUM(CASE WHEN LowestGrade >= 2.00 THEN 1 ELSE 0 END) AS PassedAllWithCOrBetter,
+    SUM(CASE WHEN LowestGrade >= 2.00 THEN 1 ELSE 0 END) AS [Passed All With C Or Better],
     COUNT(*) AS TotalStudents
 FROM Numbered
 GROUP BY Term, StartDate, Major, (SemesterNum + 1) / 2
@@ -287,3 +293,178 @@ GROUP BY t.Description, co.CourseOfferingID, c.CourseSubject, c.CourseNum,
          c.CourseTitle, co.[Days], co.[Time]
 HAVING COUNT(ed.EnrollmentID) < 10
 ORDER BY StudentsEnrolled, Course;
+
+/********************************************************************
+                        EGDE CASE QUERIES
+*********************************************************************/
+
+/* ------------------------------------------------------------------
+   PROFESSORS TAKING CLASSES
+   Dr. Erdei: SPAN B101 (Spring 2026), SPAN B102 (Fall 2026)
+   Dr. Pawelek: ISAT B104 (Fall 2024), ISAT B320 + ISAT B145 (Fall 2025)
+------------------------------------------------------------------ */
+SELECT PersonalID, FirstName, LastName, Term, Course, CourseTitle, Status, LetterGrade
+FROM vw_EnrollmentDetails
+WHERE PersonalID IN (
+    SELECT PersonalID 
+    FROM Persons 
+    WHERE ProfessorID IS NOT NULL
+)
+ORDER BY LastName, StartDate;
+
+
+/* ------------------------------------------------------------------
+   EVERY STANDING CHANGE
+   Probation and recovery, transfers, cheating, expulsion (18 rows).
+------------------------------------------------------------------ */
+SELECT
+    p.PersonalID,
+    p.FirstName,
+    p.LastName,
+    t.Description          AS Term,
+    a.StandingDescription  AS Standing,
+    ss.Notes
+FROM StudentStandings AS ss
+INNER JOIN Persons AS p            
+    ON p.PersonalID = ss.PersonalID
+INNER JOIN StudentTerms AS t       
+    ON t.TermID = ss.TermID
+INNER JOIN AcademicStandings AS a  
+    ON a.StandingID = ss.StandingID
+ORDER BY p.PersonalID, t.StartDate;
+
+
+/* ------------------------------------------------------------------
+   PROBATION, THEN RECOVERY (SEMESTER GPA)
+   Shows the bad semester (low GPA) and the next semester (high GPA).
+   After 1st semester: 695, 685, 675, 665
+   After 5th semester: 697, 687
+------------------------------------------------------------------ */
+SELECT
+    PersonalID,
+    FirstName,
+    LastName,
+    Term,
+    CAST(SUM(GradePoints * Credits) / NULLIF(SUM(Credits), 0) AS DECIMAL(3,2)) AS SemesterGPA
+FROM vw_EnrollmentDetails
+WHERE PersonalID IN (695, 685, 675, 665, 697, 687)
+    AND EnrollmentStatusID = 2                         -- Completed
+GROUP BY PersonalID, FirstName, LastName, Term, StartDate
+ORDER BY PersonalID, StartDate;
+
+
+/* ------------------------------------------------------------------
+   TRANSFERRED AFTER 1ST YEAR
+   696, 686, 676, 666 only have classes in their first two semesters.
+------------------------------------------------------------------ */
+SELECT
+    ed.PersonalID,
+    ed.FirstName,
+    ed.LastName,
+    COUNT(DISTINCT ed.Term)  AS SemestersAttended,
+    MAX(ed.StartDate)        AS LastSemesterStart,
+    ss.Notes
+FROM vw_EnrollmentDetails AS ed
+INNER JOIN StudentStandings AS ss
+    ON ss.PersonalID = ed.PersonalID
+    AND ss.StandingID = 4                              -- Transferred
+GROUP BY ed.PersonalID, ed.FirstName, ed.LastName, ss.Notes
+ORDER BY ed.PersonalID;
+
+
+/* ------------------------------------------------------------------
+   CHEATING AND EXPULSION (STUDENT 699)
+   F in ISAT B320 in Fall 2024 (1st offence), retook it in Fall 2025,
+   caught again, failed every class, expelled. No classes after.
+------------------------------------------------------------------ */
+SELECT *
+FROM dbo.fn_Transcript(699)
+WHERE StartDate >= '2024-08-01'
+ORDER BY StartDate, Course;
+
+
+/* ------------------------------------------------------------------
+   CHANGED MAJOR FROM ISAT TO MATH (688, 698)
+   Number of ISAT vs. MATH/STAT classes each semester: ISAT classes
+   stop and MATH classes start after their 5th semester.
+------------------------------------------------------------------ */
+SELECT
+    PersonalID,
+    FirstName,
+    LastName,
+    Major                                                            AS CurrentMajor,
+    Term,
+    SUM(CASE WHEN CourseSubject = 'ISAT' THEN 1 ELSE 0 END)          AS ISATClasses,
+    SUM(CASE WHEN CourseSubject IN ('MATH', 'STAT') THEN 1 ELSE 0 END) AS MATHClasses
+FROM vw_EnrollmentDetails
+WHERE PersonalID IN (688, 698)
+GROUP BY PersonalID, FirstName, LastName, Major, Term, StartDate
+ORDER BY PersonalID, StartDate;
+
+
+/* ------------------------------------------------------------------
+   NAME CHANGE (STUDENT 689)
+   Was Maryl Pardue; the SPECIAL CASES update changed it this semester.
+   The old name is not stored (known limitation).
+------------------------------------------------------------------ */
+SELECT PersonalID, FirstName, LastName, Major, ClassificationID
+FROM Persons
+WHERE PersonalID = 689;
+
+
+/* ------------------------------------------------------------------
+   CO-TAUGHT COURSE OFFERINGS
+   One offering, two professors (6 ISAT/CSCI sections).
+------------------------------------------------------------------ */
+SELECT
+    co.CourseOfferingID,
+    t.Description                       AS Term,
+    c.CourseSubject + ' ' + c.CourseNum AS Course,
+    c.CourseTitle,
+    STRING_AGG(p.LastName + ', ' + p.FirstName, '; ') AS Instructors
+FROM OfferingInstructors AS oi
+INNER JOIN CourseOfferings AS co 
+    ON co.CourseOfferingID = oi.CourseOfferingID
+INNER JOIN Courses AS c          
+    ON c.CourseID = co.CourseID
+INNER JOIN StudentTerms AS t     
+    ON t.TermID = co.TermID
+INNER JOIN Professors AS p       
+    ON p.ProfessorID = oi.ProfessorID
+WHERE c.CourseSubject IN ('ISAT', 'CSCI')
+GROUP BY co.CourseOfferingID, t.Description, t.StartDate, c.CourseSubject, c.CourseNum, c.CourseTitle
+HAVING COUNT(*) > 1
+ORDER BY t.StartDate;
+
+
+/* ------------------------------------------------------------------
+ RESTRICTED COURSES (14 ISAT plan courses)
+------------------------------------------------------------------ */
+SELECT
+    c.CourseSubject + ' ' + c.CourseNum AS Course,
+    c.CourseTitle,
+    r.RestrictionDescription
+FROM Courses AS c
+INNER JOIN Restrictions AS r 
+    ON r.RestrictionID = c.RestrictionID
+ORDER BY Course;
+
+
+/* ------------------------------------------------------------------
+   STUDENTS WITH NO COMPLETED CLASSES YET
+   First Year students (started Fall 2026) only have Enrolled classes;
+   Incoming students (start Spring 2027) have no enrollments at all.
+------------------------------------------------------------------ */
+SELECT
+    cl.StudentClassificationDescription AS Classification,
+    p.Major,
+    COUNT(DISTINCT p.PersonalID)        AS Students,
+    COUNT(e.EnrollmentID)               AS Enrollments,
+    SUM(CASE WHEN e.EnrollmentStatusID = 2 THEN 1 ELSE 0 END) AS CompletedClasses
+FROM Persons AS p
+INNER JOIN Classifications AS cl ON cl.ClassificationID = p.ClassificationID
+LEFT JOIN Enrollments AS e       ON e.PersonalID = p.PersonalID     -- LEFT: Incoming have none
+WHERE p.Major IN ('ISAT', 'MATH')
+    AND cl.StudentClassificationDescription IN ('Incoming', 'First Year')
+GROUP BY cl.ClassificationID, cl.StudentClassificationDescription, p.Major
+ORDER BY p.Major, cl.ClassificationID;
