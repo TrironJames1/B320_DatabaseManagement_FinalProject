@@ -79,7 +79,6 @@ WHERE p.ProfessorID IS NULL
     );
 GO
 
-
 /* ==================================================================
 		2. FUNCTIONS
 		Like views, but they take a parameter.
@@ -174,6 +173,24 @@ RETURN (
 GO
 
 
+-- Acts very similar to the other GPA function however it calculates the GPA
+-- of the completed courses that started on or before @AsOfDate
+DROP FUNCTION IF EXISTS dbo.fn_StudentGPAThroughDate;
+GO
+
+CREATE FUNCTION dbo.fn_StudentGPAThroughDate (@PersonalID INT, @AsOfDate DATE)
+RETURNS DECIMAL(3,2)
+AS
+BEGIN
+    RETURN (
+        SELECT CAST(SUM(GradePoints * Credits) / NULLIF(SUM(Credits), 0) AS DECIMAL(3,2))
+        FROM vw_EnrollmentDetails
+        WHERE PersonalID = @PersonalID
+            AND EnrollmentStatusID = 2     
+            AND StartDate <= @AsOfDate      -- Accounts for Course Start date being before or on @AsOfDate
+    );
+END;
+GO
 /* ==================================================================
 		3. QUERIES
 ===================================================================== */
@@ -183,16 +200,10 @@ GO
    The Registrar's office has to generate student transcripts.
    Change the 695 to any student's PersonalID.
 ------------------------------------------------------------------ */
-
--- Transcript: every class, in term order
-SELECT *
+SELECT *, dbo.fn_StudentGPA(695) AS CumulativeGPA
 FROM dbo.fn_Transcript(695)
 ORDER BY StartDate, Course;
 
--- Cumulative GPA for the bottom of the transcript
-SELECT FirstName, LastName, dbo.fn_StudentGPA(PersonalID) AS CumulativeGPA
-FROM Persons
-WHERE PersonalID = 695;
 
 /* ------------------------------------------------------------------
    QUERY 2: CS STUDENTS BY CLASSIFICATION
@@ -242,7 +253,7 @@ SELECT
         WHEN 3 THEN 'Third Year'
         ELSE 'Fourth Year'
     END AS Classification,
-    SUM(CASE WHEN LowestGrade >= 2.00 THEN 1 ELSE 0 END) AS [Passed All With C Or Better],
+    SUM(CASE WHEN LowestGrade >= 2.00 THEN 1 ELSE 0 END) AS PassedAllWithCOrBetter,
     COUNT(*) AS TotalStudents
 FROM Numbered
 GROUP BY Term, StartDate, Major, (SemesterNum + 1) / 2
@@ -294,177 +305,154 @@ GROUP BY t.Description, co.CourseOfferingID, c.CourseSubject, c.CourseNum,
 HAVING COUNT(ed.EnrollmentID) < 10
 ORDER BY StudentsEnrolled, Course;
 
-/********************************************************************
-                        EGDE CASE QUERIES
-*********************************************************************/
 
-/* ------------------------------------------------------------------
-   PROFESSORS TAKING CLASSES
-   Dr. Erdei: SPAN B101 (Spring 2026), SPAN B102 (Fall 2026)
-   Dr. Pawelek: ISAT B104 (Fall 2024), ISAT B320 + ISAT B145 (Fall 2025)
------------------------------------------------------------------- */
-SELECT PersonalID, FirstName, LastName, Term, Course, CourseTitle, Status, LetterGrade
-FROM vw_EnrollmentDetails
-WHERE PersonalID IN (
-    SELECT PersonalID 
-    FROM Persons 
-    WHERE ProfessorID IS NOT NULL
-)
-ORDER BY LastName, StartDate;
+/* --------------------------------------------------------------------
+    Query 6: Each semester, Dr. Canada has to be able to report the 
+    number of Computer Science students by "GPA range". That is, the number 
+    with a GPA in the A range, the number with a GPA in the B+ range, 
+    the number with a GPA in the B range, etc.
+    -------------------------------------------------------------------- */
 
+--- This gets the A range students however I need to return a count
 
-/* ------------------------------------------------------------------
-   EVERY STANDING CHANGE
-   Probation and recovery, transfers, cheating, expulsion (18 rows).
------------------------------------------------------------------- */
-SELECT
-    p.PersonalID,
-    p.FirstName,
-    p.LastName,
-    t.Description          AS Term,
-    a.StandingDescription  AS Standing,
-    ss.Notes
-FROM StudentStandings AS ss
-INNER JOIN Persons AS p            
-    ON p.PersonalID = ss.PersonalID
-INNER JOIN StudentTerms AS t       
-    ON t.TermID = ss.TermID
-INNER JOIN AcademicStandings AS a  
-    ON a.StandingID = ss.StandingID
-ORDER BY p.PersonalID, t.StartDate;
+SELECT GPARange, Count(*) AS StudentCount
+FROM 
+    (
+        SELECT PERSONALID,
+            CASE
+                WHEN dbo.fn_StudentGPA(PersonalID) >= 3.7 THEN 'A'
+                WHEN dbo.fn_StudentGPA(PersonalID) >= 3.3 THEN 'B+'
+                WHEN dbo.fn_StudentGPA(PersonalID) >= 3.0 THEN 'B'      --- Assigns Classificiations for students with particular GPAs
+                WHEN dbo.fn_StudentGPA(PersonalID) >= 2.7 THEN 'C+'
+                WHEN dbo.fn_StudentGPA(PersonalID) >= 2.0 THEN 'C'
+                ELSE 'Below C'
+            END AS GPARange
+        FROM 
+            (
+                SELECT DISTINCT PersonalID
+                FROM vw_EnrollmentDetails
+                WHERE Major = 'CSCI' -- Specifies for Computer science students due to Dr. Canada being the department head
+            ) AS s
+        WHERE dbo.fn_StudentGPA(PersonalID) IS NOT NULL -- Dont count the values that are null
+    ) AS r
+GROUP BY GPARange
+ORDER BY MIN(CASE GPARange WHEN 'A' THEN 1 WHEN 'B+' THEN 2 WHEN 'B' THEN 3 -- Assigns values to each GPA classification  
+                           WHEN 'C+' THEN 4 WHEN 'C' THEN 5 ELSE 6 END);
 
 
-/* ------------------------------------------------------------------
-   PROBATION, THEN RECOVERY (SEMESTER GPA)
-   Shows the bad semester (low GPA) and the next semester (high GPA).
-   After 1st semester: 695, 685, 675, 665
-   After 5th semester: 697, 687
------------------------------------------------------------------- */
-SELECT
-    PersonalID,
-    FirstName,
-    LastName,
-    Term,
-    CAST(SUM(GradePoints * Credits) / NULLIF(SUM(Credits), 0) AS DECIMAL(3,2)) AS SemesterGPA
-FROM vw_EnrollmentDetails
-WHERE PersonalID IN (695, 685, 675, 665, 697, 687)
-    AND EnrollmentStatusID = 2                         -- Completed
-GROUP BY PersonalID, FirstName, LastName, Term, StartDate
-ORDER BY PersonalID, StartDate;
+/* --------------------------------------------------------------
+    Query 7: Write a query identifying the students whose GPA falls 
+    lower than a 2.0 and go on academic probation each semester. 
+    Query must be dynamic.
+    ------------------------------------------------------------ */
+    DECLARE @Semester VARCHAR(50) =
+    (SELECT TOP 1 Term FROM vw_EnrollmentDetails
+     WHERE EnrollmentStatusID = 2 ORDER BY StartDate DESC);
+DECLARE @TermStart DATE =
+    (SELECT TOP 1 StartDate FROM vw_EnrollmentDetails WHERE Term = @Semester);
+
+SELECT cs.PersonalID,
+       cs.FirstName + ' ' + cs.LastName AS FullName,                                        ---- Not returning anything because there are currently no students who begin with a low GPA . May need to ajust searching from TOP 1 Term instead of initiating some type of way to search between terms.
+       cs.Major,
+       @Semester AS Semester,
+       g.PreviousGPA,
+       g.CurrentGPA
+FROM vw_CurrentStudents AS cs
+CROSS APPLY (
+    SELECT dbo.fn_StudentGPAThroughDate(cs.PersonalID, DATEADD(DAY, -1, @TermStart)) AS PreviousGPA,
+           dbo.fn_StudentGPAThroughDate(cs.PersonalID, @TermStart)                   AS CurrentGPA
+) AS g
+WHERE EXISTS (SELECT 1 FROM vw_EnrollmentDetails AS ed        -- finished classes this semester
+              WHERE ed.PersonalID = cs.PersonalID
+                AND ed.Term = @Semester AND ed.EnrollmentStatusID = 2)
+  AND g.CurrentGPA < 2.00
+  AND (g.PreviousGPA IS NULL OR g.PreviousGPA >= 2.00)
+ORDER BY g.CurrentGPA;
+GO
+
+/* --------------------------------------------------------------
+    Query 8: Write a query identifying the students whose GPA rises 
+    higher than a 2.0 from the previous semester and exits from 
+    academic probation.
+    Query must be dynamic.
+    ------------------------------------------------------------ */
+    DECLARE @Semester VARCHAR(50) =
+    (SELECT TOP 1 Term FROM vw_EnrollmentDetails
+     WHERE EnrollmentStatusID = 2 ORDER BY StartDate DESC);
+DECLARE @TermStart DATE =
+    (SELECT TOP 1 StartDate FROM vw_EnrollmentDetails WHERE Term = @Semester);
+
+SELECT cs.PersonalID,
+       cs.FirstName + ' ' + cs.LastName AS FullName,                                ---- Same as number 7 execept opposite logic in a sense.
+       cs.Major,
+       @Semester AS Semester,                                                             
+       g.PreviousGPA,
+       g.CurrentGPA
+FROM vw_CurrentStudents AS cs
+CROSS APPLY (
+    SELECT dbo.fn_StudentGPAThroughDate(cs.PersonalID, DATEADD(DAY, -1, @TermStart)) AS PreviousGPA,
+           dbo.fn_StudentGPAThroughDate(cs.PersonalID, @TermStart)                   AS CurrentGPA
+) AS g
+WHERE EXISTS (SELECT 1 FROM vw_EnrollmentDetails AS ed
+              WHERE ed.PersonalID = cs.PersonalID
+                AND ed.Term = @Semester AND ed.EnrollmentStatusID = 2)
+  AND g.PreviousGPA < 2.00
+  AND g.CurrentGPA >= 2.00
+ORDER BY g.CurrentGPA DESC;
+GO
 
 
-/* ------------------------------------------------------------------
-   TRANSFERRED AFTER 1ST YEAR
-   696, 686, 676, 666 only have classes in their first two semesters.
------------------------------------------------------------------- */
-SELECT
-    ed.PersonalID,
-    ed.FirstName,
-    ed.LastName,
-    COUNT(DISTINCT ed.Term)  AS SemestersAttended,
-    MAX(ed.StartDate)        AS LastSemesterStart,
-    ss.Notes
-FROM vw_EnrollmentDetails AS ed
-INNER JOIN StudentStandings AS ss
-    ON ss.PersonalID = ed.PersonalID
-    AND ss.StandingID = 4                              -- Transferred
-GROUP BY ed.PersonalID, ed.FirstName, ed.LastName, ss.Notes
-ORDER BY ed.PersonalID;
+    /* --------------------------------------------------------
+    Quesry 9: Write a query showing the numbner of students in each
+    program at that current time, the overall GPA of the students 
+    enrolled in the program at that  time, the number of students 
+    on academic probation at that time, and the number of students 
+    graduating at that time
+    ----------------------------------------------------------*/
+    SELECT s.Major AS Program,
+       COUNT(*) AS Students,
+       CAST(AVG(s.GPA) AS DECIMAL(3,2)) AS OverallGPA,
+       SUM(CASE WHEN s.GPA < 2.00 THEN 1 ELSE 0 END) AS OnProbation,
+       SUM(CASE WHEN s.Classification = 'Senior' THEN 1 ELSE 0 END) AS Graduating
+FROM (
+    SELECT cs.PersonalID, cs.Major, cs.Classification,
+           dbo.fn_StudentGPA(cs.PersonalID) AS GPA
+    FROM vw_CurrentStudents AS cs
+) AS s
+GROUP BY s.Major
+ORDER BY s.Major;
+GO
 
 
-/* ------------------------------------------------------------------
-   CHEATING AND EXPULSION (STUDENT 699)
-   F in ISAT B320 in Fall 2024 (1st offence), retook it in Fall 2025,
-   caught again, failed every class, expelled. No classes after.
------------------------------------------------------------------- */
-SELECT *
-FROM dbo.fn_Transcript(699)
-WHERE StartDate >= '2024-08-01'
-ORDER BY StartDate, Course;
-
-
-/* ------------------------------------------------------------------
-   CHANGED MAJOR FROM ISAT TO MATH (688, 698)
-   Number of ISAT vs. MATH/STAT classes each semester: ISAT classes
-   stop and MATH classes start after their 5th semester.
------------------------------------------------------------------- */
-SELECT
-    PersonalID,
-    FirstName,
-    LastName,
-    Major                                                            AS CurrentMajor,
-    Term,
-    SUM(CASE WHEN CourseSubject = 'ISAT' THEN 1 ELSE 0 END)          AS ISATClasses,
-    SUM(CASE WHEN CourseSubject IN ('MATH', 'STAT') THEN 1 ELSE 0 END) AS MATHClasses
-FROM vw_EnrollmentDetails
-WHERE PersonalID IN (688, 698)
-GROUP BY PersonalID, FirstName, LastName, Major, Term, StartDate
-ORDER BY PersonalID, StartDate;
-
-
-/* ------------------------------------------------------------------
-   NAME CHANGE (STUDENT 689)
-   Was Maryl Pardue; the SPECIAL CASES update changed it this semester.
-   The old name is not stored (known limitation).
------------------------------------------------------------------- */
-SELECT PersonalID, FirstName, LastName, Major, ClassificationID
-FROM Persons
-WHERE PersonalID = 689;
-
-
-/* ------------------------------------------------------------------
-   CO-TAUGHT COURSE OFFERINGS
-   One offering, two professors (6 ISAT/CSCI sections).
------------------------------------------------------------------- */
-SELECT
-    co.CourseOfferingID,
-    t.Description                       AS Term,
-    c.CourseSubject + ' ' + c.CourseNum AS Course,
-    c.CourseTitle,
-    STRING_AGG(p.LastName + ', ' + p.FirstName, '; ') AS Instructors
-FROM OfferingInstructors AS oi
-INNER JOIN CourseOfferings AS co 
-    ON co.CourseOfferingID = oi.CourseOfferingID
-INNER JOIN Courses AS c          
-    ON c.CourseID = co.CourseID
-INNER JOIN StudentTerms AS t     
-    ON t.TermID = co.TermID
-INNER JOIN Professors AS p       
-    ON p.ProfessorID = oi.ProfessorID
-WHERE c.CourseSubject IN ('ISAT', 'CSCI')
-GROUP BY co.CourseOfferingID, t.Description, t.StartDate, c.CourseSubject, c.CourseNum, c.CourseTitle
-HAVING COUNT(*) > 1
-ORDER BY t.StartDate;
-
-
-/* ------------------------------------------------------------------
- RESTRICTED COURSES (14 ISAT plan courses)
------------------------------------------------------------------- */
-SELECT
-    c.CourseSubject + ' ' + c.CourseNum AS Course,
-    c.CourseTitle,
-    r.RestrictionDescription
-FROM Courses AS c
-INNER JOIN Restrictions AS r 
-    ON r.RestrictionID = c.RestrictionID
-ORDER BY Course;
-
-
-/* ------------------------------------------------------------------
-   STUDENTS WITH NO COMPLETED CLASSES YET
-   First Year students (started Fall 2026) only have Enrolled classes;
-   Incoming students (start Spring 2027) have no enrollments at all.
------------------------------------------------------------------- */
-SELECT
-    cl.StudentClassificationDescription AS Classification,
-    p.Major,
-    COUNT(DISTINCT p.PersonalID)        AS Students,
-    COUNT(e.EnrollmentID)               AS Enrollments,
-    SUM(CASE WHEN e.EnrollmentStatusID = 2 THEN 1 ELSE 0 END) AS CompletedClasses
-FROM Persons AS p
-INNER JOIN Classifications AS cl ON cl.ClassificationID = p.ClassificationID
-LEFT JOIN Enrollments AS e       ON e.PersonalID = p.PersonalID     -- LEFT: Incoming have none
-WHERE p.Major IN ('ISAT', 'MATH')
-    AND cl.StudentClassificationDescription IN ('Incoming', 'First Year')
-GROUP BY cl.ClassificationID, cl.StudentClassificationDescription, p.Major
-ORDER BY p.Major, cl.ClassificationID;
+    /* --------------------------------------------------------------
+    Query 10: Write a query that tracks the students that have repreated 
+    courses in the past or are currently repreating a course. The query 
+    must also return the semesters in which the course was taken as well 
+    as the two course grades for each attempt. Initial attempt and final attempt.
+    For final attempt if the student is currently retaking the course display 
+    'in progress'
+    ------------------------------------------------------------------- */
+    WITH Attempts AS (
+    SELECT PersonalID, FirstName, LastName, Course, CourseTitle,
+           Term, StartDate, EnrollmentStatusID, LetterGrade,
+           ROW_NUMBER() OVER (PARTITION BY PersonalID, Course ORDER BY StartDate) AS AttemptNo,
+           COUNT(*)     OVER (PARTITION BY PersonalID, Course)                    AS Attempts
+    FROM vw_EnrollmentDetails
+    WHERE EnrollmentStatusID <> 3            -- ignores the courses that were drops
+    )
+    SELECT f.PersonalID,
+       f.FirstName + ' ' + f.LastName AS FullName,
+       f.Course, f.CourseTitle, f.Attempts,
+       f.Term        AS InitialTerm,
+       f.LetterGrade AS InitialGrade,
+       l.Term        AS FinalTerm,
+       CASE WHEN l.EnrollmentStatusID = 2 THEN l.LetterGrade
+            ELSE 'In progress' END AS FinalGrade
+    FROM Attempts AS f
+    INNER JOIN Attempts AS l
+            ON l.PersonalID = f.PersonalID
+           AND l.Course = f.Course
+           AND l.AttemptNo = l.Attempts          -- l = last attempt
+    WHERE f.AttemptNo = 1 AND f.Attempts > 1     -- f = first attempt
+    ORDER BY f.LastName, f.FirstName, f.Course;
+    GO
