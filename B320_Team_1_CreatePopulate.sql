@@ -55432,7 +55432,7 @@ GO
    We used these on the imported USCB Excel files ([USCB Course Offerings - 11.4.26],
    [USCB Course Catalog - 11.4.26], STUDENT_MOCK_DATA), then exported the finished
    tables as the IDENTITY_INSERT inserts above so the IDs never change.
-   Kept for reference only. They do not run (this whole block is a comment).
+   Kept for reference only. They do not run.
    ##################################################################
 
 -- DATA CLEANING
