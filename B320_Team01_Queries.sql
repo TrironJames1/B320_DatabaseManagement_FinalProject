@@ -79,7 +79,6 @@ WHERE p.ProfessorID IS NULL
     );
 GO
 
-
 /* ==================================================================
 		2. FUNCTIONS
 		Like views, but they take a parameter.
@@ -174,6 +173,24 @@ RETURN (
 GO
 
 
+-- Acts very similar to the other GPA function however it calculates the GPA
+-- of the completed courses that started on or before @AsOfDate
+DROP FUNCTION IF EXISTS dbo.fn_StudentGPAThroughDate;
+GO
+
+CREATE FUNCTION dbo.fn_StudentGPAThroughDate (@PersonalID INT, @AsOfDate DATE)
+RETURNS DECIMAL(3,2)
+AS
+BEGIN
+    RETURN (
+        SELECT CAST(SUM(GradePoints * Credits) / NULLIF(SUM(Credits), 0) AS DECIMAL(3,2))
+        FROM vw_EnrollmentDetails
+        WHERE PersonalID = @PersonalID
+            AND EnrollmentStatusID = 2     
+            AND StartDate <= @AsOfDate      -- Accounts for Course Start date being before or on @AsOfDate
+    );
+END;
+GO
 /* ==================================================================
 		3. QUERIES
 ===================================================================== */
@@ -287,3 +304,155 @@ GROUP BY t.Description, co.CourseOfferingID, c.CourseSubject, c.CourseNum,
          c.CourseTitle, co.[Days], co.[Time]
 HAVING COUNT(ed.EnrollmentID) < 10
 ORDER BY StudentsEnrolled, Course;
+
+
+/* --------------------------------------------------------------------
+    Query 6: Each semester, Dr. Canada has to be able to report the 
+    number of Computer Science students by "GPA range". That is, the number 
+    with a GPA in the A range, the number with a GPA in the B+ range, 
+    the number with a GPA in the B range, etc.
+    -------------------------------------------------------------------- */
+
+--- This gets the A range students however I need to return a count
+
+SELECT GPARange, Count(*) AS StudentCount
+FROM 
+    (
+        SELECT PERSONALID,
+            CASE
+                WHEN dbo.fn_StudentGPA(PersonalID) >= 3.7 THEN 'A'
+                WHEN dbo.fn_StudentGPA(PersonalID) >= 3.3 THEN 'B+'
+                WHEN dbo.fn_StudentGPA(PersonalID) >= 3.0 THEN 'B'      --- Assigns Classificiations for students with particular GPAs
+                WHEN dbo.fn_StudentGPA(PersonalID) >= 2.7 THEN 'C+'
+                WHEN dbo.fn_StudentGPA(PersonalID) >= 2.0 THEN 'C'
+                ELSE 'Below C'
+            END AS GPARange
+        FROM 
+            (
+                SELECT DISTINCT PersonalID
+                FROM vw_EnrollmentDetails
+                WHERE Major = 'CSCI' -- Specifies for Computer science students due to Dr. Canada being the department head
+            ) AS s
+        WHERE dbo.fn_StudentGPA(PersonalID) IS NOT NULL -- Dont count the values that are null
+    ) AS r
+GROUP BY GPARange
+ORDER BY MIN(CASE GPARange WHEN 'A' THEN 1 WHEN 'B+' THEN 2 WHEN 'B' THEN 3 -- Assigns values to each GPA classification  
+                           WHEN 'C+' THEN 4 WHEN 'C' THEN 5 ELSE 6 END);
+
+
+/* --------------------------------------------------------------
+    Query 7: Write a query identifying the students whose GPA falls 
+    lower than a 2.0 and go on academic probation each semester. 
+    Query must be dynamic.
+    ------------------------------------------------------------ */
+    DECLARE @Semester VARCHAR(50) =
+    (SELECT TOP 1 Term FROM vw_EnrollmentDetails
+     WHERE EnrollmentStatusID = 2 ORDER BY StartDate DESC);
+DECLARE @TermStart DATE =
+    (SELECT TOP 1 StartDate FROM vw_EnrollmentDetails WHERE Term = @Semester);
+
+SELECT cs.PersonalID,
+       cs.FirstName + ' ' + cs.LastName AS FullName,                                        ---- Not returning anything because there are currently no students who begin with a low GPA . May need to ajust searching from TOP 1 Term instead of initiating some type of way to search between terms.
+       cs.Major,
+       @Semester AS Semester,
+       g.PreviousGPA,
+       g.CurrentGPA
+FROM vw_CurrentStudents AS cs
+CROSS APPLY (
+    SELECT dbo.fn_StudentGPAThroughDate(cs.PersonalID, DATEADD(DAY, -1, @TermStart)) AS PreviousGPA,
+           dbo.fn_StudentGPAThroughDate(cs.PersonalID, @TermStart)                   AS CurrentGPA
+) AS g
+WHERE EXISTS (SELECT 1 FROM vw_EnrollmentDetails AS ed        -- finished classes this semester
+              WHERE ed.PersonalID = cs.PersonalID
+                AND ed.Term = @Semester AND ed.EnrollmentStatusID = 2)
+  AND g.CurrentGPA < 2.00
+  AND (g.PreviousGPA IS NULL OR g.PreviousGPA >= 2.00)
+ORDER BY g.CurrentGPA;
+GO
+
+/* --------------------------------------------------------------
+    Query 8: Write a query identifying the students whose GPA rises 
+    higher than a 2.0 from the previous semester and exits from 
+    academic probation.
+    Query must be dynamic.
+    ------------------------------------------------------------ */
+    DECLARE @Semester VARCHAR(50) =
+    (SELECT TOP 1 Term FROM vw_EnrollmentDetails
+     WHERE EnrollmentStatusID = 2 ORDER BY StartDate DESC);
+DECLARE @TermStart DATE =
+    (SELECT TOP 1 StartDate FROM vw_EnrollmentDetails WHERE Term = @Semester);
+
+SELECT cs.PersonalID,
+       cs.FirstName + ' ' + cs.LastName AS FullName,                                ---- Same as number 7 execept opposite logic in a sense.
+       cs.Major,
+       @Semester AS Semester,                                                             
+       g.PreviousGPA,
+       g.CurrentGPA
+FROM vw_CurrentStudents AS cs
+CROSS APPLY (
+    SELECT dbo.fn_StudentGPAThroughDate(cs.PersonalID, DATEADD(DAY, -1, @TermStart)) AS PreviousGPA,
+           dbo.fn_StudentGPAThroughDate(cs.PersonalID, @TermStart)                   AS CurrentGPA
+) AS g
+WHERE EXISTS (SELECT 1 FROM vw_EnrollmentDetails AS ed
+              WHERE ed.PersonalID = cs.PersonalID
+                AND ed.Term = @Semester AND ed.EnrollmentStatusID = 2)
+  AND g.PreviousGPA < 2.00
+  AND g.CurrentGPA >= 2.00
+ORDER BY g.CurrentGPA DESC;
+GO
+
+
+    /* --------------------------------------------------------
+    Quesry 9: Write a query showing the numbner of students in each
+    program at that current time, the overall GPA of the students 
+    enrolled in the program at that  time, the number of students 
+    on academic probation at that time, and the number of students 
+    graduating at that time
+    ----------------------------------------------------------*/
+    SELECT s.Major AS Program,
+       COUNT(*) AS Students,
+       CAST(AVG(s.GPA) AS DECIMAL(3,2)) AS OverallGPA,
+       SUM(CASE WHEN s.GPA < 2.00 THEN 1 ELSE 0 END) AS OnProbation,
+       SUM(CASE WHEN s.Classification = 'Senior' THEN 1 ELSE 0 END) AS Graduating
+FROM (
+    SELECT cs.PersonalID, cs.Major, cs.Classification,
+           dbo.fn_StudentGPA(cs.PersonalID) AS GPA
+    FROM vw_CurrentStudents AS cs
+) AS s
+GROUP BY s.Major
+ORDER BY s.Major;
+GO
+
+
+    /* --------------------------------------------------------------
+    Query 10: Write a query that tracks the students that have repreated 
+    courses in the past or are currently repreating a course. The query 
+    must also return the semesters in which the course was taken as well 
+    as the two course grades for each attempt. Initial attempt and final attempt.
+    For final attempt if the student is currently retaking the course display 
+    'in progress'
+    ------------------------------------------------------------------- */
+    WITH Attempts AS (
+    SELECT PersonalID, FirstName, LastName, Course, CourseTitle,
+           Term, StartDate, EnrollmentStatusID, LetterGrade,
+           ROW_NUMBER() OVER (PARTITION BY PersonalID, Course ORDER BY StartDate) AS AttemptNo,
+           COUNT(*)     OVER (PARTITION BY PersonalID, Course)                    AS Attempts
+    FROM vw_EnrollmentDetails
+    WHERE EnrollmentStatusID <> 3            -- ignores the courses that were drops
+    )
+    SELECT f.PersonalID,
+       f.FirstName + ' ' + f.LastName AS FullName,
+       f.Course, f.CourseTitle, f.Attempts,
+       f.Term        AS InitialTerm,
+       f.LetterGrade AS InitialGrade,
+       l.Term        AS FinalTerm,
+       CASE WHEN l.EnrollmentStatusID = 2 THEN l.LetterGrade
+            ELSE 'In progress' END AS FinalGrade
+    FROM Attempts AS f
+    INNER JOIN Attempts AS l
+            ON l.PersonalID = f.PersonalID
+           AND l.Course = f.Course
+           AND l.AttemptNo = l.Attempts          -- l = last attempt
+    WHERE f.AttemptNo = 1 AND f.Attempts > 1     -- f = first attempt
+    ORDER BY f.LastName, f.FirstName, f.Course;
+    GO
