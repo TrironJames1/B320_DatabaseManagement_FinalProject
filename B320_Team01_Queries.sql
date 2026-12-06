@@ -198,10 +198,21 @@ GO
 /* ------------------------------------------------------------------
    QUERY 1: STUDENT TRANSCRIPT
    The Registrar's office has to generate student transcripts.
-   Change the 695 to any student's PersonalID.
+   The view holds every student's transcript; pick a student with WHERE.
 ------------------------------------------------------------------ */
-SELECT *, dbo.fn_StudentGPA(695) AS CumulativeGPA
-FROM dbo.fn_Transcript(695)
+DROP VIEW IF EXISTS vw_Transcript;
+GO
+
+CREATE VIEW vw_Transcript AS
+SELECT p.PersonalID, tr.*, dbo.fn_StudentGPA(p.PersonalID) AS CumulativeGPA
+FROM Persons AS p
+CROSS APPLY dbo.fn_Transcript(p.PersonalID) AS tr;      -- runs the transcript function for each person
+GO
+
+-- Change the 695 to any student's PersonalID.
+SELECT *
+FROM vw_Transcript
+WHERE PersonalID = 695
 ORDER BY StartDate, Course;
 
 
@@ -211,14 +222,24 @@ ORDER BY StartDate, Course;
    Computer Science students by classification (1st year CSCI, ...,
    1st year ISAT, ...).
 ------------------------------------------------------------------ */
+DROP VIEW IF EXISTS vw_CSStudentsByClassification;
+GO
+
+CREATE VIEW vw_CSStudentsByClassification AS
 SELECT
     Major,
     Classification,
     COUNT(*) AS NumberOfStudents
 FROM vw_CurrentStudents
 WHERE Major IN ('CSCI', 'ISAT')
-GROUP BY Major, ClassificationID, Classification
-ORDER BY Major, ClassificationID;
+GROUP BY Major, ClassificationID, Classification;
+GO
+
+SELECT v.*
+FROM vw_CSStudentsByClassification AS v
+INNER JOIN Classifications AS cl                -- joined only to sort by year (Incoming ... Alumni)
+    ON cl.StudentClassificationDescription = v.Classification
+ORDER BY v.Major, cl.ClassificationID;
 
 
 /* ------------------------------------------------------------------
@@ -227,6 +248,10 @@ ORDER BY Major, ClassificationID;
    students who completed all courses with a C or better, broken out
    by semester and by the student's classification in that semester.
 ------------------------------------------------------------------ */
+DROP VIEW IF EXISTS vw_PassedAllCOrBetter;
+GO
+
+CREATE VIEW vw_PassedAllCOrBetter AS
 WITH StudentSemesters AS (       -- one row per student per semester, with their lowest grade
     SELECT
         PersonalID,
@@ -256,8 +281,16 @@ SELECT
     SUM(CASE WHEN LowestGrade >= 2.00 THEN 1 ELSE 0 END) AS PassedAllWithCOrBetter,
     COUNT(*) AS TotalStudents
 FROM Numbered
-GROUP BY Term, StartDate, Major, (SemesterNum + 1) / 2
-ORDER BY StartDate, Major, (SemesterNum + 1) / 2;
+GROUP BY Term, StartDate, Major, (SemesterNum + 1) / 2;
+GO
+
+SELECT v.*
+FROM vw_PassedAllCOrBetter AS v
+INNER JOIN StudentTerms AS t                    -- joined only to sort semesters by date
+    ON t.Description = v.Semester
+ORDER BY t.StartDate, v.Major,
+         CASE v.Classification WHEN 'First Year' THEN 1 WHEN 'Second Year' THEN 2
+                               WHEN 'Third Year' THEN 3 ELSE 4 END;
 
 
 /* ------------------------------------------------------------------
@@ -265,10 +298,21 @@ ORDER BY StartDate, Major, (SemesterNum + 1) / 2;
    Each semester, Dr. Canada reports every class offered by the
    Department of Computer Science and Mathematics, with the number and
    percentage of CS students who did / did not finish with a C or better.
-   Change the semester to run another one.
+   The view holds every semester; pick one with WHERE.
 ------------------------------------------------------------------ */
+DROP VIEW IF EXISTS vw_DeptCourseResults;
+GO
+
+CREATE VIEW vw_DeptCourseResults AS
+SELECT r.*
+FROM StudentTerms AS t
+CROSS APPLY dbo.fn_DeptCourseResults(t.Description) AS r;   -- runs the function for each semester
+GO
+
+-- Change the semester to run another one.
 SELECT *
-FROM dbo.fn_DeptCourseResults('Spring 2026')
+FROM vw_DeptCourseResults
+WHERE Semester = 'Spring 2026'
 ORDER BY Course;
 
 
@@ -276,8 +320,12 @@ ORDER BY Course;
    QUERY 5: LOW-ENROLLMENT COURSE OFFERINGS (UNDER 10 STUDENTS)
    A course offering needs 10 students to break even. Dr. Canada must
    identify (and justify not cancelling) every offering with fewer.
-   Change the semester to check another one.
+   The view holds every semester; pick one with WHERE.
 ------------------------------------------------------------------ */
+DROP VIEW IF EXISTS vw_LowEnrollmentOfferings;
+GO
+
+CREATE VIEW vw_LowEnrollmentOfferings AS
 SELECT
     t.Description                       AS Semester,
     co.CourseOfferingID,
@@ -298,11 +346,16 @@ LEFT JOIN vw_EnrollmentDetails AS ed            -- LEFT: keep offerings with 0 s
     ON ed.CourseOfferingID = co.CourseOfferingID
     AND ed.EnrollmentStatusID IN (1, 2)         -- Enrolled or Completed (Dropped doesn't count)
 WHERE c.CourseSubject IN ('CSCI', 'ISAT', 'MATH', 'STAT')
-    AND t.Description = 'Fall 2026'
     AND (co.MeetingTypeDesc IS NULL OR co.MeetingTypeDesc <> 'Exam')   -- skip exam-only rows
 GROUP BY t.Description, co.CourseOfferingID, c.CourseSubject, c.CourseNum,
          c.CourseTitle, co.[Days], co.[Time]
-HAVING COUNT(ed.EnrollmentID) < 10
+HAVING COUNT(ed.EnrollmentID) < 10;
+GO
+
+-- Change the semester to check another one.
+SELECT *
+FROM vw_LowEnrollmentOfferings
+WHERE Semester = 'Fall 2026'
 ORDER BY StudentsEnrolled, Course;
 
 
@@ -315,6 +368,10 @@ ORDER BY StudentsEnrolled, Course;
 
 --- This gets the A range students however I need to return a count
 
+DROP VIEW IF EXISTS vw_CSGPARanges;
+GO
+
+CREATE VIEW vw_CSGPARanges AS
 SELECT GPARange, Count(*) AS StudentCount
 FROM 
     (
@@ -335,9 +392,13 @@ FROM
             ) AS s
         WHERE dbo.fn_StudentGPA(PersonalID) IS NOT NULL -- Dont count the values that are null
     ) AS r
-GROUP BY GPARange
-ORDER BY MIN(CASE GPARange WHEN 'A' THEN 1 WHEN 'B+' THEN 2 WHEN 'B' THEN 3 -- Assigns values to each GPA classification  
-                           WHEN 'C+' THEN 4 WHEN 'C' THEN 5 ELSE 6 END);
+GROUP BY GPARange;
+GO
+
+SELECT *
+FROM vw_CSGPARanges
+ORDER BY CASE GPARange WHEN 'A' THEN 1 WHEN 'B+' THEN 2 WHEN 'B' THEN 3 -- Assigns values to each GPA classification  
+                       WHEN 'C+' THEN 4 WHEN 'C' THEN 5 ELSE 6 END;
 
 
 /* --------------------------------------------------------------
@@ -409,19 +470,26 @@ GO
     on academic probation at that time, and the number of students 
     graduating at that time
     ----------------------------------------------------------*/
+DROP VIEW IF EXISTS vw_ProgramSummary;
+GO
+
+CREATE VIEW vw_ProgramSummary AS
     SELECT s.Major AS Program,
        COUNT(*) AS Students,
        CAST(AVG(s.GPA) AS DECIMAL(3,2)) AS OverallGPA,
        SUM(CASE WHEN s.GPA < 2.00 THEN 1 ELSE 0 END) AS OnProbation,
-       SUM(CASE WHEN s.Classification = 'Senior' THEN 1 ELSE 0 END) AS Graduating
+       SUM(CASE WHEN s.Classification = 'Fourth Year' THEN 1 ELSE 0 END) AS Graduating
 FROM (
     SELECT cs.PersonalID, cs.Major, cs.Classification,
            dbo.fn_StudentGPA(cs.PersonalID) AS GPA
     FROM vw_CurrentStudents AS cs
 ) AS s
-GROUP BY s.Major
-ORDER BY s.Major;
+GROUP BY s.Major;
 GO
+
+SELECT *
+FROM vw_ProgramSummary
+ORDER BY Program;
 
 
     /* --------------------------------------------------------------
@@ -432,6 +500,10 @@ GO
     For final attempt if the student is currently retaking the course display 
     'in progress'
     ------------------------------------------------------------------- */
+DROP VIEW IF EXISTS vw_RepeatedCourses;
+GO
+
+CREATE VIEW vw_RepeatedCourses AS
     WITH Attempts AS (
     SELECT PersonalID, FirstName, LastName, Course, CourseTitle,
            Term, StartDate, EnrollmentStatusID, LetterGrade,
@@ -453,6 +525,12 @@ GO
             ON l.PersonalID = f.PersonalID
            AND l.Course = f.Course
            AND l.AttemptNo = l.Attempts          -- l = last attempt
-    WHERE f.AttemptNo = 1 AND f.Attempts > 1     -- f = first attempt
-    ORDER BY f.LastName, f.FirstName, f.Course;
-    GO
+    WHERE f.AttemptNo = 1 AND f.Attempts > 1;    -- f = first attempt
+GO
+
+SELECT v.*
+FROM vw_RepeatedCourses AS v
+INNER JOIN Persons AS p                         -- joined only to sort by last name
+    ON p.PersonalID = v.PersonalID
+ORDER BY p.LastName, p.FirstName, v.Course;
+GO
