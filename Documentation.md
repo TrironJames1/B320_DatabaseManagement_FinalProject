@@ -488,5 +488,47 @@ Course Restrictions:
 Known Limitations:
 - A course changing rooms mid-semester would overwrite its LocationID. The fix would be an OfferingLocations table with StartDate/EndDate.
 
+## 12-5-26: Terrance Dessaure (8 hrs)
+
+Views Requirements:
+- Reviewed the Views requirements document (B320_Views_Requirements.docx) and compared it to our queries file. Most of our queries needed to be renamed or changed, and several views were new.
+- Created `B320_Team_01_Views.sql` to match the requirements:
+  - All DROP statements are at the top of the script so it can be run multiple times without errors.
+  - Supporting views and functions are included in the same file.
+  - Each view has a test SELECT at the bottom of the script (views can't use ORDER BY, so the sorting is done there).
+
+Views I completed (v1 - v8):
+- v1_Completion_Report: CS students and alumni by major and classification (transferred and expelled students are left out)
+- v2a_Student_Progress_Report_GoodStanding: current CS students with a semester GPA of 2.0 or better, by semester, major, and classification
+- v2b_Student_Progress_Report_AcademicProbation: same as v2a but for a semester GPA below 2.0
+- v3_Student_GPA_Report: current CS students by overall GPA range (A, B+, B, C+, C, Below C), broken out by major and classification. No alumni.
+- v4_Student_Academic_Probation_Report: students who went on probation each semester (semester GPA below 2.0 the semester before). Shows name, major, classification, semester GPA, and overall GPA. Uses LEAD to find the student's next semester.
+- v5_Student_Repeating_Courses_Report: students who repeated or are repeating a course, with the first and final attempt and both grades. Shows 'In progress' if they are retaking it now.
+- v6_Course_Completion_Report: CS & Math department courses with the number and % of CS students who did / did not get a C or better
+- v7_Course_GPA_Bottom_Report: the 5 CSCI/ISAT courses with the lowest average grade points
+
+New supporting views:
+- `vw_SemesterGPA`: each student's GPA for each semester (used by v2a, v2b, and v4)
+- `vw_RecentTerms`: the terms in the past 3 academic years, worked out from today's date (used by v8 - v10)
+
+Mock Data for v5:
+- v5 needs a student who is retaking a course right now, so I added two Fall 2026 retakes:
+  - 671 is retaking ISAT B102 (F in Fall 2025)
+  - 691 is retaking ISAT B350 (D in Fall 2025)
+- Enrollments now has 2,309 rows.
+
+Other Changes:
+- Updated the data dictionary 
+- Updated the ERD in Lucidchart
+
+TODO: (v9a - v10):
+- v9a_Instructor_Teaching_Load_Classes_Report
+- v9b_Instructor_Teaching_Load_Students_Report (the requirements document lists this as v9a twice)
+- v10_Name_Change_Report
+
+- Added the `NameChanges` table to the create script for v10 (PersonalID, PriorFirstName, PriorLastName, ChangeTermID), with 3 rows:
+  - 689: Maryl Pardue -> Axl Heimdallson (Fall 2026)
+  - Emma M. Barnes -> Barnes Mcclure (Spring 2026, from the real USCB data)
+  - Sasha S. Horne -> Horne Hirshout (Spring 2026, from the real USCB data)
 
 
