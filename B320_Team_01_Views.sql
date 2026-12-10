@@ -24,8 +24,9 @@ DROP VIEW IF EXISTS v5_Student_Repeating_Courses_Report;
 DROP VIEW IF EXISTS v6_Course_Completion_Report;
 DROP VIEW IF EXISTS v7_Course_GPA_Bottom_Report;
 DROP VIEW IF EXISTS v8_Classroom_Usage_Report;
-
-
+DROP VIEW IF EXISTS v9a_Instructor_Teaching_Load_Classes_Report;
+DROP VIEW IF EXISTS v9b_Instructor_Teaching_Load_Students_Report;
+DROP VIEW IF EXISTS v10_Name_Change_Report;
 -- Supporting views
 DROP VIEW IF EXISTS vw_EnrollmentDetails;
 DROP VIEW IF EXISTS vw_CurrentStudents;
@@ -449,16 +450,78 @@ GO
    v9a_Instructor_Teaching_Load_Classes_Report
 ------------------------------------------------------------------ */
 
+CREATE VIEW v9a_Instructor_Teaching_Load_Classes_Report AS
+WITH DeptClasses AS
+(
+SELECT oi.ProfessorID, co.CourseOfferingID, co.TermID
+FROM OfferingInstructors AS oi
+INNER JOIN CourseOfferings AS co ON co.CourseOfferingID = oi.CourseOfferingID
+INNER JOIN Courses AS c ON c.CourseID = co.CourseID
+WHERE c.CourseSubject IN ('CSCI', 'ISAT', 'MATH')
+    AND co.MeetingTypeDesc = 'Class' -- Excludes exams
+)
+SELECT  (p.FirstName + ' ' + p.LastName) AS InstructorName,
+        t.Description AS semester,
+        t.StartDate,
+        COUNT(d.CourseOfferingID) AS ClassesTaught,
+        SUM(COUNT(d.CourseOfferingID)) OVER(PARTITION BY p.ProfessorID) AS
+        TotalClasses
+FROM Persons AS P
+CROSS JOIN vw_RecentTerms AS t -- every instructor that matches with every recent term
+LEFT JOIN DeptClasses AS d
+    ON d.ProfessorID = p.ProfessorID AND d.TermID = t.TermID
+WHERE p.ProfessorID IN (SELECT ProfessorID FROM DeptClasses) -- only instructors who teach the specified subjects 'CSCI, 'ISAT', 'MATH'
+GROUP BY p.ProfessorID, p.FirstName, p.LastName, t.Description, t.StartDate;
+GO
+        
+
 
 /* ------------------------------------------------------------------
    v9b_Instructor_Teaching_Load_Students_Report
 ------------------------------------------------------------------ */
-
-
+CREATE VIEW v9b_Instructor_Teaching_Load_Students_Report AS 
+WITH DeptClasses AS 
+(
+    SELECT oi.ProfessorID, co.CourseOfferingID, co.TermID
+    FROM OfferingInstructors AS oi
+    INNER JOIN CourseOfferings AS co ON co.CourseOfferingID = oi.CourseOfferingID
+    INNER JOIN Courses AS c ON c.CourseID = co.CourseID
+    WHERE c.CourseSubject IN ('CSCI', 'ISAT', 'MATH')
+        AND co.MeetingTypeDesc = 'Class'
+)
+SELECT  p.FirstName + ' ' + p.LastName AS InstructorName,
+        t.Description AS semester,
+        t.StartDate,
+        COUNT(DISTINCT s.PersonalID) AS StudentsTaught, -- Counts number of different student the professor taught
+        SUM(COUNT(DISTINCT s.PersonalID)) OVER (PARTITION BY p.ProfessorID) AS TotalStudentSemesters 
+FROM Persons AS p
+CROSS JOIN vw_RecentTerms AS t
+LEFT JOIN DeptClasses AS d
+    ON d.ProfessorID = p.ProfessorID AND d.TermID = t.TermID
+LEFT JOIN vw_EnrollmentDetails AS s
+    ON s.CourseOfferingID = d.CourseOfferingID
+    AND s.EnrollmentStatusID != 3
+WHERE p.ProfessorID IN (SELECT ProfessorID FROM DeptClasses)
+GROUP BY p.ProfessorID, p.FirstName, p.LastName, t.Description, t.StartDate;
+GO
 
 /* ------------------------------------------------------------------
    v10_Name_Change_Report
 ------------------------------------------------------------------ */
+CREATE VIEW v10_Name_Change_Report AS
+SELECT  p.PersonalID,
+        p.FirstName + ' ' + p.LastName AS CurrentName,      -- Current Name
+        n.PriorFirstName + ' ' + n.PriorLastName AS PriorName, -- Prior Name
+        t.Description AS ChangeSemester,
+        t.StartDate AS ApproximateChangeDate,
+        CASE
+        WHEN p.ProfessorID IS NOT NULL AND p.ClassificationID IS NOT NULL THEN 'Both' -- Identifies professors that are also students
+        WHEN p.ProfessorID IS NOT NULL THEN 'Professor' -- classifies professors
+        ELSE 'Student' END AS Role -- classifies students
+FROM NameChanges AS n
+INNER JOIN Persons AS p ON p.PersonalID = n.PersonalID
+INNER JOIN vw_RecentTerms AS t ON t.TermID = n.ChangeTermID;
+GO
 
 
 
@@ -523,7 +586,16 @@ INNER JOIN StudentTerms AS t ON t.Description = v.Semester
 ORDER BY v.Building, v.Room, t.StartDate;
 
 -- v9a / v9b: instructor teaching load
+--v9a
+SELECT*
+FROM v9a_Instructor_Teaching_Load_Classes_Report
+ORDER BY InstructorName, Semester, StartDate
 
-
+--v9b
+SELECT *
+FROM v9b_Instructor_Teaching_Load_Students_Report
+ORDER BY InstructorName, Semester, StartDate
 
 -- v10: name changes
+SELECT *
+FROM v10_Name_Change_Report
